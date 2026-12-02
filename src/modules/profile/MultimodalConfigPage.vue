@@ -139,7 +139,7 @@
           <div class="field-group">
             <label class="field-label">{{ t('llm.model') }}</label>
             <div class="model-input-wrapper">
-              <input v-model="modelName" @change="saveConfig" list="multimodal-model-options" type="text" class="field-input" placeholder="gemini-3.8-live" />
+              <input v-model="modelName" @change="saveConfig" list="multimodal-model-options" type="text" class="field-input" :placeholder="GEMINI_4_LIVE_MODEL" />
               <button class="fetch-models-btn" @click="loadModels" type="button" :disabled="fetchingModels">
                 <span v-if="fetchingModels" class="btn-spinner" />
                 <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -242,7 +242,7 @@ import {
   saveSetting,
   fetchModels,
 } from "@/shared/api.js";
-import { testGeminiLiveConnection } from "@/modules/speaking/useGeminiLiveSession.js";
+import { GEMINI_4_LIVE_MODEL, testGeminiLiveConnection } from "@/modules/speaking/useGeminiLiveSession.js";
 import {
   DEFAULT_GEMINI_LIVE_TPM_LIMIT,
   GEMINI_LIVE_API_KEYS_SETTING,
@@ -340,11 +340,13 @@ const targetLang = ref("es");
 const showMetricsModal = ref(false);
 const metricsMessage = ref("");
 
-const modelList = ref([
+const liveModelOptions = [
+  GEMINI_4_LIVE_MODEL,
   "gemini-3.8-live",
   "gemini-3.8-live-extended-thinking",
   "gemini-3.1-flash-live-preview",
-]);
+];
+const modelList = ref(liveModelOptions);
 const fetchingModels = ref(false);
 
 async function loadModels() {
@@ -359,15 +361,8 @@ async function loadModels() {
   error.value = "";
   try {
     const list = await fetchModels(trimmedUrl, trimmedKey);
-    const defaults = ["gemini-3.8-live", "gemini-3.8-live-extended-thinking"];
     const fetched = Array.isArray(list) ? list : [];
-    const merged = [...defaults];
-    for (const m of fetched) {
-      if (!merged.includes(m)) {
-        merged.push(m);
-      }
-    }
-    modelList.value = merged;
+    modelList.value = [...new Set([...liveModelOptions, ...fetched])];
   } catch (e) {
     console.error("Failed to load multimodal models list:", e);
     error.value = t("llm.fetchModelsFail") + ": " + (e.message || e);
@@ -598,9 +593,10 @@ async function testConnection() {
     let result = null;
     const modelStr = cfg.model || "";
     const baseUrlStr = cfg.base_url || "";
+    const isGemini4Live = modelStr.replace(/^models\//, "") === GEMINI_4_LIVE_MODEL;
     if (modelStr.includes("live") || baseUrlStr.includes("generativelanguage.googleapis.com")) {
       const wsResult = await testGeminiLiveConnection(cfg, { timeoutMs: 10000 });
-      if (wsResult && wsResult.success) {
+      if (isGemini4Live || wsResult?.success) {
         result = wsResult;
       } else {
         try {

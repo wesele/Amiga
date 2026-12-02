@@ -10,6 +10,7 @@ import {
   saveSetting,
 } from "@/shared/api.js";
 import {
+  GEMINI_4_LIVE_MODEL,
   buildGeminiLiveWsUrl,
   buildGeminiLiveSetupPayload,
   pcm16Base64ToFloat32,
@@ -83,12 +84,12 @@ export function pickSpeechVoice(lang) {
 }
 
 /**
- * Checks whether the given multimodal configuration is set to Gemini 3.8 Live with a valid API key.
+ * Checks whether the configuration supports Gemini Live read-aloud and has an API key.
  *
  * @param {any} config
  * @returns {boolean}
  */
-export function isGemini38LiveConfigured(config) {
+export function isGeminiLiveTtsConfigured(config) {
   if (!config) return false;
   let active = config;
   if (config.active) {
@@ -110,7 +111,8 @@ export function isGemini38LiveConfigured(config) {
     return false;
   }
 
-  return effectiveKey.length > 0 && normalizedModel === GEMINI_LIVE_TTS_MODEL;
+  return effectiveKey.length > 0 &&
+    (normalizedModel === GEMINI_LIVE_TTS_MODEL || normalizedModel === GEMINI_4_LIVE_MODEL);
 }
 
 /**
@@ -209,7 +211,7 @@ if (typeof onMultimodalConfigSaved === "function") {
 export function canUseSpeechTts() {
   if (typeof window === "undefined") return false;
   if (typeof isNativeTtsAvailable === "function" && isNativeTtsAvailable()) return true;
-  if (isGemini38LiveConfigured(cachedConfig)) return true;
+  if (isGeminiLiveTtsConfigured(cachedConfig)) return true;
   if ("speechSynthesis" in window && window.speechSynthesis) return true;
   return false;
 }
@@ -888,8 +890,7 @@ export function speakText(text, lang, { onStart, onEnd, onError, rate } = {}) {
   stopSpeech();
   const sessionId = activeSessionId;
 
-  // If cached config is known to be Gemini 3.8 Live:
-  if (isGemini38LiveConfigured(cachedConfig)) {
+  if (isGeminiLiveTtsConfigured(cachedConfig)) {
     const active = getActiveMultimodalConfig(cachedConfig);
     const keyPool = resolveGeminiLiveKeyPool(cachedConfig);
     return speakGeminiLiveTts(
@@ -910,7 +911,7 @@ export function speakText(text, lang, { onStart, onEnd, onError, rate } = {}) {
   fetchSpeechMultimodalConfig()
     .then((cfg) => {
       if (sessionId !== activeSessionId) return;
-      if (isGemini38LiveConfigured(cfg)) {
+      if (isGeminiLiveTtsConfigured(cfg)) {
         const active = getActiveMultimodalConfig(cfg);
         const keyPool = resolveGeminiLiveKeyPool(cfg);
         speakGeminiLiveTts(

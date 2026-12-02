@@ -9,6 +9,8 @@ import {
   selectGeminiLiveKey,
 } from "@/shared/geminiLiveKeyPool.js";
 
+export const GEMINI_4_LIVE_MODEL = "gemini-4-live";
+
 /**
  * Builds a continuation systemInstruction containing prior conversation transcript
  * so switching to another project's API key resumes seamlessly without re-greeting.
@@ -28,7 +30,7 @@ export function buildGeminiLiveContinuationInstruction(baseInstruction = "", mes
 }
 
 /**
- * Normalizes baseUrl and builds the Gemini 3.8 Live WebSocket URL.
+ * Normalizes baseUrl and builds the Gemini Live WebSocket URL.
  * Strips trailing slashes and /v1beta or /v1 suffixes, ensures wss:// scheme.
  *
  * @param {string} baseUrl
@@ -62,10 +64,10 @@ export function buildGeminiLiveWsUrl(baseUrl, apiKey) {
 }
 
 /**
- * Builds the initial setup message payload for Gemini 3.8 Live BidiGenerateContent.
+ * Builds the initial setup message payload for Gemini Live BidiGenerateContent.
  *
- * CRITICAL: Never include enable_affective_dialog or proactive_audio: false
- * (they are built-in to gemini-3.8-live and cause errors if passed).
+ * Gemini 3.8 and 4 Live enable proactive audio by default and do not accept
+ * enable_affective_dialog or proactive_audio: false.
  *
  * @param {object} params
  * @param {string} [params.model="gemini-3.8-live"]
@@ -401,9 +403,8 @@ export function testGeminiLiveConnection(
           );
         } else if (data.serverContent) {
           const hasAudio = data.serverContent.modelTurn?.parts?.some((p) => p.inlineData?.data);
-          const hasTranscription = Boolean(data.serverContent.outputTranscription?.text);
-          const hasModelTurn = Boolean(data.serverContent.modelTurn);
-          if (hasAudio || hasTranscription || hasModelTurn) {
+          const hasTranscription = Boolean(data.serverContent.outputTranscription?.text?.trim());
+          if (hasAudio || hasTranscription) {
             const ttftMs = promptSentTime > 0 ? Math.max(1, Date.now() - promptSentTime) : 0;
             const totalTokens = extractGeminiLiveUsageTokens(data);
             const usage = data.usageMetadata || {};
@@ -472,7 +473,7 @@ export function testGeminiLiveConnection(
 }
 
 /**
- * Vue 3 composable for Gemini 3.8 Live full-duplex session.
+ * Vue 3 composable for a Gemini Live full-duplex session.
  *
  * @param {object} [options]
  * @param {any} [options.WebSocketImpl]

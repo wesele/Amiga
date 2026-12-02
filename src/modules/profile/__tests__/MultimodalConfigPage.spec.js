@@ -204,6 +204,14 @@ describe("MultimodalConfigPage", () => {
     const wrapper = mountPage();
     await flushPromises();
 
+    const modelOptions = wrapper.findAll("#multimodal-model-options option").map((option) => option.element.value);
+    expect(modelOptions).toContain("gemini-4-live");
+    const modelField = wrapper.get('input[list="multimodal-model-options"]');
+    expect(modelField.element.value).toBe("gemini-3.8-live");
+    await modelField.setValue("gemini-4-live");
+    await flushPromises();
+    expect(persisted._savedMultimodal.model).toBe("gemini-4-live");
+
     // Renders Project A with live 80% threshold warning
     expect(wrapper.text()).toContain("52000 / 65000 TPM (80%)");
     expect(wrapper.text()).toContain("已达 80% 切换阈值");

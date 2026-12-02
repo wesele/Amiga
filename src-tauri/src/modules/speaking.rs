@@ -348,7 +348,7 @@ pub fn build_live_system_instruction(
     let native_label = llm::lang_name(native_lang);
     format!(
         "You are acting as a \"{}\" in the scenario: \"{}\".\n\
-        You are conversing with a language learner in Gemini 3.8 Live mode.\n\n\
+        You are conversing with a language learner in Gemini Live mode.\n\n\
         ### Core Conversation Guidelines:\n\
         1. Speak primarily in {} adapted to CEFR level {} (short, clear sentences, natural conversational pace, 1-2 sentences per turn).\n\
         2. Keep the dialogue engaging, interactive, and responsive to the scenario.\n\n\
@@ -995,6 +995,7 @@ mod tests {
     fn test_build_live_system_instruction() {
         let topic = get_topic("free-talk").unwrap();
         let prompt = build_live_system_instruction(topic, "es", "zh", "A1");
+        assert!(prompt.contains("in Gemini Live mode"));
         assert!(prompt.contains("Spanish"));
         assert!(prompt.contains("Chinese"));
         assert!(prompt.contains("report_turn_and_progress"));

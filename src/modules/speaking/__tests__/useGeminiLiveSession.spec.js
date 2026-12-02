@@ -254,14 +254,15 @@ describe("useGeminiLiveSession helper functions", () => {
       MockWebSocket.instances = [];
     });
 
-    it("succeeds when receiving setupComplete then serverContent", async () => {
+    it("tests Gemini 4 Live and waits for generated audio after setup", async () => {
       const promise = testGeminiLiveConnection(
-        { api_key: "test-api-key", base_url: "https://generativelanguage.googleapis.com" },
+        { api_key: "test-api-key", model: "gemini-4-live", base_url: "https://generativelanguage.googleapis.com" },
         { timeoutMs: 2000, WebSocketImpl: MockWebSocket }
       );
 
       await vi.waitFor(() => expect(MockWebSocket.instances.length).toBe(1));
       const ws = MockWebSocket.instances[0];
+      await vi.waitFor(() => expect(ws.sent[0]?.setup?.model).toBe("models/gemini-4-live"));
 
       // Simulate handshake setupComplete
       ws.receive({ setupComplete: {} });
@@ -270,6 +271,8 @@ describe("useGeminiLiveSession helper functions", () => {
       expect(ws.sent.some((msg) => msg.clientContent?.turns?.[0]?.parts?.[0]?.text)).toBe(
         true
       );
+      ws.receive({ serverContent: { modelTurn: { parts: [] } } });
+      expect(ws.readyState).toBe(MockWebSocket.OPEN);
 
       // Simulate first serverContent
       ws.receive({

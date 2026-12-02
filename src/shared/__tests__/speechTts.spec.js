@@ -10,7 +10,7 @@ import {
   getCachedGeminiLiveVoice,
   getSpeechLang,
   invalidateSpeechTtsConfigCache,
-  isGemini38LiveConfigured,
+  isGeminiLiveTtsConfigured,
   loadGeminiLiveVoiceSetting,
   normalizeGeminiLiveVoice,
   previewGeminiLiveVoice,
@@ -219,46 +219,48 @@ describe("speechTts", () => {
     });
 
     it("detects Gemini 3.8 Live config accurately", () => {
-      expect(isGemini38LiveConfigured(null)).toBe(false);
-      expect(isGemini38LiveConfigured({})).toBe(false);
-      expect(isGemini38LiveConfigured({ api_key: "key", model: "gemini-3.8-live" })).toBe(true);
-      expect(isGemini38LiveConfigured({ api_key: "key", model: "models/gemini-3.8-live" })).toBe(true);
-      expect(isGemini38LiveConfigured({ api_key: "key", model: "GEMINI-3.8-LIVE" })).toBe(true);
-      expect(isGemini38LiveConfigured({ api_key: "", model: "gemini-3.8-live" })).toBe(false);
-      expect(isGemini38LiveConfigured({ api_key: "key", model: "gemini-2.5-flash" })).toBe(false);
+      expect(isGeminiLiveTtsConfigured(null)).toBe(false);
+      expect(isGeminiLiveTtsConfigured({})).toBe(false);
+      expect(isGeminiLiveTtsConfigured({ api_key: "key", model: "gemini-3.8-live" })).toBe(true);
+      expect(isGeminiLiveTtsConfigured({ api_key: "key", model: "models/gemini-3.8-live" })).toBe(true);
+      expect(isGeminiLiveTtsConfigured({ api_key: "key", model: "GEMINI-3.8-LIVE" })).toBe(true);
+      expect(isGeminiLiveTtsConfigured({ api_key: "key", model: "models/gemini-4-live" })).toBe(true);
+      expect(isGeminiLiveTtsConfigured({ api_key: "key", model: "gemini-4-live-translate" })).toBe(false);
+      expect(isGeminiLiveTtsConfigured({ api_key: "", model: "gemini-3.8-live" })).toBe(false);
+      expect(isGeminiLiveTtsConfigured({ api_key: "key", model: "gemini-2.5-flash" })).toBe(false);
       expect(
-        isGemini38LiveConfigured({
+        isGeminiLiveTtsConfigured({
           mode: "builtin",
           builtin: { api_key: "key-123", model: "gemini-3.8-live" },
         })
       ).toBe(true);
       expect(
-        isGemini38LiveConfigured({
+        isGeminiLiveTtsConfigured({
           mode: "custom",
           custom: { api_key: "sk-test", model: "gemini-3.8-live" },
         })
       ).toBe(true);
       expect(
-        isGemini38LiveConfigured({
+        isGeminiLiveTtsConfigured({
           active: { api_key: "key", model: "gemini-3.8-live" },
         })
       ).toBe(true);
       expect(
-        isGemini38LiveConfigured({
+        isGeminiLiveTtsConfigured({
           api_key: "nvapi-12345",
           model: "gemini-3.8-live",
           base_url: "https://generativelanguage.googleapis.com",
         })
       ).toBe(false);
       expect(
-        isGemini38LiveConfigured({
+        isGeminiLiveTtsConfigured({
           api_key: "nvapi-12345",
           model: "gemini-3.8-live",
           base_url: "",
         })
       ).toBe(false);
       expect(
-        isGemini38LiveConfigured({
+        isGeminiLiveTtsConfigured({
           mode: "builtin",
           builtin: {
             api_key: "nvapi-placeholder",
@@ -268,7 +270,7 @@ describe("speechTts", () => {
         })
       ).toBe(false);
       expect(
-        isGemini38LiveConfigured({
+        isGeminiLiveTtsConfigured({
           api_key: "nvapi-custom",
           model: "gemini-3.8-live",
           base_url: "https://custom-proxy.internal",
@@ -281,7 +283,7 @@ describe("speechTts", () => {
       expect(canUseSpeechTts()).toBe(true);
     });
 
-    it("connects to Gemini Live WS with Fola voice, sends text, plays PCM audio, and triggers callbacks", async () => {
+    it.each(["gemini-3.8-live", "gemini-4-live"])("plays %s PCM audio with the configured voice", async (model) => {
       MockWebSocket.instances = [];
       MockAudioContext.instances = [];
       __setWebSocketForTests(MockWebSocket);
@@ -295,7 +297,7 @@ describe("speechTts", () => {
         builtin: {
           base_url: "https://generativelanguage.googleapis.com",
           api_key: "ai-test-key-live",
-          model: "gemini-3.8-live",
+          model,
         },
       });
       invalidateSpeechTtsConfigCache();
@@ -314,7 +316,7 @@ describe("speechTts", () => {
       // Verify setup payload sent on open
       await vi.waitFor(() => expect(ws.sent.length).toBeGreaterThanOrEqual(1));
       const setupMsg = ws.sent[0];
-      expect(setupMsg.setup.model).toBe("models/gemini-3.8-live");
+      expect(setupMsg.setup.model).toBe(`models/${model}`);
       expect(
         setupMsg.setup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName
       ).toBe("Fola");
