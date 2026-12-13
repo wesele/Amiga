@@ -119,7 +119,7 @@
                 <template v-for="(sentence, sidx) in para" :key="sidx">
                   <span
                     class="article-sentence"
-                    :class="{ 'is-playing': !isImported && isSentenceActive(pidx, sidx) }"
+                    :class="{ 'is-playing': !isImported && isReaderSentenceActive(pidx, sidx) }"
                     :data-sentence-key="`${pidx}-${sidx}`"
                   >
                     <template v-for="(token, idx) in sentence.tokens" :key="idx">
@@ -214,7 +214,7 @@
                 <template v-for="(sentence, sidx) in tokens" :key="sidx">
                   <span
                     class="article-sentence"
-                    :class="{ 'is-playing': !isImported && isSentenceActive(pidx, sidx) }"
+                    :class="{ 'is-playing': !isImported && isReaderSentenceActive(pidx, sidx) }"
                     :data-sentence-key="`${pidx}-${sidx}`"
                   >
                     <template v-for="(token, idx) in sentence.tokens" :key="idx">
@@ -339,6 +339,27 @@
       </div>
     </Transition>
 
+    <GuidedReadingBar
+      v-if="article"
+      :active="guided.active.value"
+      :phase="guided.phase.value"
+      :settings="guided.settings.value"
+      :settings-open="guided.settingsOpen.value"
+      :current-group-index="guided.currentGroupIndex.value"
+      :total-groups="guided.totalGroups.value"
+      :pause-remaining-sec="guided.pauseRemainingSec.value"
+      :error-message="guided.errorMessage.value"
+      :status-notice="guided.statusNotice.value"
+      :mic-error="guided.micError.value"
+      :last-teacher-caption="guided.lastTeacherCaption.value"
+      @replay="guided.replayCurrent()"
+      @continue="guided.continueToNext()"
+      @retry="guided.retryConnection()"
+      @exit="guided.stop()"
+      @toggle-settings="guided.settingsOpen.value = !guided.settingsOpen.value"
+      @update-settings="guided.updateSettings($event)"
+    />
+
     <div v-if="article" class="bottom-bar">
       <div class="bottom-actions">
         <button class="btn-mode" :class="{ active: bilingualMode }" @click="toggleBilingual">
@@ -350,7 +371,7 @@
           :disabled="isImported ? !audioAvailable : !canRead"
           :title="(isImported ? isAudioPlaying : reading) ? t('news.stopReading') : t('news.readAloud')"
           :aria-label="(isImported ? isAudioPlaying : reading) ? t('news.stopReading') : t('news.readAloud')"
-          @click="isImported ? togglePlayAudio() : toggleReading()"
+          @click="onPrimaryReadClick"
         >
           <svg v-if="!(isImported ? isAudioPlaying : reading)" class="read-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
             <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02z"/>
@@ -359,6 +380,16 @@
           <svg v-else class="read-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
             <path d="M6 6h4v12H6V6zm8 0h4v12h-4V6z"/>
           </svg>
+        </button>
+        <button
+          type="button"
+          class="btn-guided"
+          :class="{ 'is-active': guided.active.value }"
+          :disabled="!canGuidedRead"
+          :title="guided.active.value ? t('reading.guidedStopTitle') : t('reading.guidedStartTitle')"
+          @click="toggleGuidedReading"
+        >
+          {{ guided.active.value ? t('reading.guidedActiveBtn') : t('reading.guidedBtn') }}
         </button>
         <button v-if="!isImported" class="btn-test" :disabled="testLoading" @click="goTest">
           {{ t('reading.test') }}
@@ -394,7 +425,9 @@ import { useI18n, getLocale } from "@/shared/i18n";
 import { useTargetLangStore } from "@/stores/targetLang.js";
 import { listen } from "@tauri-apps/api/event";
 import CoursewareModal from "./CoursewareModal.vue";
+import GuidedReadingBar from "./GuidedReadingBar.vue";
 import { READING_FEATURES } from "./classroom/features.js";
+import { useGuidedReading } from "./useGuidedReading.js";
 import {
   getReadingArticle,
   getImportedArticle,
@@ -468,6 +501,9 @@ const timelinePercent = computed(() => {
 });
 
 function isParagraphActive(pidx) {
+  if (guided?.active.value) {
+    return isImported.value && (guided.isParagraphActive(pidx) || activeParagraphIdx.value === pidx);
+  }
   return isImported.value && activeParagraphIdx.value === pidx;
 }
 
@@ -632,6 +668,10 @@ function formatParagraphTime(pidx) {
 
 function playFromParagraph(pidx) {
   if (!isImported.value) return;
+  if (guided.active.value) {
+    void guided.jumpToParagraph(pidx);
+    return;
+  }
   const p = importedParagraphs.value[pidx];
   if (!p || p.start === undefined || p.start === null) return;
   currentTime.value = p.start;
@@ -1265,6 +1305,77 @@ watch(activeSentence, async (val) => {
   el?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
 });
 
+const guided = useGuidedReading({
+  getArticleInfo: () => ({
+    title: article.value?.title || "",
+    isImported: isImported.value,
+    importedParagraphs: importedParagraphs.value,
+    paragraphs: paragraphTexts.value,
+    targetLang,
+    nativeLang: nativeLang || getLocale(),
+    cefrLevel,
+    bookmarkedParaIdx: bookmarkedParagraphIdx.value,
+  }),
+  getAudioEl: () => audioEl,
+  onBeforeStart: () => {
+    stopReading();
+    if (audioEl && !audioEl.paused) {
+      audioEl.pause();
+    }
+    pendingAutoPlay = false;
+  },
+});
+
+const canGuidedRead = computed(() => {
+  if (!article.value) return false;
+  if (isImported.value) {
+    return audioAvailable.value && importedParagraphs.value.length > 0;
+  }
+  return canRead.value;
+});
+
+function isReaderSentenceActive(pidx, sidx) {
+  return guided.active.value ? guided.isSentenceActive(pidx, sidx) : isSentenceActive(pidx, sidx);
+}
+
+async function onPrimaryReadClick() {
+  if (guided.active.value) {
+    await guided.stop();
+  }
+  if (isImported.value) {
+    togglePlayAudio();
+  } else {
+    toggleReading();
+  }
+}
+
+async function toggleGuidedReading() {
+  if (guided.active.value) {
+    await guided.stop();
+  } else {
+    await guided.start();
+  }
+}
+
+watch(
+  () => guided.activeTtsSentence.value,
+  async (val) => {
+    if (!guided.active.value || isImported.value || !val) return;
+    await nextTick();
+    const el = articleBodyEl.value?.querySelector?.(".article-sentence.is-playing");
+    el?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+  },
+);
+
+watch(
+  () => guided.currentGroupIndex.value,
+  async () => {
+    if (!guided.active.value || !isImported.value || !guided.currentGroup.value) return;
+    await nextTick();
+    scrollToParagraph(guided.currentGroup.value.startParaIdx, "smooth");
+  },
+);
+
 let targetLang = "es";
 let userId = "";
 let cefrLevel = "";
@@ -1469,6 +1580,7 @@ async function loadArticle() {
 
 async function regenerateArticle() {
   if (regenerating.value || !article.value) return;
+  if (guided.active.value) await guided.stop();
   regenerating.value = true;
   try {
     clearReadingBookmark(props.id, isImported.value);
@@ -1686,6 +1798,7 @@ async function retryFailedCoursewareChain(startChapterId) {
 function onChapterButtonClick(ch) {
   if (!ch) return;
   if (!legacyCoursewareEnabled) {
+    void guided.stop();
     stopReading(); audioEl?.pause(); isAudioPlaying.value = false;
     router.push({ name: "reading-classroom", params: { id: props.id, chapterId: ch.id } });
     return;

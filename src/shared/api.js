@@ -402,8 +402,12 @@ export function createApiClient(invoke) {
 
     // YouTube
     getChapterClassroom: (chapterId) => call("get_chapter_classroom_cmd", { chapterId }),
-    generateTopicTeachingPlan: (goal, locale, onProgress) =>
-      generatePlan("generate_topic_teaching_plan_cmd", { goal, locale }, onProgress),
+    generateTopicTeachingPlan: (goal, locale, onProgress, images = []) =>
+      generatePlan(
+        "generate_topic_teaching_plan_cmd",
+        Array.isArray(images) && images.length ? { goal, locale, images } : { goal, locale },
+        onProgress,
+      ),
     generateChapterTeachingPlan: (chapterId, regenerate = false, onProgress) =>
       generatePlan("generate_chapter_teaching_plan_cmd", { chapterId, regenerate }, onProgress),
     saveChapterClassroom: (chapterId, session) => call("save_chapter_classroom_cmd", { chapterId, session }),

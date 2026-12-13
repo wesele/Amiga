@@ -57,7 +57,7 @@
           :title="t('soulmate.settingsTitle')"
           :subtitle="t('soulmate.settingsSub')"
           to="/profile/soulmate"
-          :showDivider="false"
+          :showDivider="true"
         >
           <template #icon>
             <span class="soulmate-settings-icon" aria-hidden="true">
@@ -71,6 +71,18 @@
                 <circle cx="12" cy="12" r="1.35" fill="#FFC94D"/>
               </svg>
             </span>
+          </template>
+        </SettingsItem>
+        <SettingsItem
+          :title="t('reading.guidedSettingsTitle')"
+          :subtitle="guidedSettingsSubtitle"
+          to="/profile/guided-reading"
+          :showDivider="false"
+        >
+          <template #icon>
+            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="#10b981" aria-hidden="true">
+              <path d="M12 3a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h2v-8H5v-2a7 7 0 0 1 14 0v2h-3v8h2a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z"/>
+            </svg>
           </template>
         </SettingsItem>
       </div>
@@ -154,9 +166,17 @@ import { loadLearningContext } from "@/shared/learningContext.js";
 import { isTvLayoutMode, isTvMode, isWebMode } from "@/shared/appMode.js";
 import { learnSettingsSubtitleKey } from "@/shared/tvPolicy.js";
 import { requestInstallAppPrompt } from "@/shared/installAppPrompt.js";
+import { loadGuidedSettings } from "@/modules/reading/guidedReadingSegments.js";
 
 const { t, locale, setLocale } = useI18n();
 const learnSettingsSubKey = learnSettingsSubtitleKey(isTvMode);
+const guidedSettings = ref(loadGuidedSettings());
+const guidedSettingsSubtitle = computed(() =>
+  t("reading.guidedSettingsSub", {
+    pace: t(`reading.guidedPace_${guidedSettings.value.paceMode}`),
+    seconds: guidedSettings.value.pauseSeconds,
+  }),
+);
 const targetLangStore = useTargetLangStore();
 const user = ref(null);
 const currentTargetLang = computed(() => targetLangStore.code || "");
@@ -177,6 +197,7 @@ const uiLocales = [
 ];
 
 onMounted(async () => {
+  guidedSettings.value = loadGuidedSettings();
   try {
     const ctx = await loadLearningContext({
       targetLangStore,

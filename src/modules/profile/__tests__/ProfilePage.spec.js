@@ -147,4 +147,24 @@ describe("ProfilePage", () => {
     const sfcPath = resolve(dirname(fileURLToPath(import.meta.url)), "..", "ProfilePage.vue");
     expect(readFileSync(sfcPath, "utf8")).toContain('to="/profile/soulmate"');
   });
+
+  it("links to Guided Reading settings sub-page from the Me page", async () => {
+    localStorage.clear();
+    mockInvoke.mockImplementation((cmd) => {
+      if (cmd === "get_current_user") return Promise.resolve({ id: "u1", native_language: "zh" });
+      if (cmd === "get_learning_goals_cmd") return Promise.resolve([]);
+      if (cmd === "get_target_language_cmd") return Promise.resolve("es");
+      return Promise.resolve(null);
+    });
+    const wrapper = mountPage({ realSettings: true });
+    await flushPromises();
+
+    const guidedItem = wrapper.findAll(".settings-item")
+      .find((item) => item.text().includes("导读设置"));
+    expect(guidedItem).toBeTruthy();
+    expect(guidedItem.text()).toContain("标准节奏 · 停顿 4 秒");
+    expect(wrapper.findAll(".guided-setting-chip").length).toBe(0);
+    const sfcPath = resolve(dirname(fileURLToPath(import.meta.url)), "..", "ProfilePage.vue");
+    expect(readFileSync(sfcPath, "utf8")).toContain('to="/profile/guided-reading"');
+  });
 });

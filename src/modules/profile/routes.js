@@ -26,6 +26,12 @@ const routes = [
     component: () => import("./MultimodalConfigPage.vue"),
     meta: { parent: "settings" },
   },
+  {
+    path: "/profile/guided-reading",
+    name: "guided-reading-settings",
+    component: () => import("./GuidedSettingsPage.vue"),
+    meta: { parent: "profile" },
+  },
 ];
 
 export default routes;

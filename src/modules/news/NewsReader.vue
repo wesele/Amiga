@@ -72,7 +72,7 @@
           <template v-for="(sentence, sidx) in para" :key="sidx">
             <span
               class="article-sentence"
-              :class="{ 'is-playing': isSentenceActive(pidx, sidx) }"
+              :class="{ 'is-playing': isReaderSentenceActive(pidx, sidx) }"
               :data-sentence-key="`${pidx}-${sidx}`"
             >
               <template v-for="(token, idx) in sentence.tokens" :key="idx">
@@ -99,7 +99,7 @@
             <template v-for="(sentence, sidx) in para" :key="sidx">
               <span
                 class="article-sentence"
-                :class="{ 'is-playing': isSentenceActive(pidx, sidx) }"
+                :class="{ 'is-playing': isReaderSentenceActive(pidx, sidx) }"
                 :data-sentence-key="`${pidx}-${sidx}`"
               >
                 <template v-for="(token, idx) in sentence.tokens" :key="idx">
@@ -162,6 +162,26 @@
     </Transition>
 
     <!-- Fixed bottom bar: available once any body text is readable -->
+    <GuidedReadingBar
+      v-if="displayBody"
+      :active="guided.active.value"
+      :phase="guided.phase.value"
+      :settings="guided.settings.value"
+      :settings-open="guided.settingsOpen.value"
+      :current-group-index="guided.currentGroupIndex.value"
+      :total-groups="guided.totalGroups.value"
+      :pause-remaining-sec="guided.pauseRemainingSec.value"
+      :error-message="guided.errorMessage.value"
+      :status-notice="guided.statusNotice.value"
+      :mic-error="guided.micError.value"
+      :last-teacher-caption="guided.lastTeacherCaption.value"
+      @replay="guided.replayCurrent()"
+      @continue="guided.continueToNext()"
+      @retry="guided.retryConnection()"
+      @exit="guided.stop()"
+      @toggle-settings="guided.settingsOpen.value = !guided.settingsOpen.value"
+      @update-settings="guided.updateSettings($event)"
+    />
     <div v-if="displayBody" class="bottom-bar">
       <div class="mode-bar">
         <button
@@ -182,7 +202,7 @@
           :disabled="!canReadArticle"
           :title="reading ? t('news.stopReading') : t('news.readAloud')"
           :aria-label="reading ? t('news.stopReading') : t('news.readAloud')"
-          @click="toggleReading"
+          @click="onPrimaryReadClick"
         >
           <svg v-if="!reading" class="read-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
             <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02z"/>
@@ -191,6 +211,16 @@
           <svg v-else class="read-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
             <path d="M6 6h4v12H6V6zm8 0h4v12h-4V6z"/>
           </svg>
+        </button>
+        <button
+          type="button"
+          class="mode-btn guided-btn"
+          :class="{ 'is-active': guided.active.value }"
+          :disabled="!canGuidedRead"
+          :title="guided.active.value ? t('reading.guidedStopTitle') : t('reading.guidedStartTitle')"
+          @click="toggleGuidedReading"
+        >
+          {{ guided.active.value ? t('reading.guidedActiveBtn') : t('reading.guidedBtn') }}
         </button>
         <button
           v-if="!isTvLayoutMode"
@@ -235,6 +265,8 @@ import { useNewsArticleWords } from "./useNewsArticleWords.js";
 import { isTvLayoutMode } from "@/shared/appMode.js";
 import { shouldBlockUiOnRewrite } from "@/shared/tvPolicy.js";
 import { pushInPageBackHandler } from "@/shared/inPageBack.js";
+import GuidedReadingBar from "@/modules/reading/GuidedReadingBar.vue";
+import { useGuidedReading } from "@/modules/reading/useGuidedReading.js";
 
 const { t } = useI18n();
 const props = defineProps({ id: [String, Number] });
@@ -250,6 +282,7 @@ const startTime = ref(Date.now());
 let targetLang = "es";
 let userId = "";
 let currentLevel = "A1";
+let nativeLang = "";
 let unsubscribe = null;
 let rewriteGeneration = 0;
 
@@ -328,6 +361,9 @@ const {
 });
 
 watch(displayBody, () => {
+  if (guided.active.value) {
+    void guided.stop();
+  }
   if (reading.value) {
     stopReading();
   }
@@ -361,6 +397,51 @@ const {
   t,
 });
 
+const guided = useGuidedReading({
+  getArticleInfo: () => ({
+    title: articleTitle.value,
+    isImported: false,
+    paragraphs: rawParagraphStrings.value,
+    targetLang,
+    nativeLang: nativeLang || getLocale(),
+    cefrLevel: currentLevel,
+  }),
+  onBeforeStart: () => {
+    stopReading();
+  },
+});
+
+const canGuidedRead = computed(() => Boolean(displayBody.value) && canReadArticle.value);
+
+function isReaderSentenceActive(pidx, sidx) {
+  return guided.active.value ? guided.isSentenceActive(pidx, sidx) : isSentenceActive(pidx, sidx);
+}
+
+async function onPrimaryReadClick() {
+  if (guided.active.value) {
+    await guided.stop();
+  }
+  toggleReading();
+}
+
+async function toggleGuidedReading() {
+  if (guided.active.value) {
+    await guided.stop();
+  } else {
+    await guided.start();
+  }
+}
+
+watch(
+  () => guided.activeTtsSentence.value,
+  async (val) => {
+    if (!guided.active.value || !val) return;
+    await nextTick();
+    const el = articleBodyEl.value?.querySelector?.(".article-sentence.is-playing") || document.querySelector?.(".news-reader .article-sentence.is-playing");
+    el?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+  },
+);
+
 let releaseSelectionBack = null;
 
 onMounted(async () => {
@@ -383,6 +464,7 @@ onMounted(async () => {
     userId = ctx.user.id;
     targetLang = ctx.targetLang;
     currentLevel = ctx.cefr;
+    nativeLang = ctx.nativeLang || "";
     const art = await getArticle(Number(props.id));
     article.value = art;
     if (art.rewritten_body) {
@@ -420,6 +502,7 @@ onBeforeUnmount(async () => {
   releaseSelectionBack?.();
   releaseSelectionBack = null;
   cleanupSelectionTranslation();
+  void guided.stop();
   if (shareStatusTimer) {
     clearTimeout(shareStatusTimer);
     shareStatusTimer = null;
@@ -978,6 +1061,40 @@ html[data-app-mode="tv"] .header-title {
   cursor: default;
 }
 
+.bottom-bar {
+  padding: 10px 12px;
+}
+.mode-bar {
+  gap: 8px;
+  align-items: center;
+}
+.mode-btn {
+  min-width: 0;
+  padding: 9px 10px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.icon-btn {
+  flex: 0 0 44px;
+  width: 44px;
+  padding: 9px 0;
+}
+.guided-btn {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  color: #047857;
+  border-color: var(--green, #10b981);
+  background: rgba(16, 185, 129, 0.08);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.12);
+}
+.guided-btn:hover:not(:disabled),
+.guided-btn.is-active {
+  background: rgba(16, 185, 129, 0.18);
+}
+.guided-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
 .share-icon {
   flex-shrink: 0;
 }

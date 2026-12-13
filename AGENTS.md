@@ -41,8 +41,8 @@
 
 | 改动类型 | 必须做 |
 |----------|--------|
-| UI（`.vue` / `.css` / 布局 / 交互呈现） | 截图验证（见下）；测完删除截图文件 |
-| Rust / Tauri（`src-tauri/` 下 `.rs`、`Cargo.toml`、`tauri*.conf.json`、`capabilities/`） | `cd src-tauri && cargo build`；命令行为须在 Tauri 环境验证 |
+| UI（`.vue` / `.css` / 布局 / 交互呈现） | 截图验证（见下），须确认截图确实覆盖了**改动后的目标页面/控件状态**（仅截启动页/首页不能当作目标页验收）；测完删除截图文件 |
+| Rust / Tauri（`src-tauri/` 下 `.rs`、`Cargo.toml`、`tauri*.conf.json`、`capabilities/`） | `cd src-tauri && cargo build --no-default-features --bin idioma`（勿用裸 `cargo build` 覆盖 dev exe，详见 [Codex.md](./Codex.md)）；命令行为须在 Tauri 环境验证 |
 | Web 兼容层 / 代理（仅明确指定 Web 版本任务时） | `npm run test -- src/shared/web/__tests__` 与 `npm run build:web` |
 | 任意代码 | 跑最接近的测试；跨模块/迁移/权限改动扩大到 `npm run test:all`、`cargo fmt`、`cargo clippy` |
 | Android 原生（仅明确指定 Android 任务时） | 只改 `src-tauri/android/...`；Kotlin 改动后重启 dev 循环 |

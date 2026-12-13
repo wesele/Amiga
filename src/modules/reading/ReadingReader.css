@@ -580,7 +580,7 @@ html[data-app-mode="tv"] .para-translation:focus-visible {
   flex-shrink: 0;
   display: flex;
   justify-content: center;
-  padding: 12px 16px;
+  padding: 10px 12px;
   background: var(--surface);
   border-top: 1px solid var(--border);
 }
@@ -588,13 +588,14 @@ html[data-app-mode="tv"] .para-translation:focus-visible {
 .bottom-actions {
   width: 100%;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
 }
 
 .btn-mode,
 .btn-test,
 .btn-read,
+.btn-guided,
 .btn-rewrite {
   border-radius: var(--radius-md);
   font-family: inherit;
@@ -604,11 +605,13 @@ html[data-app-mode="tv"] .para-translation:focus-visible {
 
 .btn-mode {
   flex: 1;
-  padding: 10px 16px;
+  min-width: 0;
+  padding: 9px 10px;
   border: 1.5px solid var(--blue);
   background: var(--blue-bg);
   color: var(--blue);
-  font-size: 16px;
+  font-size: 14px;
+  white-space: nowrap;
   box-shadow: 0 0 0 2px rgba(28, 176, 246, 0.15);
 }
 
@@ -620,11 +623,13 @@ html[data-app-mode="tv"] .para-translation:focus-visible {
 
 .btn-test {
   flex: 1;
-  padding: 12px 16px;
+  min-width: 0;
+  padding: 10px 10px;
   border: none;
   background: var(--green);
   color: var(--white);
-  font-size: 15px;
+  font-size: 14px;
+  white-space: nowrap;
   transition: opacity var(--transition);
 }
 
@@ -638,13 +643,13 @@ html[data-app-mode="tv"] .para-translation:focus-visible {
 }
 
 .btn-read {
-  flex: 0 0 52px;
-  width: 52px;
-  padding: 10px 0;
+  flex: 0 0 44px;
+  width: 44px;
+  padding: 9px 0;
   border: 1.5px solid var(--purple, #7c3aed);
   background: rgba(124, 58, 237, 0.08);
   color: var(--purple, #7c3aed);
-  font-size: 16px;
+  font-size: 14px;
   box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.12);
   display: inline-flex;
   align-items: center;
@@ -663,6 +668,27 @@ html[data-app-mode="tv"] .para-translation:focus-visible {
 
 .read-icon {
   flex-shrink: 0;
+}
+
+.btn-guided {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1.5px solid var(--green, #10b981);
+  background: rgba(16, 185, 129, 0.08);
+  color: #047857;
+  font-size: 14px;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.12);
+  white-space: nowrap;
+}
+
+.btn-guided:hover:not(:disabled),
+.btn-guided.is-active {
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.btn-guided:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .btn-rewrite {

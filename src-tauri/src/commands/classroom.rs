@@ -51,6 +51,7 @@ pub async fn generate_topic_teaching_plan_cmd(
     llm: State<'_, LlmState>,
     goal: String,
     locale: String,
+    images: Option<Vec<String>>,
     request_id: Option<String>,
 ) -> Result<Value, String> {
     classroom::generate_topic_plan(
@@ -58,6 +59,7 @@ pub async fn generate_topic_teaching_plan_cmd(
         &llm.client,
         &goal,
         &locale,
+        images.as_deref().unwrap_or(&[]),
         report_progress(app, request_id),
     )
     .await

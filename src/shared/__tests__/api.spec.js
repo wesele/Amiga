@@ -351,6 +351,22 @@ describe("API module", () => {
         nativeLang: "zh",
       });
     });
+
+    it("generateTopicTeachingPlan passes images only when provided", async () => {
+      await api.generateTopicTeachingPlan("学西班牙语", "zh");
+      expect(mockInvoke).toHaveBeenLastCalledWith("generate_topic_teaching_plan_cmd", {
+        goal: "学西班牙语",
+        locale: "zh",
+      });
+
+      const images = ["data:image/png;base64,AAA", "data:image/jpeg;base64,BBB"];
+      await api.generateTopicTeachingPlan("", "zh", undefined, images);
+      expect(mockInvoke).toHaveBeenLastCalledWith("generate_topic_teaching_plan_cmd", {
+        goal: "",
+        locale: "zh",
+        images,
+      });
+    });
   });
 
   describe("Mock integration", () => {

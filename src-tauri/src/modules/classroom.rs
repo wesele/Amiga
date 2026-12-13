@@ -313,31 +313,89 @@ fn topic_plan(raw: &Value, goal: &str, default_language: &str) -> Result<Value, 
     }))
 }
 
+const MAX_TOPIC_GOAL_CHARS: usize = 16_000;
+const MAX_TOPIC_IMAGES: usize = 6;
+const MAX_TOPIC_IMAGE_BYTES: usize = 6 * 1024 * 1024;
+const MAX_TOPIC_TOTAL_IMAGE_BYTES: usize = 20 * 1024 * 1024;
+
+fn is_valid_image_data_url(url: &str) -> bool {
+    let Some(rest) = url.strip_prefix("data:image/") else {
+        return false;
+    };
+    let Some((mime_subtype, payload)) = rest.split_once(";base64,") else {
+        return false;
+    };
+    let valid_subtype = matches!(
+        mime_subtype.to_ascii_lowercase().as_str(),
+        "png" | "jpeg" | "jpg" | "webp" | "gif"
+    );
+    valid_subtype
+        && !payload.is_empty()
+        && payload
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'+' | b'/' | b'='))
+}
+
+fn validate_topic_inputs(goal: &str, images: &[String]) -> Result<(String, Vec<String>), String> {
+    let goal = goal.trim().to_string();
+    if goal.chars().count() > MAX_TOPIC_GOAL_CHARS {
+        return Err(format!("学习目标或题目不能超过 {MAX_TOPIC_GOAL_CHARS} 字"));
+    }
+    if images.len() > MAX_TOPIC_IMAGES {
+        return Err(format!("最多支持上传 {MAX_TOPIC_IMAGES} 张图片"));
+    }
+    let mut cleaned_images = Vec::with_capacity(images.len());
+    let mut total_bytes = 0usize;
+    for raw in images {
+        let trimmed = raw.trim();
+        if trimmed.len() > MAX_TOPIC_IMAGE_BYTES || !is_valid_image_data_url(trimmed) {
+            return Err("图片格式无效或单张体积过大，请重新选择图片".into());
+        }
+        total_bytes = total_bytes.saturating_add(trimmed.len());
+        if total_bytes > MAX_TOPIC_TOTAL_IMAGE_BYTES {
+            return Err("图片总体积过大，请减少图片数量或压缩后重试".into());
+        }
+        cleaned_images.push(trimmed.to_string());
+    }
+    if goal.is_empty() && cleaned_images.is_empty() {
+        return Err("请输入 1 至 16000 字的学习目标或题目，或上传至少 1 张图片".into());
+    }
+    Ok((goal, cleaned_images))
+}
+
 pub async fn generate_topic_plan(
     db: &DatabasePool,
     client: &llm::LlmClient,
     goal: &str,
     locale: &str,
+    images: &[String],
     report: impl Fn(PlanStage, TokenProgress),
 ) -> Result<Value, String> {
-    let goal = goal.trim();
-    if goal.is_empty() || goal.chars().count() > 16000 {
-        return Err("请输入 1 至 16000 字的学习目标或题目".into());
-    }
+    let (goal, validated_images) = validate_topic_inputs(goal, images)?;
     let default_language = match locale {
         "en" => "en",
         "es" => "es",
         _ => "zh",
     };
+    let context = if validated_images.is_empty() {
+        json!({"learning_goal": goal, "default_language": default_language})
+    } else {
+        json!({
+            "learning_goal": goal,
+            "image_count": validated_images.len(),
+            "default_language": default_language
+        })
+    };
     let raw = request_plan(
         db,
         client,
         TOPIC_PROMPT,
-        &json!({"learning_goal": goal, "default_language": default_language}),
+        &context,
+        &validated_images,
         &report,
     )
     .await?;
-    topic_plan(&raw, goal, default_language)
+    topic_plan(&raw, &goal, default_language)
 }
 
 async fn request_plan(
@@ -345,6 +403,7 @@ async fn request_plan(
     client: &llm::LlmClient,
     prompt: &str,
     context: &Value,
+    images: &[String],
     report: &impl Fn(PlanStage, TokenProgress),
 ) -> Result<Value, String> {
     report(PlanStage::Generating, None);
@@ -352,14 +411,8 @@ async fn request_plan(
         .chat_for_teaching_plan(
             db,
             vec![
-                llm::ChatMessage {
-                    role: "system".into(),
-                    content: format!("{prompt}\n\n{DIAGRAM_PROMPT}"),
-                },
-                llm::ChatMessage {
-                    role: "user".into(),
-                    content: context.to_string(),
-                },
+                llm::TeachingPlanMessage::text("system", format!("{prompt}\n\n{DIAGRAM_PROMPT}")),
+                llm::TeachingPlanMessage::with_images("user", context.to_string(), images),
             ],
             |count| report(PlanStage::Generating, Some(count)),
         )
@@ -413,7 +466,7 @@ pub async fn generate_plan(
         return Err("本节没有字幕".into());
     }
     let context = json!({"title":chapter.title,"native_language":native,"target_language":article.target_language,"cefr_level":article.cefr_level.unwrap_or_else(||"A2".into()),"paragraphs":source});
-    let raw = request_plan(db, client, PLAN_PROMPT, &context, &report).await?;
+    let raw = request_plan(db, client, PLAN_PROMPT, &context, &[], &report).await?;
     let version = uuid::Uuid::new_v4().to_string();
     let plan = normalize_plan(&raw, &context, &version)?;
     report(PlanStage::Saving, None);
@@ -701,5 +754,30 @@ mod tests {
         assert!(plan["nodes"][0].get("source").is_none());
         raw["nodes"][0]["beats"][0]["board_text"] = json!("");
         assert!(topic_plan(&raw, goal, "en").is_err());
+    }
+
+    #[test]
+    fn validate_topic_inputs_allows_images_without_text_and_rejects_invalid_payloads() {
+        assert!(validate_topic_inputs("   ", &[]).is_err());
+
+        let valid_imgs = vec![
+            "data:image/png;base64,iVBORw0KGgo=".to_string(),
+            "data:image/jpeg;base64,/9j/4AAQ".to_string(),
+        ];
+        let (goal, cleaned) = validate_topic_inputs("  ", &valid_imgs).unwrap();
+        assert!(goal.is_empty());
+        assert_eq!(cleaned.len(), 2);
+
+        let too_many = vec!["data:image/png;base64,AA==".to_string(); MAX_TOPIC_IMAGES + 1];
+        assert!(validate_topic_inputs("题目", &too_many).is_err());
+
+        let invalid_mime = vec!["data:text/plain;base64,SGVsbG8=".to_string()];
+        assert!(validate_topic_inputs("题目", &invalid_mime).is_err());
+
+        let invalid_svg = vec!["data:image/svg+xml;base64,PHN2Zz4=".to_string()];
+        assert!(validate_topic_inputs("题目", &invalid_svg).is_err());
+
+        let empty_b64 = vec!["data:image/png;base64,".to_string()];
+        assert!(validate_topic_inputs("题目", &empty_b64).is_err());
     }
 }

@@ -234,6 +234,61 @@ pub(crate) struct ChatMessage {
     pub(crate) content: String,
 }
 
+#[derive(Debug, Serialize, Clone, PartialEq, Eq)]
+#[serde(untagged)]
+pub(crate) enum TeachingPlanContent {
+    Text(String),
+    Parts(Vec<TeachingPlanContentPart>),
+}
+
+#[derive(Debug, Serialize, Clone, PartialEq, Eq)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub(crate) enum TeachingPlanContentPart {
+    Text { text: String },
+    ImageUrl { image_url: TeachingPlanImageUrl },
+}
+
+#[derive(Debug, Serialize, Clone, PartialEq, Eq)]
+pub(crate) struct TeachingPlanImageUrl {
+    pub(crate) url: String,
+}
+
+#[derive(Debug, Serialize, Clone, PartialEq, Eq)]
+pub(crate) struct TeachingPlanMessage {
+    pub(crate) role: String,
+    pub(crate) content: TeachingPlanContent,
+}
+
+impl TeachingPlanMessage {
+    pub(crate) fn text(role: impl Into<String>, content: impl Into<String>) -> Self {
+        Self {
+            role: role.into(),
+            content: TeachingPlanContent::Text(content.into()),
+        }
+    }
+
+    pub(crate) fn with_images(
+        role: impl Into<String>,
+        text: impl Into<String>,
+        images: &[String],
+    ) -> Self {
+        if images.is_empty() {
+            return Self::text(role, text);
+        }
+        let mut parts = Vec::with_capacity(1 + images.len());
+        parts.push(TeachingPlanContentPart::Text { text: text.into() });
+        for url in images {
+            parts.push(TeachingPlanContentPart::ImageUrl {
+                image_url: TeachingPlanImageUrl { url: url.clone() },
+            });
+        }
+        Self {
+            role: role.into(),
+            content: TeachingPlanContent::Parts(parts),
+        }
+    }
+}
+
 #[derive(Debug, Deserialize)]
 #[allow(dead_code)]
 struct ChatResponse {
@@ -334,8 +389,15 @@ impl StreamedCompletion {
         }
         let event: Value =
             serde_json::from_str(data).map_err(|e| format!("Invalid stream response: {e}"))?;
-        if event.get("error").is_some_and(|error| !error.is_null()) {
-            return Err("大模型返回了流式生成错误，请重试".into());
+        if let Some(error) = event.get("error").filter(|error| !error.is_null()) {
+            let detail = error
+                .get("message")
+                .and_then(Value::as_str)
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(str::to_string)
+                .unwrap_or_else(|| error.to_string());
+            return Err(format!("大模型返回了流式生成错误：{detail}"));
         }
         if let Some(tokens) = completion_tokens(&event) {
             self.tokens = Some(tokens);
@@ -388,6 +450,48 @@ fn reasoning_answer(reasoning: &str) -> &str {
         }
     }
     reasoning
+}
+
+fn looks_like_unsupported_image_error(err: &str) -> bool {
+    let lower = err.to_ascii_lowercase();
+    let mentions_image = [
+        "image",
+        "image_url",
+        "vision",
+        "multimodal",
+        "multi-modal",
+        "expected a string",
+        "unknown variant",
+        "deserialize",
+        "media",
+    ]
+    .iter()
+    .any(|needle| lower.contains(needle));
+    let indicates_rejection = [
+        "not support",
+        "unsupported",
+        "does not support",
+        "cannot",
+        "invalid",
+        "expected a string",
+        "unknown variant",
+        "not allowed",
+        "400",
+        "415",
+        "422",
+    ]
+    .iter()
+    .any(|needle| lower.contains(needle));
+    mentions_image && indicates_rejection
+}
+
+fn format_teaching_plan_error(err: String, has_images: bool) -> String {
+    if has_images && looks_like_unsupported_image_error(&err) {
+        return format!(
+            "当前选择的模型不支持图片输入，请在设置中更换支持视觉（Vision）的模型：{err}"
+        );
+    }
+    err
 }
 
 fn apply_thinking_params(body: &mut serde_json::Value, config: &ModelConfig) {
@@ -649,11 +753,14 @@ impl LlmClient {
     pub async fn chat_for_teaching_plan(
         &self,
         db: &DatabasePool,
-        messages: Vec<ChatMessage>,
+        messages: Vec<TeachingPlanMessage>,
         report: impl Fn(CompletionProgress),
     ) -> Result<String, String> {
         const MAX_TOKENS: u32 = 8192;
         const TIMEOUT_SECS: u64 = 120;
+        let has_images = messages
+            .iter()
+            .any(|m| matches!(m.content, TeachingPlanContent::Parts(_)));
         let config = get_llm_config(db)?;
         let active = config.active()?;
         let mut body = serde_json::json!({
@@ -678,7 +785,9 @@ impl LlmClient {
             if rejected(response.status()) {
                 body.as_object_mut().unwrap().remove("stream");
                 response = self.send_completion(active, &body, TIMEOUT_SECS).await?;
-                return Self::read_completion(response, report).await;
+                return Self::read_completion(response, report)
+                    .await
+                    .map_err(|err| format_teaching_plan_error(err, has_images));
             }
         }
         let json_response = response
@@ -686,10 +795,12 @@ impl LlmClient {
             .get(reqwest::header::CONTENT_TYPE)
             .and_then(|value| value.to_str().ok())
             .is_some_and(|value| value.contains("/json") || value.contains("+json"));
-        if !response.status().is_success() || json_response {
-            return Self::read_completion(response, report).await;
-        }
-        Self::read_streamed_completion(response, report).await
+        let result = if !response.status().is_success() || json_response {
+            Self::read_completion(response, report).await
+        } else {
+            Self::read_streamed_completion(response, report).await
+        };
+        result.map_err(|err| format_teaching_plan_error(err, has_images))
     }
 
     async fn read_streamed_completion(
@@ -2251,6 +2362,46 @@ mod tests {
         let pool_cfg = get_multimodal_config(&db).unwrap();
         assert_eq!(pool_cfg.custom_api_keys.len(), 2);
         assert_eq!(pool_cfg.custom_api_keys[1].api_key, "AIza-2");
+    }
+
+    #[test]
+    fn teaching_plan_message_serializes_text_or_multimodal_parts() {
+        let plain = TeachingPlanMessage::with_images("user", "solve this", &[]);
+        let plain_json = serde_json::to_value(&plain).unwrap();
+        assert_eq!(
+            plain_json,
+            serde_json::json!({"role": "user", "content": "solve this"})
+        );
+
+        let imgs = vec![
+            "data:image/png;base64,AAA".to_string(),
+            "data:image/jpeg;base64,BBB".to_string(),
+        ];
+        let multi = TeachingPlanMessage::with_images("user", "solve these", &imgs);
+        let multi_json = serde_json::to_value(&multi).unwrap();
+        assert_eq!(
+            multi_json,
+            serde_json::json!({
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": "solve these"},
+                    {"type": "image_url", "image_url": {"url": "data:image/png;base64,AAA"}},
+                    {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,BBB"}}
+                ]
+            })
+        );
+    }
+
+    #[test]
+    fn format_teaching_plan_error_flags_unsupported_image_models() {
+        let raw = "API error 400 Bad Request: model does not support image_url input".to_string();
+        let formatted = format_teaching_plan_error(raw.clone(), true);
+        assert!(formatted.contains("当前选择的模型不支持图片输入"));
+        assert!(formatted.contains(&raw));
+
+        assert_eq!(format_teaching_plan_error(raw.clone(), false), raw);
+        let timeout = "大模型请求超时（120 秒），请检查网络或稍后重试".to_string();
+        assert_eq!(format_teaching_plan_error(timeout.clone(), true), timeout);
     }
 
     #[tokio::test]

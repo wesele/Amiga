@@ -21,6 +21,12 @@
 - PowerShell 里直接跑 `npm run ...` 可能被执行策略拦截 `npm.ps1`（提示「禁止运行脚本」）。本项目一律用 `npm.cmd run ...`。
 - 管道会吃掉退出码：`npm test | tail` 的退出码是 `tail` 的。判断测试是否真的通过，看输出里的 `failed` / `Test Files`，或别接管道。
 
+## Windows 本地调试编译（`custom-protocol` 踩坑）
+
+- `src-tauri/Cargo.toml` 默认开启 `custom-protocol`（会内嵌 `../dist` 静态产物而非连接 Vite `http://localhost:1420`）。本地调试构建 `idioma.exe` **必须**使用 `cargo build --no-default-features --bin idioma`（与 `scripts/start-windows-dev.ps1` 一致），**禁止**在调试流程中直接跑裸 `cargo build` 覆盖 `src-tauri/target/debug/idioma.exe`——不仅会加载旧 `dist/` 导致前端改动不生效，还会把 exe 时间戳刷到最新，导致 `run-windows.bat` 的新鲜度检查跳过重编。
+- 仅做编译/类型检查或跑单元测试时，优先用 `cargo check` / `cargo test`，不要无故覆盖 `idioma.exe`。
+- 重编 `idioma.exe` 前须确保没有旧的 `src-tauri/target/debug/idioma.exe` 进程在运行（`run-windows.bat` 在启动新实例前才杀旧进程，编译阶段不会先杀），否则会因文件被占用报 `os error 5`（拒绝访问）。
+
 ## 数据文件
 
 - `content-studio/data/vocabulary.json` 与 `unit-framework.json` 被 Rust `include_str!` 在**编译期**嵌入，已纳入 git。改动后必须重新 `cargo build` 才生效。

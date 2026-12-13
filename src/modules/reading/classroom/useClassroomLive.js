@@ -25,7 +25,11 @@ export function useClassroomLive({
   onEvent = () => {},
   onTool = () => ({ ok: false }),
   acceptOutput = () => true,
+  tools = classroomTools,
+  defaultModel = "gemini-3.8-live",
 } = {}) {
+  const declaredTools = Array.isArray(tools) ? tools : classroomTools;
+  const toolMap = new Map(declaredTools.map((tool) => [tool.name, tool]));
   const status = ref("idle");
   const error = ref("");
   const micError = ref("");
@@ -57,6 +61,8 @@ export function useClassroomLive({
   let queuedSendDuringRotation = null;
   let lastDispatchedText = null;
   let recentDialogue = [];
+  let vadFrames = 0;
+  let lastMicActivityAt = 0;
 
   function appendDialogue(role, chunk) {
     const text = String(chunk || "");
@@ -360,10 +366,15 @@ export function useClassroomLive({
         } catch {
           result = { ok: false, reason: "Invalid classroom state" };
         }
+        const isNonBlocking = toolMap.get(call.name)?.behavior === "NON_BLOCKING";
         write({
           toolResponse: {
             functionResponses: [
-              { id: call.id, name: call.name, response: { result, scheduling: "SILENT" } },
+              {
+                id: call.id,
+                name: call.name,
+                response: isNonBlocking ? { result, scheduling: "SILENT" } : { result },
+              },
             ],
           },
         });
@@ -405,11 +416,11 @@ export function useClassroomLive({
     current.onopen = () => {
       if (socket !== current) return;
       const payload = buildGeminiLiveSetupPayload({
-        model: activeConfig.model || "gemini-3.8-live",
+        model: activeConfig.model || defaultModel,
         systemInstruction: instructionToUse,
         silenceDurationMs: 1200,
       });
-      payload.setup.tools = [{ functionDeclarations: classroomTools }];
+      payload.setup.tools = [{ functionDeclarations: declaredTools }];
       payload.setup.sessionResumption = sessionHandle ? { handle: sessionHandle } : {};
       payload.setup.contextWindowCompression = { slidingWindow: {} };
       write(payload);
@@ -507,6 +518,7 @@ export function useClassroomLive({
   }
   async function stopMic() {
     micGeneration += 1;
+    vadFrames = 0;
     micEnabled.value = false;
     if (stream) for (const track of stream.getTracks()) track.stop();
     stream = null;
@@ -558,6 +570,23 @@ export function useClassroomLive({
           capturedAt - samples.length / input.sampleRate < captureBlockedThrough
         )
           return;
+        if (!speaking.value && samples.length > 0) {
+          let sumSq = 0;
+          for (let i = 0; i < samples.length; i++) sumSq += samples[i] * samples[i];
+          const rms = Math.sqrt(sumSq / samples.length);
+          if (rms >= 0.02) {
+            vadFrames += 1;
+            const now = Date.now();
+            if (vadFrames >= 2 && now - lastMicActivityAt > 400) {
+              lastMicActivityAt = now;
+              emit({ type: "mic_activity" });
+            }
+          } else {
+            vadFrames = 0;
+          }
+        } else {
+          vadFrames = 0;
+        }
         write({
           realtimeInput: {
             audio: {
