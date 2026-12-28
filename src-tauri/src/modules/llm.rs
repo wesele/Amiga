@@ -15,7 +15,7 @@ pub const BUILTIN_API_KEY: &str =
     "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";
 pub const BUILTIN_MODEL: &str = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning";
 /// Default multimodal model for speaking scoring (transcribe + rubric).
-pub const MULTIMODAL_BUILTIN_MODEL: &str = "gemini-3.8-live";
+pub const MULTIMODAL_BUILTIN_MODEL: &str = "gemini-4-live";
 pub const MULTIMODAL_BUILTIN_BASE_URL: &str = "https://generativelanguage.googleapis.com";
 const ENV_BUILTIN_BASE_URL: &str = "IDIOMA_BUILTIN_LLM_BASE_URL";
 const ENV_BUILTIN_API_KEY: &str = "IDIOMA_BUILTIN_LLM_API_KEY";
@@ -2342,7 +2342,7 @@ mod tests {
             "https://generativelanguage.googleapis.com",
         )
         .unwrap();
-        save_llm_setting(&db, "multimodal_model", "gemini-3.8-live").unwrap();
+        save_llm_setting(&db, "multimodal_model", "gemini-4-live").unwrap();
         save_llm_setting(&db, "multimodal_api_key", "AIza-Legacy").unwrap();
 
         let legacy_cfg = get_multimodal_config(&db).unwrap();

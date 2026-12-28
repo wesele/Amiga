@@ -1,13 +1,14 @@
 import SpeakingTopicList from "./SpeakingTopicList.vue";
 import SpeakingDialogue from "./SpeakingDialogue.vue";
 import SpeakingSummary from "./SpeakingSummary.vue";
+import { practiceTabName } from "@/shared/appMode.js";
 
 export default [
   {
     path: "/learn/speaking",
     name: "speaking",
     component: SpeakingTopicList,
-    meta: { parent: "learn" },
+    meta: { parent: practiceTabName },
   },
   {
     path: "/learn/speaking/:topicId",

@@ -167,4 +167,22 @@ describe("ProfilePage", () => {
     const sfcPath = resolve(dirname(fileURLToPath(import.meta.url)), "..", "ProfilePage.vue");
     expect(readFileSync(sfcPath, "utf8")).toContain('to="/profile/guided-reading"');
   });
+
+  it("links to Learning Track (achievements) sub-page from the Me page", async () => {
+    mockInvoke.mockImplementation((cmd) => {
+      if (cmd === "get_current_user") return Promise.resolve({ id: "u1", native_language: "zh" });
+      if (cmd === "get_learning_goals_cmd") return Promise.resolve([]);
+      if (cmd === "get_target_language_cmd") return Promise.resolve("es");
+      return Promise.resolve(null);
+    });
+    const wrapper = mountPage({ realSettings: true });
+    await flushPromises();
+
+    const historyItem = wrapper.findAll(".settings-item")
+      .find((item) => item.text().includes("学习轨迹"));
+    expect(historyItem).toBeTruthy();
+    expect(historyItem.text()).toContain("最近 12 周学习轨迹");
+    const sfcPath = resolve(dirname(fileURLToPath(import.meta.url)), "..", "ProfilePage.vue");
+    expect(readFileSync(sfcPath, "utf8")).toContain('to="/achievements"');
+  });
 });

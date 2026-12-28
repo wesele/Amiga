@@ -107,8 +107,169 @@ pub fn all_migrations() -> Vec<(i32, &'static str, &'static str)> {
             MIGRATION_V24,
         ),
         (25, "Add versioned chapter teaching plans and classroom sessions", MIGRATION_V25),
+        (26, "Add scientific learning engine tables (le_*)", MIGRATION_V26),
+        (
+            27,
+            "Upgrade saved gemini-3.8-live multimodal model to gemini-4-live",
+            MIGRATION_V27,
+        ),
+        (
+            28,
+            "Reconcile vocab_bank with vocabulary.json and deduplicate user_vocab",
+            MIGRATION_V28,
+        ),
+        (
+            29,
+            "Mark cloud sync dirty when local learning engine state exists",
+            MIGRATION_V29,
+        ),
     ]
 }
+
+const MIGRATION_V29: &str = r#"
+INSERT INTO app_settings (key, value)
+SELECT 'cloud_sync_dirty', '1'
+WHERE EXISTS (
+    SELECT 1 FROM le_params WHERE placement_completed = 1 OR updated_ts > 0
+)
+   OR EXISTS (SELECT 1 FROM le_events)
+   OR EXISTS (SELECT 1 FROM le_item_state)
+ON CONFLICT(key) DO UPDATE SET value = '1';
+"#;
+
+const MIGRATION_V28: &str = r#"
+-- Force import_vocab_bank() on next startup to reconcile stale graded entries
+-- and merge duplicate D-level / cross-level user_vocab rows with vocabulary.json.
+DELETE FROM app_settings WHERE key = 'vocab_bank_content_fingerprint';
+INSERT INTO app_settings (key, value) VALUES ('cloud_sync_dirty', '1')
+ON CONFLICT(key) DO UPDATE SET value = '1';
+"#;
+
+const MIGRATION_V27: &str = r#"
+UPDATE app_settings
+SET value = 'gemini-4-live'
+WHERE key = 'multimodal_model'
+  AND LOWER(REPLACE(TRIM(value), 'models/', '')) IN (
+      'gemini-3.8-live',
+      'gemini-3.8-live-extended-thinking'
+  );
+"#;
+
+const MIGRATION_V26: &str = r#"
+CREATE TABLE IF NOT EXISTS le_items (
+    id TEXT PRIMARY KEY,
+    target_lang TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK(kind IN ('vocab', 'grammar', 'phonetic', 'function')),
+    cefr_level TEXT NOT NULL CHECK(cefr_level IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
+    key_text TEXT NOT NULL,
+    display_text TEXT NOT NULL,
+    translation_zh TEXT NOT NULL DEFAULT '',
+    weight REAL NOT NULL DEFAULT 1.0,
+    meta_json TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(target_lang, kind, key_text)
+);
+
+CREATE INDEX IF NOT EXISTS idx_le_items_lang_level
+    ON le_items(target_lang, cefr_level, kind);
+
+CREATE TABLE IF NOT EXISTS le_item_state (
+    user_id TEXT NOT NULL,
+    target_lang TEXT NOT NULL,
+    item_id TEXT NOT NULL REFERENCES le_items(id) ON DELETE CASCADE,
+    channel TEXT NOT NULL CHECK(channel IN ('listen', 'speak')),
+    stability REAL NOT NULL,
+    difficulty REAL NOT NULL,
+    reps INTEGER NOT NULL DEFAULT 0,
+    lapses INTEGER NOT NULL DEFAULT 0,
+    last_review_ts INTEGER NOT NULL,
+    last_review_day TEXT NOT NULL,
+    same_day_reps INTEGER NOT NULL DEFAULT 0,
+    last_grade INTEGER NOT NULL DEFAULT 3,
+    PRIMARY KEY (user_id, target_lang, item_id, channel)
+);
+
+CREATE INDEX IF NOT EXISTS idx_le_item_state_user_lang
+    ON le_item_state(user_id, target_lang, channel);
+
+CREATE TABLE IF NOT EXISTS le_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_uuid TEXT NOT NULL UNIQUE,
+    user_id TEXT NOT NULL,
+    target_lang TEXT NOT NULL,
+    event_ts INTEGER NOT NULL,
+    local_date TEXT NOT NULL,
+    event_type TEXT NOT NULL CHECK(event_type IN ('review', 'task_outcome', 'placement', 'skip', 'scene_change')),
+    session_id TEXT,
+    task_type TEXT,
+    channel TEXT CHECK(channel IN ('listen', 'speak')),
+    item_id TEXT,
+    grade INTEGER,
+    score REAL,
+    difficulty_b REAL,
+    duration_sec INTEGER NOT NULL DEFAULT 0,
+    is_probe INTEGER NOT NULL DEFAULT 0,
+    predicted_r REAL,
+    payload_json TEXT NOT NULL DEFAULT '{}'
+);
+
+CREATE INDEX IF NOT EXISTS idx_le_events_user_lang_ts
+    ON le_events(user_id, target_lang, event_ts);
+
+CREATE INDEX IF NOT EXISTS idx_le_events_user_lang_date
+    ON le_events(user_id, target_lang, local_date);
+
+CREATE TABLE IF NOT EXISTS le_task_bank (
+    id TEXT PRIMARY KEY,
+    target_lang TEXT NOT NULL,
+    task_type TEXT NOT NULL CHECK(task_type IN ('flashcard', 'listening_comp', 'dictation', 'shadowing', 'situational_qa')),
+    channel TEXT NOT NULL CHECK(channel IN ('listen', 'speak')),
+    cefr_level TEXT NOT NULL CHECK(cefr_level IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
+    difficulty_b REAL NOT NULL DEFAULT 0.0,
+    est_duration_sec INTEGER NOT NULL DEFAULT 45,
+    target_item_ids_json TEXT NOT NULL DEFAULT '[]',
+    content_json TEXT NOT NULL DEFAULT '{}',
+    audio_ref TEXT,
+    source TEXT NOT NULL DEFAULT 'builtin',
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_le_task_bank_lookup
+    ON le_task_bank(target_lang, task_type, cefr_level);
+
+CREATE TABLE IF NOT EXISTS le_daily_snapshot (
+    user_id TEXT NOT NULL,
+    target_lang TEXT NOT NULL,
+    local_date TEXT NOT NULL,
+    listen_level_val REAL NOT NULL,
+    speak_level_val REAL NOT NULL,
+    listen_sigma REAL NOT NULL,
+    speak_sigma REAL NOT NULL,
+    study_minutes REAL NOT NULL DEFAULT 0.0,
+    effective_gain REAL NOT NULL DEFAULT 0.0,
+    saturation_ratio REAL NOT NULL DEFAULT 0.0,
+    PRIMARY KEY (user_id, target_lang, local_date)
+);
+
+CREATE TABLE IF NOT EXISTS le_params (
+    user_id TEXT NOT NULL,
+    target_lang TEXT NOT NULL,
+    listen_theta REAL NOT NULL DEFAULT -2.5,
+    listen_sigma REAL NOT NULL DEFAULT 1.2,
+    speak_theta REAL NOT NULL DEFAULT -2.7,
+    speak_sigma REAL NOT NULL DEFAULT 1.2,
+    stability_scale REAL NOT NULL DEFAULT 1.0,
+    decay_scale REAL NOT NULL DEFAULT 1.0,
+    daily_goal_minutes INTEGER NOT NULL DEFAULT 20,
+    placement_completed INTEGER NOT NULL DEFAULT 0,
+    quiet_mode INTEGER NOT NULL DEFAULT 0,
+    silent_mode INTEGER NOT NULL DEFAULT 0,
+    task_skip_penalty_json TEXT NOT NULL DEFAULT '{}',
+    calibration_rmse REAL,
+    updated_ts INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (user_id, target_lang)
+);
+"#;
 
 const MIGRATION_V25: &str = r#"
 CREATE TABLE IF NOT EXISTS chapter_classrooms (

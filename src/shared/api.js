@@ -41,7 +41,7 @@ if (_isWebRuntime) {
         builtin: {
           base_url: "https://generativelanguage.googleapis.com",
           api_key: "nvapi-secret-key-1234567890ABCDEF",
-          model: "gemini-3.8-live",
+          model: "gemini-4-live",
         },
         custom: {
           base_url: "https://api.openai.com/v1",
@@ -146,7 +146,7 @@ if (_isWebRuntime) {
         voice_name: "Puck",
         goals: ["g1", "g2", "g3"],
         system_instruction: "Roleplay barista",
-        live_model: "gemini-3.8-live",
+        live_model: "gemini-4-live",
         live_base_url: "https://generativelanguage.googleapis.com",
         live_api_key: "AIzaSyMockKeyForPreview",
       };
@@ -490,6 +490,28 @@ export function createApiClient(invoke) {
       call("check_cloud_restore_cmd", { nickname }),
     restoreFromCloudWizard: (nickname) =>
       call("restore_from_cloud_wizard_cmd", { nickname }),
+
+    // Scientific learning engine
+    leGetDashboard: (targetLang, historyDays = 30, forecastDays = 30, customMinutes = null) =>
+      call("le_get_dashboard_cmd", { targetLang, historyDays, forecastDays, customMinutes }),
+    leGetForecast: (targetLang, forecastDays, customMinutes) =>
+      call("le_get_forecast_cmd", { targetLang, forecastDays, customMinutes }),
+    leNextTask: (targetLang, recentTaskTypes = [], allowedTaskTypes = null) =>
+      call("le_next_task_cmd", { targetLang, recentTaskTypes, allowedTaskTypes }),
+    leSubmitTask: (targetLang, input) =>
+      call("le_submit_task_cmd", { targetLang, input }),
+    leSkipTask: (targetLang, taskType, taskId) =>
+      call("le_skip_task_cmd", { targetLang, taskType, taskId }),
+    leUpdateSettings: (targetLang, { quietMode = null, silentMode = null, dailyGoalMinutes = null } = {}) =>
+      call("le_update_settings_cmd", { targetLang, quietMode, silentMode, dailyGoalMinutes }),
+    leGetSkillBreakdown: (targetLang) =>
+      call("le_get_skill_breakdown_cmd", { targetLang }),
+    leScoreSpeech: (payload) =>
+      call("le_score_speech_cmd", payload),
+    lePlacementStart: (targetLang, selfAssessedCefr, quietMode = false) =>
+      call("le_placement_start_cmd", { targetLang, selfAssessedCefr, quietMode }),
+    lePlacementSubmit: (payload) =>
+      call("le_placement_submit_cmd", payload),
   };
 }
 
@@ -705,3 +727,15 @@ export const submitSoulMateTurn = (...args) => defaultApiClient.submitSoulMateTu
 export const getSoulMateReplyOptions = (...args) =>
   defaultApiClient.getSoulMateReplyOptions(...args);
 export const resetSoulMate = (...args) => defaultApiClient.resetSoulMate(...args);
+
+// --- Scientific Learning Engine ---
+export const leGetDashboard = (...args) => defaultApiClient.leGetDashboard(...args);
+export const leGetForecast = (...args) => defaultApiClient.leGetForecast(...args);
+export const leNextTask = (...args) => defaultApiClient.leNextTask(...args);
+export const leSubmitTask = (...args) => defaultApiClient.leSubmitTask(...args);
+export const leSkipTask = (...args) => defaultApiClient.leSkipTask(...args);
+export const leUpdateSettings = (...args) => defaultApiClient.leUpdateSettings(...args);
+export const leGetSkillBreakdown = (...args) => defaultApiClient.leGetSkillBreakdown(...args);
+export const leScoreSpeech = (...args) => defaultApiClient.leScoreSpeech(...args);
+export const lePlacementStart = (...args) => defaultApiClient.lePlacementStart(...args);
+export const lePlacementSubmit = (...args) => defaultApiClient.lePlacementSubmit(...args);

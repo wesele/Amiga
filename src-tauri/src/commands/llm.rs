@@ -59,7 +59,7 @@ pub async fn translate_word_cmd(
     source_lang: String,
     native_lang: String,
 ) -> Result<llm_mod::TranslationResult, String> {
-    llm_mod::translate_word(
+    let result = llm_mod::translate_word(
         &llm.client,
         &db,
         &word,
@@ -67,7 +67,20 @@ pub async fn translate_word_cmd(
         &source_lang,
         &native_lang,
     )
-    .await
+    .await?;
+    match crate::modules::vocab_bridge::persist_word_translation(
+        &db,
+        &word,
+        &source_lang,
+        &native_lang,
+        &result.translation,
+        result.example.as_deref().unwrap_or(""),
+    ) {
+        Ok(true) => sync::schedule_cloud_sync(&db),
+        Ok(false) => {}
+        Err(e) => log::warn!("Failed to persist translated definition_zh: {}", e),
+    }
+    Ok(result)
 }
 #[tauri::command]
 pub async fn test_llm_connection_cmd(

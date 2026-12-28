@@ -212,10 +212,10 @@ describe("speechTts", () => {
     expect(window.__amigaTts.stop).toHaveBeenCalledTimes(1);
   });
 
-  describe("Gemini 3.8 Live TTS integration", () => {
+  describe("Gemini 4 Live TTS integration", () => {
     it("exports correct constant voice and model names", () => {
       expect(GEMINI_LIVE_TTS_VOICE).toBe("Fola");
-      expect(GEMINI_LIVE_TTS_MODEL).toBe("gemini-3.8-live");
+      expect(GEMINI_LIVE_TTS_MODEL).toBe("gemini-4-live");
     });
 
     it("detects Gemini 3.8 Live config accurately", () => {

@@ -47,6 +47,9 @@ function routeFileForName(name) {
     case "news":
       return "src/modules/news/routes.js";
     case "learn":
+    case "learn-hub":
+    case "engine-session":
+    case "engine-placement":
       return "src/modules/learn/routes.js";
     case "vocab":
       return "src/modules/vocab/routes.js";
@@ -65,6 +68,8 @@ function routeFileForName(name) {
     case "prompts":
     case "prompt-editor":
       return "src/modules/prompts/routes.js";
+    case "achievements":
+      return "src/modules/achievements/routes.js";
     default:
       throw new Error(`routeFileForName: no mapping for ${name}`);
   }
@@ -221,15 +226,16 @@ describe("__amigaGoBack bridge", () => {
     // declare its parent — that would make the back button land on
     // the wrong screen and re-introduce the "previous page" loop.
     const detailRoutes = [
-      { name: "news", parent: "learn" },
+      { name: "news", parent: "practiceTabName", isIdentifier: true },
       { name: "reader", parent: "news" },
-      { name: "vocab", parent: "learn" },
-      { name: "path", parent: "learn" },
+      { name: "vocab", parent: "practiceTabName", isIdentifier: true },
+      { name: "path", parent: "practiceTabName", isIdentifier: true },
       { name: "path-teaching", parent: "path" },
       { name: "path-lesson", parent: "path" },
-      { name: "reading", parent: "learn" },
+      { name: "reading", parent: "practiceTabName", isIdentifier: true },
       { name: "reading-article", parent: "reading" },
       { name: "reading-test", parent: "reading-article" },
+      { name: "achievements", parent: "profile" },
       { name: "settings", parent: "profile" },
       { name: "llm-config", parent: "settings" },
       { name: "prompts", parent: "settings" },
@@ -238,7 +244,9 @@ describe("__amigaGoBack bridge", () => {
     for (const r of detailRoutes) {
       const path = routeFileForName(r.name);
       const src = readRouteFile(path);
-      const re = new RegExp(`meta\\s*:\\s*\\{[^}]*parent\\s*:\\s*['"]${r.parent}['"]`);
+      const re = r.isIdentifier
+        ? new RegExp(`meta\\s*:\\s*\\{[^}]*parent\\s*:\\s*${r.parent}\\b`)
+        : new RegExp(`meta\\s*:\\s*\\{[^}]*parent\\s*:\\s*['"]${r.parent}['"]`);
       expect(src, `expected ${r.name} (${path}) to declare meta.parent = ${r.parent}`).toMatch(re);
     }
   });

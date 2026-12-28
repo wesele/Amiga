@@ -35,9 +35,9 @@ const allTabs = [
     icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-7-2h5V7h-5v10zm-2 0V7H5v10h5z"/></svg>',
   },
   {
-    name: "achievements",
-    label: "nav.achievements",
-    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M17 3V2H7v1H2v5c0 2.21 1.79 4 4 4h.35A6.02 6.02 0 0 0 11 15.91V19H7v2h10v-2h-4v-3.09A6.02 6.02 0 0 0 17.65 12H18c2.21 0 4-1.79 4-4V3h-5zM6 10c-1.1 0-2-.9-2-2V5h3v3c0 .7.12 1.37.35 2H6zm14-2c0 1.1-.9 2-2 2h-1.35c.23-.63.35-1.3.35-2V5h3v3z"/></svg>',
+    name: "learn-hub",
+    label: "nav.practice",
+    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>',
   },
   {
     name: "translator",
@@ -52,9 +52,10 @@ const allTabs = [
   },
 ];
 
-const tabs = computed(() => (
-  isTvMode && !isWebMode ? allTabs.filter((tab) => tab.name !== "translator") : allTabs
-));
+const tabs = computed(() => {
+  const modeTabs = isTvMode && !isWebMode ? allTabs.filter((tab) => tab.name !== "translator") : allTabs;
+  return isTvMode || isWebMode ? modeTabs.filter((tab) => tab.name !== "learn-hub") : modeTabs;
+});
 
 function isTabActive(tab) {
   const name = route.name;

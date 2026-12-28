@@ -264,7 +264,7 @@ import { isTvLayoutMode } from "@/shared/appMode.js";
 const { t } = useI18n();
 const mode = ref("builtin");
 const baseUrl = ref("https://generativelanguage.googleapis.com");
-const modelName = ref("gemini-3.8-live");
+const modelName = ref(GEMINI_4_LIVE_MODEL);
 const builtin = ref({ baseUrl: "", apiKey: "", model: "" });
 const keyEntries = ref([createBlankKeyEntry(1)]);
 const tpmTick = ref(Date.now());
@@ -404,7 +404,7 @@ onMounted(async () => {
     }
     if (config.custom) {
       baseUrl.value = config.custom.base_url || "https://generativelanguage.googleapis.com";
-      modelName.value = config.custom.model || "gemini-3.8-live";
+      modelName.value = config.custom.model || GEMINI_4_LIVE_MODEL;
     }
     const hydratedPool = normalizeGeminiLiveKeys(
       config.custom_api_keys?.length ? config.custom_api_keys : savedPoolRaw,
@@ -440,7 +440,7 @@ onMounted(async () => {
           ];
           baseUrl.value = "https://generativelanguage.googleapis.com";
           await loadModels();
-          modelName.value = "gemini-3.8-live";
+          modelName.value = GEMINI_4_LIVE_MODEL;
         } else if (testStep === "test_metrics") {
           mode.value = "custom";
           keyEntries.value = [
@@ -453,7 +453,7 @@ onMounted(async () => {
             },
           ];
           baseUrl.value = "https://generativelanguage.googleapis.com";
-          modelName.value = "gemini-3.8-live";
+          modelName.value = GEMINI_4_LIVE_MODEL;
           testConnection();
         }
       }, 500);

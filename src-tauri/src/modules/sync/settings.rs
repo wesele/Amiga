@@ -10,6 +10,7 @@ const SETTING_DEVICE_ID: &str = "cloud_sync_device_id";
 pub(crate) const SETTING_LAST_SYNCED: &str = "cloud_sync_last_synced_at";
 pub(crate) const SETTING_LAST_PUSHED: &str = "cloud_sync_last_pushed_at";
 pub(crate) const SETTING_LAST_ERROR: &str = "cloud_sync_last_error";
+pub(crate) const SETTING_DIRTY: &str = "cloud_sync_dirty";
 /// "" | "wizard" (fresh/re-run wizard) | "reset" (settings restart 鈫?wizard)
 const SETTING_RESTORE_MODE: &str = "cloud_sync_restore_mode";
 
@@ -42,6 +43,7 @@ const LOCAL_ONLY_SETTING_KEYS: &[&str] = &[
     SETTING_LAST_SYNCED,
     SETTING_LAST_PUSHED,
     SETTING_LAST_ERROR,
+    SETTING_DIRTY,
     SETTING_RESTORE_MODE,
     // Derived from the embedded app asset. Syncing it could make another
     // installation skip its own required vocabulary import.
@@ -141,6 +143,21 @@ pub fn mark_restore_after_reset(db: &DatabasePool) -> Result<(), String> {
 
 pub(crate) fn clear_restore_mode(db: &DatabasePool) -> Result<(), String> {
     save_setting(db, SETTING_RESTORE_MODE, "")
+}
+
+pub(crate) fn mark_sync_dirty(db: &DatabasePool) -> Result<(), String> {
+    save_setting(db, SETTING_DIRTY, "1")
+}
+
+pub(crate) fn clear_sync_dirty(db: &DatabasePool) -> Result<(), String> {
+    save_setting(db, SETTING_DIRTY, "")
+}
+
+pub(crate) fn is_sync_dirty(db: &DatabasePool) -> Result<bool, String> {
+    Ok(matches!(
+        get_setting(db, SETTING_DIRTY)?.as_deref(),
+        Some("1")
+    ))
 }
 
 pub fn get_cloud_sync_status(db: &DatabasePool) -> Result<CloudSyncStatus, String> {

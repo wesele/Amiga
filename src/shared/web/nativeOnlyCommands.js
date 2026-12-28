@@ -36,4 +36,16 @@ export const NATIVE_ONLY_COMMANDS = new Map([
 
   // 云同步仅 native 端可用
   ["test_cloud_sync_cmd", "设置页云同步区块在 web 模式隐藏（SettingsPage.vue 的 !isWebMode）"],
+
+  // 科学学习引擎在 Web 演示版隐藏（learn 路由在 Web 模式保持 LearnHubPage）
+  ["le_get_dashboard_cmd", "新科学学习引擎在 Web 演示版隐藏，仅原生客户端可用"],
+  ["le_get_forecast_cmd", "新科学学习引擎在 Web 演示版隐藏，仅原生客户端可用"],
+  ["le_next_task_cmd", "新科学学习引擎在 Web 演示版隐藏，仅原生客户端可用"],
+  ["le_submit_task_cmd", "新科学学习引擎在 Web 演示版隐藏，仅原生客户端可用"],
+  ["le_skip_task_cmd", "新科学学习引擎在 Web 演示版隐藏，仅原生客户端可用"],
+  ["le_update_settings_cmd", "新科学学习引擎在 Web 演示版隐藏，仅原生客户端可用"],
+  ["le_get_skill_breakdown_cmd", "新科学学习引擎在 Web 演示版隐藏，仅原生客户端可用"],
+  ["le_score_speech_cmd", "新科学学习引擎在 Web 演示版隐藏，仅原生客户端可用"],
+  ["le_placement_start_cmd", "新科学学习引擎在 Web 演示版隐藏，仅原生客户端可用"],
+  ["le_placement_submit_cmd", "新科学学习引擎在 Web 演示版隐藏，仅原生客户端可用"],
 ]);

@@ -48,12 +48,12 @@ export async function invokeRemote(command, args, state) {
       const custom = state.settings?.multimodal_mode === "custom" ? state.settings.multimodal_custom : null;
       if (custom?.api_key) {
         if (new URL(custom.base_url).origin !== "https://generativelanguage.googleapis.com") throw new Error("Web 课堂自定义语音仅支持 Google 官方地址");
-        return { api_key: custom.api_key, base_url: custom.base_url, model: custom.model || "gemini-3.8-live" };
+        return { api_key: custom.api_key, base_url: custom.base_url, model: custom.model || "gemini-4-live" };
       }
       const response = await fetch("/api/classroom-token", { method: "POST", headers: { "X-Amiga-Classroom": "1" }, signal: AbortSignal.timeout(15000) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "无法连接 AI 老师，请配置 Gemini Live");
-      return { api_key: result.token, base_url: "https://generativelanguage.googleapis.com", model: "gemini-3.8-live" };
+      return { api_key: result.token, base_url: "https://generativelanguage.googleapis.com", model: "gemini-4-live" };
     }
     case "fetch_news_cmd": {
       const keyword = String(args.keyword || "").trim().slice(0, 100);

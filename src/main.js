@@ -12,6 +12,7 @@ import { loadFeatureModules, loadShellModule } from "./app/modules.js";
 import { applyQueryLocale } from "./app/queryLocale.js";
 import { installWizardGuard } from "./app/routeGuards.js";
 import { installAppOpenTracker } from "./shared/appOpenTracker.js";
+import { installCloudSyncService } from "./shared/cloudSyncService.js";
 import { applyAppMode, isTvLayoutMode } from "./shared/appMode.js";
 import { installTvRemoteNavigation } from "./app/tvRemoteNavigation.js";
 
@@ -56,6 +57,7 @@ async function bootstrap() {
   await loadFeatureModules(kernel);
 
   installAppOpenTracker(router);
+  installCloudSyncService(router);
 
   app.mount("#app");
 

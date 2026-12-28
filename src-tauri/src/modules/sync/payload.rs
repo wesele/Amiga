@@ -51,7 +51,7 @@ pub fn export_sync_payload(db: &DatabasePool) -> Result<SyncPayload, String> {
     let mut stmt = conn
         .prepare(
             "SELECT uv.word_id, uv.mastery, uv.source, uv.updated_at,
-                    vb.word, vb.cefr_level, vb.language
+                    vb.word, vb.cefr_level, vb.language, vb.definition_zh, vb.example
              FROM user_vocab uv
              JOIN vocab_bank vb ON vb.id = uv.word_id
              WHERE uv.user_id = ?1",
@@ -67,6 +67,8 @@ pub fn export_sync_payload(db: &DatabasePool) -> Result<SyncPayload, String> {
                 word: Some(row.get(4)?),
                 cefr_level: Some(row.get(5)?),
                 language: Some(row.get(6)?),
+                definition_zh: row.get(7)?,
+                example: row.get(8)?,
             })
         })
         .map_err(|e| e.to_string())?
@@ -340,8 +342,124 @@ pub fn export_sync_payload(db: &DatabasePool) -> Result<SyncPayload, String> {
         .filter(|row| speaking_session_ids.contains(row.session_id.as_str()))
         .collect();
 
+    let mut stmt = conn
+        .prepare(
+            "SELECT target_lang, listen_theta, listen_sigma, speak_theta, speak_sigma,
+                    stability_scale, decay_scale, daily_goal_minutes, placement_completed,
+                    quiet_mode, silent_mode, task_skip_penalty_json, calibration_rmse, updated_ts
+             FROM le_params WHERE user_id = ?1",
+        )
+        .map_err(|e| e.to_string())?;
+    let le_params = stmt
+        .query_map(params![user_id], |row| {
+            Ok(SyncLeParamsRow {
+                target_lang: row.get(0)?,
+                listen_theta: row.get(1)?,
+                listen_sigma: row.get(2)?,
+                speak_theta: row.get(3)?,
+                speak_sigma: row.get(4)?,
+                stability_scale: row.get(5)?,
+                decay_scale: row.get(6)?,
+                daily_goal_minutes: row.get(7)?,
+                placement_completed: row.get::<_, i32>(8)? != 0,
+                quiet_mode: row.get::<_, i32>(9)? != 0,
+                silent_mode: row.get::<_, i32>(10)? != 0,
+                task_skip_penalty_json: row.get(11)?,
+                calibration_rmse: row.get(12)?,
+                updated_ts: row.get(13)?,
+            })
+        })
+        .map_err(|e| e.to_string())?
+        .filter_map(Result::ok)
+        .collect();
+
+    let mut stmt = conn
+        .prepare(
+            "SELECT event_uuid, target_lang, event_ts, local_date, event_type, session_id,
+                    task_type, channel, item_id, grade, score, difficulty_b, duration_sec,
+                    is_probe, predicted_r, payload_json
+             FROM le_events WHERE user_id = ?1 ORDER BY event_ts ASC, id ASC",
+        )
+        .map_err(|e| e.to_string())?;
+    let le_events = stmt
+        .query_map(params![user_id], |row| {
+            Ok(SyncLeEventRow {
+                event_uuid: row.get(0)?,
+                target_lang: row.get(1)?,
+                event_ts: row.get(2)?,
+                local_date: row.get(3)?,
+                event_type: row.get(4)?,
+                session_id: row.get(5)?,
+                task_type: row.get(6)?,
+                channel: row.get(7)?,
+                item_id: row.get(8)?,
+                grade: row.get(9)?,
+                score: row.get(10)?,
+                difficulty_b: row.get(11)?,
+                duration_sec: row.get(12)?,
+                is_probe: row.get::<_, i32>(13)? != 0,
+                predicted_r: row.get(14)?,
+                payload_json: row.get(15)?,
+            })
+        })
+        .map_err(|e| e.to_string())?
+        .filter_map(Result::ok)
+        .collect();
+
+    let mut stmt = conn
+        .prepare(
+            "SELECT target_lang, item_id, channel, stability, difficulty, reps, lapses,
+                    last_review_ts, last_review_day, same_day_reps, last_grade
+             FROM le_item_state WHERE user_id = ?1",
+        )
+        .map_err(|e| e.to_string())?;
+    let le_item_state = stmt
+        .query_map(params![user_id], |row| {
+            Ok(SyncLeItemStateRow {
+                target_lang: row.get(0)?,
+                item_id: row.get(1)?,
+                channel: row.get(2)?,
+                stability: row.get(3)?,
+                difficulty: row.get(4)?,
+                reps: row.get(5)?,
+                lapses: row.get(6)?,
+                last_review_ts: row.get(7)?,
+                last_review_day: row.get(8)?,
+                same_day_reps: row.get(9)?,
+                last_grade: row.get(10)?,
+            })
+        })
+        .map_err(|e| e.to_string())?
+        .filter_map(Result::ok)
+        .collect();
+
+    let mut stmt = conn
+        .prepare(
+            "SELECT target_lang, local_date, listen_level_val, speak_level_val,
+                    listen_sigma, speak_sigma, study_minutes, effective_gain, saturation_ratio
+             FROM le_daily_snapshot WHERE user_id = ?1 ORDER BY local_date ASC",
+        )
+        .map_err(|e| e.to_string())?;
+    let le_daily_snapshot = stmt
+        .query_map(params![user_id], |row| {
+            Ok(SyncLeDailySnapshotRow {
+                target_lang: row.get(0)?,
+                local_date: row.get(1)?,
+                listen_level_val: row.get(2)?,
+                speak_level_val: row.get(3)?,
+                listen_sigma: row.get(4)?,
+                speak_sigma: row.get(5)?,
+                study_minutes: row.get(6)?,
+                effective_gain: row.get(7)?,
+                saturation_ratio: row.get(8)?,
+            })
+        })
+        .map_err(|e| e.to_string())?
+        .filter_map(Result::ok)
+        .collect();
+
     Ok(SyncPayload {
-        version: 4,
+        version: 5,
         users,
         learning_goals,
         user_vocab,
@@ -357,12 +475,31 @@ pub fn export_sync_payload(db: &DatabasePool) -> Result<SyncPayload, String> {
         reading_test_attempts,
         speaking_sessions,
         speaking_turns,
+        le_params,
+        le_events,
+        le_item_state,
+        le_daily_snapshot,
     })
 }
 
 pub fn import_sync_payload(
     db: &DatabasePool,
     payload: &SyncPayload,
+) -> Result<SyncImportReport, String> {
+    import_sync_payload_inner(db, payload, false)
+}
+
+pub fn import_sync_payload_replace(
+    db: &DatabasePool,
+    payload: &SyncPayload,
+) -> Result<SyncImportReport, String> {
+    import_sync_payload_inner(db, payload, true)
+}
+
+fn import_sync_payload_inner(
+    db: &DatabasePool,
+    payload: &SyncPayload,
+    replace_local: bool,
 ) -> Result<SyncImportReport, String> {
     let conn = db.conn()?;
     // Ensure the built-in vocab bank exists before resolving user_vocab rows.
@@ -382,105 +519,243 @@ pub fn import_sync_payload(
     // but never abort an entire restore because of one stale reference.
     tx.execute_batch("PRAGMA foreign_keys = OFF;")
         .map_err(|e| format!("Failed to relax foreign keys for sync import: {}", e))?;
-    let report = import_sync_payload_tx(&tx, payload)?;
+    let report = import_sync_payload_tx(&tx, payload, replace_local)?;
     tx.execute_batch("PRAGMA foreign_keys = ON;")
         .map_err(|e| format!("Failed to re-enable foreign keys after sync import: {}", e))?;
     tx.commit()
         .map_err(|e| format!("Failed to commit sync import: {}", e))?;
+    drop(conn);
+    if let Err(e) = crate::modules::vocab_bridge::sync_after_cloud_import(db) {
+        log::warn!("Post-import vocab bridge failed (continuing): {}", e);
+    }
     Ok(report)
 }
 
-fn resolve_vocab_word_id_tx(tx: &Transaction<'_>, row: &SyncUserVocabRow) -> Option<i32> {
-    if let (Some(word), Some(cefr_level), Some(language)) = (
-        row.word.as_deref().filter(|s| !s.is_empty()),
-        row.cefr_level.as_deref().filter(|s| !s.is_empty()),
-        row.language.as_deref().filter(|s| !s.is_empty()),
-    ) {
-        let lookup_exact = |w: &str| {
-            tx.query_row(
-                "SELECT id FROM vocab_bank WHERE word = ?1 AND cefr_level = ?2 AND language = ?3 LIMIT 1",
-                params![w, cefr_level, language],
-                |r| r.get(0),
-            )
-            .ok()
-        };
-        let lookup_insensitive = |w: &str| {
-            tx.query_row(
-                "SELECT id FROM vocab_bank WHERE LOWER(word) = LOWER(?1) AND cefr_level = ?2 AND language = ?3 LIMIT 1",
-                params![w, cefr_level, language],
-                |r| r.get(0),
-            )
-            .ok()
-        };
-        let lookup_any_level = |w: &str| {
-            tx.query_row(
-                "SELECT id FROM vocab_bank WHERE LOWER(word) = LOWER(?1) AND language = ?2
-                 ORDER BY CASE WHEN cefr_level = ?3 THEN 0 ELSE 1 END, id
-                 LIMIT 1",
-                params![w, language, cefr_level],
-                |r| r.get(0),
-            )
-            .ok()
-        };
-        let lookup_discovered = |w: &str| {
-            tx.query_row(
-                "SELECT id FROM vocab_bank WHERE LOWER(word) = LOWER(?1) AND language = ?2 AND cefr_level = 'D' LIMIT 1",
-                params![w, language],
-                |r| r.get(0),
-            )
-            .ok()
+struct VocabLookupIndex {
+    exact_ids: HashMap<(String, String, String), i32>,
+    lower_level_ids: HashMap<(String, String, String), i32>,
+    any_ids: HashMap<(String, String), (i32, bool)>,
+    all_ids: HashSet<i32>,
+}
+
+impl VocabLookupIndex {
+    fn build(tx: &Transaction<'_>) -> Result<Self, String> {
+        let mut stmt = tx
+            .prepare("SELECT id, word, cefr_level, language FROM vocab_bank ORDER BY id ASC")
+            .map_err(|e| format!("Failed to index vocab_bank for sync import: {e}"))?;
+        let rows = stmt
+            .query_map([], |row| {
+                Ok((
+                    row.get::<_, i32>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, String>(2)?,
+                    row.get::<_, String>(3)?,
+                ))
+            })
+            .map_err(|e| format!("Failed to read vocab_bank for sync import: {e}"))?;
+
+        let mut idx = Self {
+            exact_ids: HashMap::new(),
+            lower_level_ids: HashMap::new(),
+            any_ids: HashMap::new(),
+            all_ids: HashSet::new(),
         };
 
-        if let Some(id) = lookup_exact(word).or_else(|| lookup_insensitive(word)) {
-            return Some(id);
+        for row in rows.flatten() {
+            let (id, word, level, lang) = row;
+            let lower = word.to_lowercase();
+            let is_graded = level != "D";
+            idx.all_ids.insert(id);
+            idx.exact_ids
+                .entry((lang.clone(), level.clone(), word))
+                .or_insert(id);
+            idx.lower_level_ids
+                .entry((lang.clone(), level, lower.clone()))
+                .or_insert(id);
+            idx.any_ids
+                .entry((lang, lower))
+                .and_modify(|entry| {
+                    if !entry.1 && is_graded {
+                        *entry = (id, true);
+                    }
+                })
+                .or_insert((id, is_graded));
         }
 
-        if cefr_level == "D" {
-            if let Some(id) = lookup_discovered(word) {
-                return Some(id);
-            }
-        } else if let Some(id) = lookup_any_level(word) {
-            return Some(id);
-        }
-
-        if tx
-            .execute(
-                "INSERT OR IGNORE INTO vocab_bank (word, lemma, cefr_level, language, frequency)
-                 VALUES (?1, ?1, ?2, ?3, 0)",
-                params![word, cefr_level, language],
-            )
-            .is_err()
-        {
-            return None;
-        }
-
-        return lookup_exact(word)
-            .or_else(|| lookup_insensitive(word))
-            .or_else(|| {
-                if cefr_level == "D" {
-                    lookup_discovered(word)
-                } else {
-                    lookup_any_level(word)
-                }
-            });
+        Ok(idx)
     }
 
-    tx.query_row(
-        "SELECT id FROM vocab_bank WHERE id = ?1",
-        params![row.word_id],
-        |r| r.get(0),
+    fn resolve_or_insert(&mut self, tx: &Transaction<'_>, row: &SyncUserVocabRow) -> Option<i32> {
+        if let (Some(word), Some(cefr_level), Some(language)) = (
+            row.word.as_deref().filter(|s| !s.is_empty()),
+            row.cefr_level.as_deref().filter(|s| !s.is_empty()),
+            row.language.as_deref().filter(|s| !s.is_empty()),
+        ) {
+            let lower = word.to_lowercase();
+            let lang_s = language.to_string();
+            let level_s = cefr_level.to_string();
+
+            let def_zh = row.definition_zh.as_deref().unwrap_or("").trim();
+            let example = row.example.as_deref().unwrap_or("").trim();
+            let update_gloss_if_empty = |resolved_id: i32| {
+                if !def_zh.is_empty() || !example.is_empty() {
+                    let _ = tx.execute(
+                        "UPDATE vocab_bank
+                         SET definition_zh = CASE
+                               WHEN TRIM(COALESCE(definition_zh, '')) = '' AND ?1 != '' THEN ?1
+                               ELSE definition_zh END,
+                             example = CASE
+                               WHEN TRIM(COALESCE(example, '')) = '' AND ?2 != '' THEN ?2
+                               ELSE example END
+                         WHERE id = ?3",
+                        params![def_zh, example, resolved_id],
+                    );
+                }
+            };
+
+            if let Some(&id) = self
+                .exact_ids
+                .get(&(lang_s.clone(), level_s.clone(), word.to_string()))
+                .or_else(|| {
+                    self.lower_level_ids
+                        .get(&(lang_s.clone(), level_s, lower.clone()))
+                })
+            {
+                update_gloss_if_empty(id);
+                return Some(id);
+            }
+
+            // Cross-level fallback (including old 'D' rows whose word now exists
+            // in graded A1..B2 lists) avoids creating duplicate D-level records.
+            if let Some(&(id, _)) = self.any_ids.get(&(lang_s.clone(), lower.clone())) {
+                update_gloss_if_empty(id);
+                return Some(id);
+            }
+
+            // Missing on this device: always store under 'D' (Discovered) so
+            // graded A1..B2 totals stay consistent with vocabulary.json.
+            if tx
+                .execute(
+                    "INSERT OR IGNORE INTO vocab_bank
+                        (word, lemma, cefr_level, language, frequency, definition_zh, example)
+                     VALUES (?1, ?1, 'D', ?2, 0, NULLIF(?3, ''), NULLIF(?4, ''))",
+                    params![word, language, def_zh, example],
+                )
+                .is_err()
+            {
+                return None;
+            }
+
+            let inserted_id: i32 = tx
+                .query_row(
+                    "SELECT id FROM vocab_bank WHERE LOWER(word) = LOWER(?1) AND language = ?2 AND cefr_level = 'D' LIMIT 1",
+                    params![word, language],
+                    |r| r.get(0),
+                )
+                .ok()?;
+
+            self.all_ids.insert(inserted_id);
+            self.exact_ids
+                .entry((lang_s.clone(), "D".to_string(), word.to_string()))
+                .or_insert(inserted_id);
+            self.lower_level_ids
+                .entry((lang_s.clone(), "D".to_string(), lower.clone()))
+                .or_insert(inserted_id);
+            self.any_ids
+                .entry((lang_s, lower))
+                .or_insert((inserted_id, false));
+            return Some(inserted_id);
+        }
+
+        if self.all_ids.contains(&row.word_id) {
+            Some(row.word_id)
+        } else {
+            None
+        }
+    }
+}
+
+fn clear_user_data_for_restore_tx(tx: &Transaction<'_>, user_id: &str) -> Result<(), String> {
+    tx.execute(
+        "DELETE FROM user_vocab WHERE user_id = ?1",
+        params![user_id],
     )
-    .ok()
+    .map_err(|e| format!("Failed to clear user_vocab for restore: {e}"))?;
+    tx.execute(
+        "DELETE FROM streak_records WHERE user_id = ?1",
+        params![user_id],
+    )
+    .ok();
+    tx.execute(
+        "DELETE FROM path_section_progress WHERE user_id = ?1",
+        params![user_id],
+    )
+    .ok();
+    tx.execute(
+        "DELETE FROM reading_test_attempts WHERE user_id = ?1",
+        params![user_id],
+    )
+    .ok();
+    tx.execute(
+        "DELETE FROM reading_tests WHERE article_id IN (SELECT id FROM reading_articles WHERE user_id = ?1)",
+        params![user_id],
+    )
+    .ok();
+    tx.execute(
+        "DELETE FROM reading_articles WHERE user_id = ?1",
+        params![user_id],
+    )
+    .ok();
+    tx.execute(
+        "DELETE FROM speaking_turns WHERE session_id IN (SELECT id FROM speaking_sessions WHERE user_id = ?1)",
+        params![user_id],
+    )
+    .ok();
+    tx.execute(
+        "DELETE FROM speaking_sessions WHERE user_id = ?1",
+        params![user_id],
+    )
+    .ok();
+    tx.execute(
+        "DELETE FROM chat_messages WHERE session_id IN (SELECT id FROM chat_sessions WHERE user_id = ?1)",
+        params![user_id],
+    )
+    .ok();
+    tx.execute(
+        "DELETE FROM chat_sessions WHERE user_id = ?1",
+        params![user_id],
+    )
+    .ok();
+    tx.execute(
+        "DELETE FROM le_item_state WHERE user_id = ?1",
+        params![user_id],
+    )
+    .ok();
+    tx.execute("DELETE FROM le_events WHERE user_id = ?1", params![user_id])
+        .ok();
+    tx.execute(
+        "DELETE FROM le_daily_snapshot WHERE user_id = ?1",
+        params![user_id],
+    )
+    .ok();
+    tx.execute("DELETE FROM le_params WHERE user_id = ?1", params![user_id])
+        .ok();
+    Ok(())
 }
 
 fn import_sync_payload_tx(
     tx: &Transaction<'_>,
     payload: &SyncPayload,
+    replace_local: bool,
 ) -> Result<SyncImportReport, String> {
     let mut report = SyncImportReport::default();
     let local_user_id: String = tx
         .query_row("SELECT id FROM users LIMIT 1", [], |row| row.get(0))
         .map_err(|e| format!("No local user for sync import: {}", e))?;
+
+    if replace_local {
+        clear_user_data_for_restore_tx(tx, &local_user_id)?;
+    }
 
     if let Some(remote_user) = payload.users.first() {
         if remote_user.nickname.trim().is_empty() {
@@ -556,30 +831,46 @@ fn import_sync_payload_tx(
         }
     }
 
-    let mut vocab_imported = 0usize;
-    let mut vocab_skipped = 0usize;
-    for row in &payload.user_vocab {
-        let Some(local_word_id) = resolve_vocab_word_id_tx(tx, row) else {
-            vocab_skipped += 1;
-            report.skipped();
-            continue;
-        };
-        match tx.execute(
+    let mut vocab_index = VocabLookupIndex::build(tx)?;
+    let mut vocab_stmt = tx
+        .prepare_cached(
             "INSERT INTO user_vocab (user_id, word_id, mastery, source, updated_at)
              VALUES (?1, ?2, ?3, ?4, ?5)
              ON CONFLICT(user_id, word_id) DO UPDATE SET
                mastery = excluded.mastery,
                source = excluded.source,
                updated_at = excluded.updated_at
-             WHERE excluded.updated_at >= user_vocab.updated_at",
-            params![
-                local_user_id,
-                local_word_id,
-                row.mastery,
-                row.source,
-                row.updated_at,
-            ],
-        ) {
+             WHERE
+               NOT (
+                 user_vocab.mastery >= 2
+                 AND excluded.mastery < 2
+                 AND COALESCE(excluded.source, '') = 'news_auto'
+               )
+               AND (
+                 excluded.updated_at >= user_vocab.updated_at
+                 OR (
+                   user_vocab.mastery < 2
+                   AND COALESCE(user_vocab.source, '') = 'news_auto'
+                   AND excluded.mastery >= 2
+                 )
+               )",
+        )
+        .map_err(|e| format!("Failed to prepare user_vocab upsert: {e}"))?;
+    let mut vocab_imported = 0usize;
+    let mut vocab_skipped = 0usize;
+    for row in &payload.user_vocab {
+        let Some(local_word_id) = vocab_index.resolve_or_insert(tx, row) else {
+            vocab_skipped += 1;
+            report.skipped();
+            continue;
+        };
+        match vocab_stmt.execute(params![
+            local_user_id,
+            local_word_id,
+            row.mastery,
+            row.source,
+            row.updated_at,
+        ]) {
             Ok(_) => {
                 vocab_imported += 1;
                 report.imported();
@@ -591,6 +882,7 @@ fn import_sync_payload_tx(
             }
         }
     }
+    drop(vocab_stmt);
     if vocab_skipped > 0 {
         log::warn!(
             "Sync import user_vocab: imported={}, skipped={}",
@@ -1089,6 +1381,251 @@ fn import_sync_payload_tx(
             }
         }
     }
+
+    for row in &payload.le_params {
+        if row.target_lang.trim().is_empty() {
+            report.skipped();
+            continue;
+        }
+        let skip_json = if row.task_skip_penalty_json.trim().is_empty() {
+            "{}".to_string()
+        } else {
+            row.task_skip_penalty_json.clone()
+        };
+        let daily_goal = if row.daily_goal_minutes > 0 {
+            row.daily_goal_minutes.clamp(5, 120)
+        } else {
+            20
+        };
+        match tx.execute(
+            "INSERT INTO le_params
+                (user_id, target_lang, listen_theta, listen_sigma, speak_theta, speak_sigma,
+                 stability_scale, decay_scale, daily_goal_minutes, placement_completed,
+                 quiet_mode, silent_mode, task_skip_penalty_json, calibration_rmse, updated_ts)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)
+             ON CONFLICT(user_id, target_lang) DO UPDATE SET
+               listen_theta = CASE
+                 WHEN excluded.placement_completed > le_params.placement_completed
+                   OR (excluded.placement_completed = le_params.placement_completed AND excluded.updated_ts >= le_params.updated_ts)
+                 THEN excluded.listen_theta ELSE le_params.listen_theta END,
+               listen_sigma = CASE
+                 WHEN excluded.placement_completed > le_params.placement_completed
+                   OR (excluded.placement_completed = le_params.placement_completed AND excluded.updated_ts >= le_params.updated_ts)
+                 THEN excluded.listen_sigma ELSE le_params.listen_sigma END,
+               speak_theta = CASE
+                 WHEN excluded.placement_completed > le_params.placement_completed
+                   OR (excluded.placement_completed = le_params.placement_completed AND excluded.updated_ts >= le_params.updated_ts)
+                 THEN excluded.speak_theta ELSE le_params.speak_theta END,
+               speak_sigma = CASE
+                 WHEN excluded.placement_completed > le_params.placement_completed
+                   OR (excluded.placement_completed = le_params.placement_completed AND excluded.updated_ts >= le_params.updated_ts)
+                 THEN excluded.speak_sigma ELSE le_params.speak_sigma END,
+               stability_scale = CASE
+                 WHEN excluded.placement_completed > le_params.placement_completed
+                   OR (excluded.placement_completed = le_params.placement_completed AND excluded.updated_ts >= le_params.updated_ts)
+                 THEN excluded.stability_scale ELSE le_params.stability_scale END,
+               decay_scale = CASE
+                 WHEN excluded.placement_completed > le_params.placement_completed
+                   OR (excluded.placement_completed = le_params.placement_completed AND excluded.updated_ts >= le_params.updated_ts)
+                 THEN excluded.decay_scale ELSE le_params.decay_scale END,
+               calibration_rmse = CASE
+                 WHEN excluded.placement_completed > le_params.placement_completed
+                   OR (excluded.placement_completed = le_params.placement_completed AND excluded.updated_ts >= le_params.updated_ts)
+                 THEN excluded.calibration_rmse ELSE le_params.calibration_rmse END,
+               task_skip_penalty_json = CASE
+                 WHEN excluded.updated_ts >= le_params.updated_ts
+                 THEN excluded.task_skip_penalty_json ELSE le_params.task_skip_penalty_json END,
+               daily_goal_minutes = CASE
+                 WHEN excluded.updated_ts >= le_params.updated_ts
+                 THEN excluded.daily_goal_minutes ELSE le_params.daily_goal_minutes END,
+               quiet_mode = CASE
+                 WHEN excluded.updated_ts >= le_params.updated_ts
+                 THEN excluded.quiet_mode ELSE le_params.quiet_mode END,
+               silent_mode = CASE
+                 WHEN excluded.updated_ts >= le_params.updated_ts
+                 THEN excluded.silent_mode ELSE le_params.silent_mode END,
+               placement_completed = MAX(le_params.placement_completed, excluded.placement_completed),
+               updated_ts = MAX(le_params.updated_ts, excluded.updated_ts)",
+            params![
+                local_user_id,
+                row.target_lang,
+                row.listen_theta,
+                row.listen_sigma,
+                row.speak_theta,
+                row.speak_sigma,
+                row.stability_scale,
+                row.decay_scale,
+                daily_goal,
+                if row.placement_completed { 1 } else { 0 },
+                if row.quiet_mode { 1 } else { 0 },
+                if row.silent_mode { 1 } else { 0 },
+                skip_json,
+                row.calibration_rmse,
+                row.updated_ts,
+            ],
+        ) {
+            Ok(_) => report.imported(),
+            Err(e) => {
+                report.skipped();
+                log::warn!("Skipped le_params row during sync import: {}", e);
+            }
+        }
+    }
+
+    let mut le_event_stmt = tx
+        .prepare_cached(
+            "INSERT OR IGNORE INTO le_events
+                (event_uuid, user_id, target_lang, event_ts, local_date, event_type, session_id,
+                 task_type, channel, item_id, grade, score, difficulty_b, duration_sec,
+                 is_probe, predicted_r, payload_json)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17)",
+        )
+        .map_err(|e| format!("Failed to prepare le_events import: {e}"))?;
+    for row in &payload.le_events {
+        let valid_type = matches!(
+            row.event_type.as_str(),
+            "review" | "task_outcome" | "placement" | "skip" | "scene_change"
+        );
+        let valid_channel = row
+            .channel
+            .as_deref()
+            .is_none_or(|c| matches!(c, "listen" | "speak"));
+        if row.event_uuid.trim().is_empty()
+            || row.target_lang.trim().is_empty()
+            || row.local_date.trim().is_empty()
+            || !valid_type
+            || !valid_channel
+        {
+            report.skipped();
+            continue;
+        }
+        let payload_json = if row.payload_json.trim().is_empty() {
+            "{}".to_string()
+        } else {
+            row.payload_json.clone()
+        };
+        match le_event_stmt.execute(params![
+            row.event_uuid,
+            local_user_id,
+            row.target_lang,
+            row.event_ts,
+            row.local_date,
+            row.event_type,
+            row.session_id,
+            row.task_type,
+            row.channel,
+            row.item_id,
+            row.grade,
+            row.score,
+            row.difficulty_b,
+            row.duration_sec.max(0),
+            if row.is_probe { 1 } else { 0 },
+            row.predicted_r,
+            payload_json,
+        ]) {
+            Ok(_) => report.imported(),
+            Err(e) => {
+                report.skipped();
+                log::warn!("Skipped le_events row during sync import: {}", e);
+            }
+        }
+    }
+    drop(le_event_stmt);
+
+    let mut le_state_stmt = tx
+        .prepare_cached(
+            "INSERT INTO le_item_state
+                (user_id, target_lang, item_id, channel, stability, difficulty, reps, lapses,
+                 last_review_ts, last_review_day, same_day_reps, last_grade)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)
+             ON CONFLICT(user_id, target_lang, item_id, channel) DO UPDATE SET
+               stability = excluded.stability,
+               difficulty = excluded.difficulty,
+               reps = excluded.reps,
+               lapses = excluded.lapses,
+               last_review_ts = excluded.last_review_ts,
+               last_review_day = excluded.last_review_day,
+               same_day_reps = excluded.same_day_reps,
+               last_grade = excluded.last_grade
+             WHERE excluded.last_review_ts > le_item_state.last_review_ts
+                OR (excluded.last_review_ts = le_item_state.last_review_ts AND excluded.reps >= le_item_state.reps)",
+        )
+        .map_err(|e| format!("Failed to prepare le_item_state import: {e}"))?;
+    for row in &payload.le_item_state {
+        if row.target_lang.trim().is_empty()
+            || row.item_id.trim().is_empty()
+            || !matches!(row.channel.as_str(), "listen" | "speak")
+        {
+            report.skipped();
+            continue;
+        }
+        match le_state_stmt.execute(params![
+            local_user_id,
+            row.target_lang,
+            row.item_id,
+            row.channel,
+            row.stability,
+            row.difficulty,
+            row.reps.max(0),
+            row.lapses.max(0),
+            row.last_review_ts,
+            row.last_review_day,
+            row.same_day_reps.max(0),
+            row.last_grade.clamp(1, 4),
+        ]) {
+            Ok(_) => report.imported(),
+            Err(e) => {
+                report.skipped();
+                log::warn!("Skipped le_item_state row during sync import: {}", e);
+            }
+        }
+    }
+    drop(le_state_stmt);
+
+    let mut le_snap_stmt = tx
+        .prepare_cached(
+            "INSERT INTO le_daily_snapshot
+                (user_id, target_lang, local_date, listen_level_val, speak_level_val,
+                 listen_sigma, speak_sigma, study_minutes, effective_gain, saturation_ratio)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
+             ON CONFLICT(user_id, target_lang, local_date) DO UPDATE SET
+               listen_level_val = excluded.listen_level_val,
+               speak_level_val = excluded.speak_level_val,
+               listen_sigma = excluded.listen_sigma,
+               speak_sigma = excluded.speak_sigma,
+               study_minutes = excluded.study_minutes,
+               effective_gain = excluded.effective_gain,
+               saturation_ratio = excluded.saturation_ratio
+             WHERE excluded.study_minutes > le_daily_snapshot.study_minutes
+                OR (excluded.study_minutes = le_daily_snapshot.study_minutes
+                    AND excluded.effective_gain >= le_daily_snapshot.effective_gain)",
+        )
+        .map_err(|e| format!("Failed to prepare le_daily_snapshot import: {e}"))?;
+    for row in &payload.le_daily_snapshot {
+        if row.target_lang.trim().is_empty() || row.local_date.trim().is_empty() {
+            report.skipped();
+            continue;
+        }
+        match le_snap_stmt.execute(params![
+            local_user_id,
+            row.target_lang,
+            row.local_date,
+            row.listen_level_val,
+            row.speak_level_val,
+            row.listen_sigma,
+            row.speak_sigma,
+            row.study_minutes,
+            row.effective_gain,
+            row.saturation_ratio,
+        ]) {
+            Ok(_) => report.imported(),
+            Err(e) => {
+                report.skipped();
+                log::warn!("Skipped le_daily_snapshot row during sync import: {}", e);
+            }
+        }
+    }
+    drop(le_snap_stmt);
 
     Ok(report)
 }

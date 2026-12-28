@@ -26,7 +26,7 @@ export function useClassroomLive({
   onTool = () => ({ ok: false }),
   acceptOutput = () => true,
   tools = classroomTools,
-  defaultModel = "gemini-3.8-live",
+  defaultModel = "gemini-4-live",
 } = {}) {
   const declaredTools = Array.isArray(tools) ? tools : classroomTools;
   const toolMap = new Map(declaredTools.map((tool) => [tool.name, tool]));

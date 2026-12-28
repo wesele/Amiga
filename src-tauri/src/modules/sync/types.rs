@@ -54,6 +54,8 @@ pub struct RunCloudSyncResult {
     pub imported_items: usize,
     #[serde(default)]
     pub skipped_items: usize,
+    #[serde(default)]
+    pub remote_changed: bool,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
@@ -111,6 +113,84 @@ pub struct SyncPayload {
     pub speaking_sessions: Vec<SyncSpeakingSessionRow>,
     #[serde(default, deserialize_with = "deserialize_lossy_vec")]
     pub speaking_turns: Vec<SyncSpeakingTurnRow>,
+    #[serde(default, deserialize_with = "deserialize_lossy_vec")]
+    pub le_params: Vec<SyncLeParamsRow>,
+    #[serde(default, deserialize_with = "deserialize_lossy_vec")]
+    pub le_events: Vec<SyncLeEventRow>,
+    #[serde(default, deserialize_with = "deserialize_lossy_vec")]
+    pub le_item_state: Vec<SyncLeItemStateRow>,
+    #[serde(default, deserialize_with = "deserialize_lossy_vec")]
+    pub le_daily_snapshot: Vec<SyncLeDailySnapshotRow>,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone, Default)]
+#[serde(default)]
+pub struct SyncLeParamsRow {
+    pub target_lang: String,
+    pub listen_theta: f64,
+    pub listen_sigma: f64,
+    pub speak_theta: f64,
+    pub speak_sigma: f64,
+    pub stability_scale: f64,
+    pub decay_scale: f64,
+    pub daily_goal_minutes: i32,
+    pub placement_completed: bool,
+    pub quiet_mode: bool,
+    pub silent_mode: bool,
+    pub task_skip_penalty_json: String,
+    pub calibration_rmse: Option<f64>,
+    pub updated_ts: i64,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone, Default)]
+#[serde(default)]
+pub struct SyncLeEventRow {
+    pub event_uuid: String,
+    pub target_lang: String,
+    pub event_ts: i64,
+    pub local_date: String,
+    pub event_type: String,
+    pub session_id: Option<String>,
+    pub task_type: Option<String>,
+    pub channel: Option<String>,
+    pub item_id: Option<String>,
+    pub grade: Option<i32>,
+    pub score: Option<f64>,
+    pub difficulty_b: Option<f64>,
+    pub duration_sec: i32,
+    pub is_probe: bool,
+    pub predicted_r: Option<f64>,
+    pub payload_json: String,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone, Default)]
+#[serde(default)]
+pub struct SyncLeItemStateRow {
+    pub target_lang: String,
+    pub item_id: String,
+    pub channel: String,
+    pub stability: f64,
+    pub difficulty: f64,
+    pub reps: i32,
+    pub lapses: i32,
+    pub last_review_ts: i64,
+    pub last_review_day: String,
+    pub same_day_reps: i32,
+    pub last_grade: i32,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone, Default)]
+#[serde(default)]
+pub struct SyncLeDailySnapshotRow {
+    pub target_lang: String,
+    pub local_date: String,
+    pub listen_level_val: f64,
+    pub speak_level_val: f64,
+    pub listen_sigma: f64,
+    pub speak_sigma: f64,
+    pub study_minutes: f64,
+    pub effective_gain: f64,
+    pub saturation_ratio: f64,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone, Default)]
@@ -164,6 +244,10 @@ pub struct SyncUserVocabRow {
     pub cefr_level: Option<String>,
     #[serde(default)]
     pub language: Option<String>,
+    #[serde(default)]
+    pub definition_zh: Option<String>,
+    #[serde(default)]
+    pub example: Option<String>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone, Default)]

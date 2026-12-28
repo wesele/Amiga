@@ -3,13 +3,14 @@ import SoulMateHome from "./SoulMateHome.vue";
 import SoulMateSetup from "./SoulMateSetup.vue";
 import SoulMateSettings from "./SoulMateSettings.vue";
 import SoulMateStory from "./SoulMateStory.vue";
+import { practiceTabName } from "@/shared/appMode.js";
 
 export default [
   {
     path: "/learn/soulmate",
     name: "soulmate",
     component: SoulMateHome,
-    meta: { parent: "learn" },
+    meta: { parent: practiceTabName },
   },
   {
     path: "/learn/soulmate/setup",

@@ -70,19 +70,19 @@ export function buildGeminiLiveWsUrl(baseUrl, apiKey) {
  * enable_affective_dialog or proactive_audio: false.
  *
  * @param {object} params
- * @param {string} [params.model="gemini-3.8-live"]
+ * @param {string} [params.model="gemini-4-live"]
  * @param {string} [params.voiceName="Aoede"]
  * @param {string} [params.systemInstruction=""]
  * @param {number} [params.silenceDurationMs=2000]
  * @returns {object}
  */
 export function buildGeminiLiveSetupPayload({
-  model = "gemini-3.8-live",
+  model = GEMINI_4_LIVE_MODEL,
   voiceName = "Aoede",
   systemInstruction = "",
   silenceDurationMs = 2000,
 } = {}) {
-  const rawModel = model || "gemini-3.8-live";
+  const rawModel = model || GEMINI_4_LIVE_MODEL;
   const normalizedModel = rawModel.startsWith("models/") ? rawModel : `models/${rawModel}`;
 
   return {
@@ -260,7 +260,7 @@ function parseWsData(data) {
  * @param {object} config
  * @param {string} config.api_key
  * @param {string} [config.base_url]
- * @param {string} [config.model="gemini-3.8-live"]
+ * @param {string} [config.model="gemini-4-live"]
  * @param {object} [options]
  * @param {number} [options.timeoutMs=12000]
  * @param {any} [options.WebSocketImpl=globalThis.WebSocket]
@@ -344,7 +344,7 @@ export function testGeminiLiveConnection(
     }
 
     ws.onopen = () => {
-      const rawModel = config.model || "gemini-3.8-live";
+      const rawModel = config.model || GEMINI_4_LIVE_MODEL;
       const model = rawModel.startsWith("models/") ? rawModel : `models/${rawModel}`;
       const setupMsg = {
         setup: {
@@ -767,7 +767,7 @@ export function useGeminiLiveSession(options = {}) {
     apiKey,
     apiKeys,
     baseUrl,
-    model = "gemini-3.8-live",
+    model = GEMINI_4_LIVE_MODEL,
     voiceName = "Aoede",
     systemInstruction = "",
     openingLine = "",

@@ -1,5 +1,6 @@
 import NewsList from "./NewsList.vue";
 import NewsReader from "./NewsReader.vue";
+import { practiceTabName } from "@/shared/appMode.js";
 
 // `meta.parent` is consumed by window.__amigaGoBack() in androidBridge.js — the
 // Android back button (and any future in-app back UI) walks the parent
@@ -11,7 +12,7 @@ export default [
     path: "/news",
     name: "news",
     component: NewsList,
-    meta: { parent: "learn" },
+    meta: { parent: practiceTabName },
   },
   {
     path: "/news/:id",

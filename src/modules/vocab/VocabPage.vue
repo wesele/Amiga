@@ -189,6 +189,7 @@ import {
 import { useI18n } from "@/shared/i18n";
 import { useTargetLangStore, TARGET_LANG_CHANGED } from "@/stores/targetLang.js";
 import { eventBus } from "@/shared/eventBus.js";
+import { CLOUD_SYNC_UPDATED } from "@/shared/cloudSyncService.js";
 import { displayLang } from "@/shared/constants.js";
 import WordPopup from "@/shared/components/WordPopup.vue";
 import ConfirmDialog from "@/shared/components/ConfirmDialog.vue";
@@ -214,6 +215,7 @@ const autoPlay = ref(true);
 const autoPlaySeq = ref(0);
 let autoPlayTouched = false;
 let unsubscribe = null;
+let unsubscribeCloudSync = null;
 
 const studyWord = computed(() => {
   if (studyIndex.value < 0 || studyIndex.value >= studyList.value.length) return null;
@@ -279,6 +281,7 @@ function exitLevel() {
   drilledLevel.value = "";
   words.value = [];
   exitStudy({ restoreListFocus: false });
+  loadStats();
 
   if (isTvLayoutMode && exitedLevel) {
     nextTick(() => {
@@ -458,11 +461,18 @@ onMounted(async () => {
     words.value = [];
     await loadStats();
   });
+  unsubscribeCloudSync = eventBus.on(CLOUD_SYNC_UPDATED, async () => {
+    await loadStats();
+    if (drilledLevel.value && !studyWord.value) {
+      await loadWords(drilledLevel.value);
+    }
+  });
   syncAndroidBackHook();
 });
 
 onBeforeUnmount(() => {
   if (unsubscribe) unsubscribe();
+  if (unsubscribeCloudSync) unsubscribeCloudSync();
   if (typeof window !== "undefined" && window.__amigaGoBackInPage === handleAndroidBackInPage) {
     delete window.__amigaGoBackInPage;
   }

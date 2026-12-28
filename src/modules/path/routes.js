@@ -1,13 +1,14 @@
 import PathMapPage from "./PathMapPage.vue";
 import LessonPage from "./LessonPage.vue";
 import TeachingPage from "./TeachingPage.vue";
+import { practiceTabName } from "@/shared/appMode.js";
 
 export default [
   {
     path: "/learn/path",
     name: "path",
     component: PathMapPage,
-    meta: { parent: "learn" },
+    meta: { parent: practiceTabName },
   },
   {
     path: "/learn/path/teach/:nodeId",

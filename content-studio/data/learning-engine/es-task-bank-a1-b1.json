@@ -1,0 +1,5624 @@
+{
+  "version": 1,
+  "target_lang": "es",
+  "tasks": [
+    {
+      "id": "es-flashcard-a1-01",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.55,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a1-aqui",
+        "es-vocab-a1-mas",
+        "es-vocab-a1-bueno",
+        "es-vocab-a1-como"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-a1-aqui",
+            "word_es": "aquí",
+            "translation_zh": "这里；这儿",
+            "example_es": "Estoy aquí.",
+            "example_zh": "我在这里。"
+          },
+          {
+            "item_id": "es-vocab-a1-mas",
+            "word_es": "más",
+            "translation_zh": "更；更多",
+            "example_es": "Quiero más agua.",
+            "example_zh": "我想要更多水。"
+          },
+          {
+            "item_id": "es-vocab-a1-bueno",
+            "word_es": "bueno",
+            "translation_zh": "好的",
+            "example_es": "Es un buen libro.",
+            "example_zh": "这是一本好书。"
+          },
+          {
+            "item_id": "es-vocab-a1-como",
+            "word_es": "cómo",
+            "translation_zh": "怎样；如何",
+            "example_es": "¿Cómo estás?",
+            "example_zh": "你好吗？"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a1-02",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.45,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a1-ser",
+        "es-vocab-a1-hacer",
+        "es-vocab-a1-gracias",
+        "es-vocab-a1-casa"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-a1-ser",
+            "word_es": "ser",
+            "translation_zh": "是；成为",
+            "example_es": "Yo soy estudiante.",
+            "example_zh": "我是学生。"
+          },
+          {
+            "item_id": "es-vocab-a1-hacer",
+            "word_es": "hacer",
+            "translation_zh": "做；制作",
+            "example_es": "¿Qué vas a hacer hoy?",
+            "example_zh": "你今天要做什么？"
+          },
+          {
+            "item_id": "es-vocab-a1-gracias",
+            "word_es": "gracias",
+            "translation_zh": "谢谢",
+            "example_es": "Gracias por tu ayuda.",
+            "example_zh": "谢谢你的帮助。"
+          },
+          {
+            "item_id": "es-vocab-a1-casa",
+            "word_es": "casa",
+            "translation_zh": "房子；家",
+            "example_es": "Voy a casa.",
+            "example_zh": "我要回家。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a1-03",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.35,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a1-tiempo",
+        "es-vocab-a1-nunca",
+        "es-vocab-a1-donde",
+        "es-vocab-a1-favor"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-a1-tiempo",
+            "word_es": "tiempo",
+            "translation_zh": "时间；天气",
+            "example_es": "No tengo mucho tiempo.",
+            "example_zh": "我没有太多时间。"
+          },
+          {
+            "item_id": "es-vocab-a1-nunca",
+            "word_es": "nunca",
+            "translation_zh": "从不；永不",
+            "example_es": "Nunca he estado allí.",
+            "example_zh": "我从未去过那里。"
+          },
+          {
+            "item_id": "es-vocab-a1-donde",
+            "word_es": "dónde",
+            "translation_zh": "哪里",
+            "example_es": "¿Dónde está el baño?",
+            "example_zh": "洗手间在哪里？"
+          },
+          {
+            "item_id": "es-vocab-a1-favor",
+            "word_es": "favor",
+            "translation_zh": "帮忙；恩惠",
+            "example_es": "¿Me haces un favor?",
+            "example_zh": "你能帮我个忙吗？"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a1-04",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.25,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a1-senor",
+        "es-vocab-a1-tambien",
+        "es-vocab-a1-siempre",
+        "es-vocab-a1-ir"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-a1-senor",
+            "word_es": "señor",
+            "translation_zh": "先生",
+            "example_es": "Buenos días, señor.",
+            "example_zh": "早上好，先生。"
+          },
+          {
+            "item_id": "es-vocab-a1-tambien",
+            "word_es": "también",
+            "translation_zh": "也；同样",
+            "example_es": "Yo también quiero ir.",
+            "example_zh": "我也想去。"
+          },
+          {
+            "item_id": "es-vocab-a1-siempre",
+            "word_es": "siempre",
+            "translation_zh": "总是；一直",
+            "example_es": "Siempre llego temprano.",
+            "example_zh": "我总是早到。"
+          },
+          {
+            "item_id": "es-vocab-a1-ir",
+            "word_es": "ir",
+            "translation_zh": "去",
+            "example_es": "Voy al supermercado.",
+            "example_zh": "我去超市。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a1-05",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.15,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a1-estar",
+        "es-vocab-a1-poco",
+        "es-vocab-a1-dia",
+        "es-vocab-a1-noche"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-a1-estar",
+            "word_es": "estar",
+            "translation_zh": "在；处于",
+            "example_es": "Estoy cansado.",
+            "example_zh": "我累了。"
+          },
+          {
+            "item_id": "es-vocab-a1-poco",
+            "word_es": "poco",
+            "translation_zh": "少的；一点",
+            "example_es": "Tengo poco tiempo.",
+            "example_zh": "我时间不多。"
+          },
+          {
+            "item_id": "es-vocab-a1-dia",
+            "word_es": "día",
+            "translation_zh": "天；白天",
+            "example_es": "Que tengas un buen día.",
+            "example_zh": "祝你今天愉快。"
+          },
+          {
+            "item_id": "es-vocab-a1-noche",
+            "word_es": "noche",
+            "translation_zh": "夜晚；晚上",
+            "example_es": "Buenas noches.",
+            "example_zh": "晚安。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a1-06",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.05,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a1-trabajo",
+        "es-vocab-a1-padre",
+        "es-vocab-a1-hablar",
+        "es-vocab-a1-dinero"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-a1-trabajo",
+            "word_es": "trabajo",
+            "translation_zh": "工作",
+            "example_es": "Mi trabajo es interesante.",
+            "example_zh": "我的工作很有趣。"
+          },
+          {
+            "item_id": "es-vocab-a1-padre",
+            "word_es": "padre",
+            "translation_zh": "父亲",
+            "example_es": "Mi padre trabaja en un hospital.",
+            "example_zh": "我父亲在医院工作。"
+          },
+          {
+            "item_id": "es-vocab-a1-hablar",
+            "word_es": "hablar",
+            "translation_zh": "说；交谈",
+            "example_es": "Me gusta hablar español.",
+            "example_zh": "我喜欢说西班牙语。"
+          },
+          {
+            "item_id": "es-vocab-a1-dinero",
+            "word_es": "dinero",
+            "translation_zh": "钱",
+            "example_es": "No tengo mucho dinero.",
+            "example_zh": "我没有很多钱。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a1-07",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.95,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a1-tener",
+        "es-vocab-a1-manana",
+        "es-vocab-a1-madre",
+        "es-vocab-a1-lugar"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-a1-tener",
+            "word_es": "tener",
+            "translation_zh": "有",
+            "example_es": "Yo tengo un libro.",
+            "example_zh": "我有一本书。"
+          },
+          {
+            "item_id": "es-vocab-a1-manana",
+            "word_es": "mañana",
+            "translation_zh": "早晨；明天",
+            "example_es": "Nos vemos mañana por la mañana.",
+            "example_zh": "明天早上见。"
+          },
+          {
+            "item_id": "es-vocab-a1-madre",
+            "word_es": "madre",
+            "translation_zh": "母亲",
+            "example_es": "Mi madre es muy amable.",
+            "example_zh": "我母亲很和蔼。"
+          },
+          {
+            "item_id": "es-vocab-a1-lugar",
+            "word_es": "lugar",
+            "translation_zh": "地方；地点",
+            "example_es": "Este es un buen lugar.",
+            "example_zh": "这是个好地方。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a1-08",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -1.85,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a1-nuevo",
+        "es-vocab-a1-hijo",
+        "es-vocab-a1-alli",
+        "es-vocab-a1-mujer"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-a1-nuevo",
+            "word_es": "nuevo",
+            "translation_zh": "新的",
+            "example_es": "Tengo un coche nuevo.",
+            "example_zh": "我有一辆新车。"
+          },
+          {
+            "item_id": "es-vocab-a1-hijo",
+            "word_es": "hijo",
+            "translation_zh": "儿子；孩子",
+            "example_es": "Mi hijo tiene cinco años.",
+            "example_zh": "我儿子五岁。"
+          },
+          {
+            "item_id": "es-vocab-a1-alli",
+            "word_es": "allí",
+            "translation_zh": "那里；那儿",
+            "example_es": "El libro está allí, en la mesa.",
+            "example_zh": "书在那边，桌子上。"
+          },
+          {
+            "item_id": "es-vocab-a1-mujer",
+            "word_es": "mujer",
+            "translation_zh": "女人；妇女",
+            "example_es": "La mujer canta muy bien.",
+            "example_zh": "这位女士唱得很好。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a1-09",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.75,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a1-hoy",
+        "es-vocab-a1-nombre",
+        "es-vocab-a1-mal",
+        "es-vocab-a1-saber"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-a1-hoy",
+            "word_es": "hoy",
+            "translation_zh": "今天",
+            "example_es": "Hoy es lunes.",
+            "example_zh": "今天是星期一。"
+          },
+          {
+            "item_id": "es-vocab-a1-nombre",
+            "word_es": "nombre",
+            "translation_zh": "名字；名称",
+            "example_es": "¿Cuál es tu nombre?",
+            "example_zh": "你叫什么名字？"
+          },
+          {
+            "item_id": "es-vocab-a1-mal",
+            "word_es": "mal",
+            "translation_zh": "不好；差",
+            "example_es": "Me siento mal hoy.",
+            "example_zh": "我今天感觉不舒服。"
+          },
+          {
+            "item_id": "es-vocab-a1-saber",
+            "word_es": "saber",
+            "translation_zh": "知道；会",
+            "example_es": "Yo sé la respuesta.",
+            "example_zh": "我知道答案。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a1-10",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -1.65,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a1-tarde",
+        "es-vocab-a1-hora",
+        "es-vocab-a1-familia",
+        "es-vocab-a1-chica"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-a1-tarde",
+            "word_es": "tarde",
+            "translation_zh": "下午；傍晚",
+            "example_es": "Nos vemos por la tarde.",
+            "example_zh": "下午见。"
+          },
+          {
+            "item_id": "es-vocab-a1-hora",
+            "word_es": "hora",
+            "translation_zh": "小时；钟点",
+            "example_es": "¿Qué hora es?",
+            "example_zh": "现在几点？"
+          },
+          {
+            "item_id": "es-vocab-a1-familia",
+            "word_es": "familia",
+            "translation_zh": "家庭；家人",
+            "example_es": "Mi familia es muy importante para mí.",
+            "example_zh": "我的家人对我很重要。"
+          },
+          {
+            "item_id": "es-vocab-a1-chica",
+            "word_es": "chica",
+            "translation_zh": "女孩；姑娘",
+            "example_es": "La chica lleva un vestido azul.",
+            "example_zh": "那女孩穿着蓝色连衣裙。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a2-01",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.55,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a2-tan",
+        "es-vocab-a2-vale",
+        "es-vocab-a2-seguro",
+        "es-vocab-a2-demasiado"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-a2-tan",
+            "word_es": "tan",
+            "translation_zh": "如此；这么",
+            "example_es": "Es tan bonito.",
+            "example_zh": "它真漂亮。"
+          },
+          {
+            "item_id": "es-vocab-a2-vale",
+            "word_es": "vale",
+            "translation_zh": "代金券；好的",
+            "example_es": "Tengo un vale de descuento para la tienda.",
+            "example_zh": "我有一张商店折扣券。"
+          },
+          {
+            "item_id": "es-vocab-a2-seguro",
+            "word_es": "seguro",
+            "translation_zh": "安全的；确定的",
+            "example_es": "Estoy seguro de que lo lograrás.",
+            "example_zh": "我确信你会成功。"
+          },
+          {
+            "item_id": "es-vocab-a2-demasiado",
+            "word_es": "demasiado",
+            "translation_zh": "太；过多",
+            "example_es": "Hay demasiada gente aquí.",
+            "example_zh": "这里人太多了。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a2-02",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.45,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a2-dentro",
+        "es-vocab-a2-suerte",
+        "es-vocab-a2-dejar",
+        "es-vocab-a2-importante"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-a2-dentro",
+            "word_es": "dentro",
+            "translation_zh": "在里面；内部",
+            "example_es": "El gato está dentro de la caja.",
+            "example_zh": "猫在盒子里。"
+          },
+          {
+            "item_id": "es-vocab-a2-suerte",
+            "word_es": "suerte",
+            "translation_zh": "运气；好运",
+            "example_es": "¡Buena suerte con tu examen!",
+            "example_zh": "祝你考试好运！"
+          },
+          {
+            "item_id": "es-vocab-a2-dejar",
+            "word_es": "dejar",
+            "translation_zh": "留下；让",
+            "example_es": "Puedes dejar tu mochila aquí.",
+            "example_zh": "你可以把背包放在这里。"
+          },
+          {
+            "item_id": "es-vocab-a2-importante",
+            "word_es": "importante",
+            "translation_zh": "重要的",
+            "example_es": "Es una decisión importante.",
+            "example_zh": "这是一个重要决定。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a2-03",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.35,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a2-miedo",
+        "es-vocab-a2-igual",
+        "es-vocab-a2-fuerte",
+        "es-vocab-a2-seguir"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-a2-miedo",
+            "word_es": "miedo",
+            "translation_zh": "恐惧；害怕",
+            "example_es": "Tengo miedo a la oscuridad.",
+            "example_zh": "我怕黑。"
+          },
+          {
+            "item_id": "es-vocab-a2-igual",
+            "word_es": "igual",
+            "translation_zh": "相等的；同样的",
+            "example_es": "Todos somos iguales.",
+            "example_zh": "我们都是平等的。"
+          },
+          {
+            "item_id": "es-vocab-a2-fuerte",
+            "word_es": "fuerte",
+            "translation_zh": "强壮的；强烈的",
+            "example_es": "Él es muy fuerte.",
+            "example_zh": "他非常强壮。"
+          },
+          {
+            "item_id": "es-vocab-a2-seguir",
+            "word_es": "seguir",
+            "translation_zh": "跟随；继续",
+            "example_es": "Sigue las instrucciones.",
+            "example_zh": "按照说明操作。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a2-04",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.25,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a2-oido",
+        "es-vocab-a2-peor",
+        "es-vocab-a2-cielo",
+        "es-vocab-a2-viaje"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-a2-oido",
+            "word_es": "oído",
+            "translation_zh": "耳朵；听觉",
+            "example_es": "Me duele el oído.",
+            "example_zh": "我耳朵疼。"
+          },
+          {
+            "item_id": "es-vocab-a2-peor",
+            "word_es": "peor",
+            "translation_zh": "更糟的；更差的",
+            "example_es": "Esta situación es peor que la anterior.",
+            "example_zh": "这种情况比之前更糟。"
+          },
+          {
+            "item_id": "es-vocab-a2-cielo",
+            "word_es": "cielo",
+            "translation_zh": "天空；天堂",
+            "example_es": "El cielo está despejado hoy.",
+            "example_zh": "今天天空晴朗。"
+          },
+          {
+            "item_id": "es-vocab-a2-viaje",
+            "word_es": "viaje",
+            "translation_zh": "旅行；旅程",
+            "example_es": "Hicimos un viaje largo.",
+            "example_zh": "我们进行了一次长途旅行。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a2-05",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.15,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a2-detras",
+        "es-vocab-a2-cambio",
+        "es-vocab-a2-encima",
+        "es-vocab-a2-sueno"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-a2-detras",
+            "word_es": "detrás",
+            "translation_zh": "在后面；背后",
+            "example_es": "El perro está detrás del sofá.",
+            "example_zh": "狗在沙发后面。"
+          },
+          {
+            "item_id": "es-vocab-a2-cambio",
+            "word_es": "cambio",
+            "translation_zh": "变化；改变",
+            "example_es": "Necesitamos un cambio en la política.",
+            "example_zh": "我们需要政策上的改变。"
+          },
+          {
+            "item_id": "es-vocab-a2-encima",
+            "word_es": "encima",
+            "translation_zh": "在上面；上方",
+            "example_es": "El libro está encima de la mesa.",
+            "example_zh": "书在桌子上。"
+          },
+          {
+            "item_id": "es-vocab-a2-sueno",
+            "word_es": "sueño",
+            "translation_zh": "梦；睡眠",
+            "example_es": "Tuve un sueño muy extraño anoche.",
+            "example_zh": "我昨晚做了一个很奇怪的梦。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a2-06",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.05,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a2-dolor",
+        "es-vocab-a2-alrededor",
+        "es-vocab-a2-tranquilo",
+        "es-vocab-a2-vista"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-a2-dolor",
+            "word_es": "dolor",
+            "translation_zh": "疼痛；痛苦",
+            "example_es": "Siento un fuerte dolor de cabeza.",
+            "example_zh": "我感到剧烈头痛。"
+          },
+          {
+            "item_id": "es-vocab-a2-alrededor",
+            "word_es": "alrededor",
+            "translation_zh": "周围；四周",
+            "example_es": "Miró alrededor de la habitación.",
+            "example_zh": "他环视房间四周。"
+          },
+          {
+            "item_id": "es-vocab-a2-tranquilo",
+            "word_es": "tranquilo",
+            "translation_zh": "平静的；冷静的",
+            "example_es": "Mantente tranquilo en situaciones de estrés.",
+            "example_zh": "在压力情境下保持冷静。"
+          },
+          {
+            "item_id": "es-vocab-a2-vista",
+            "word_es": "vista",
+            "translation_zh": "景色；视力",
+            "example_es": "La vista desde aquí es increíble.",
+            "example_zh": "从这里看到的景色美极了。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a2-07",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.95,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a2-traje",
+        "es-vocab-a2-reunion",
+        "es-vocab-a2-programa",
+        "es-vocab-a2-cumpleanos"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-a2-traje",
+            "word_es": "traje",
+            "translation_zh": "西装；套装",
+            "example_es": "Compró un traje nuevo para la boda.",
+            "example_zh": "他为婚礼买了一套新西装。"
+          },
+          {
+            "item_id": "es-vocab-a2-reunion",
+            "word_es": "reunión",
+            "translation_zh": "会议；聚会",
+            "example_es": "Tenemos una reunión mañana por la mañana.",
+            "example_zh": "我们明天上午有个会议。"
+          },
+          {
+            "item_id": "es-vocab-a2-programa",
+            "word_es": "programa",
+            "translation_zh": "节目；程序；计划",
+            "example_es": "El programa de televisión empieza a las ocho.",
+            "example_zh": "电视节目八点开始。"
+          },
+          {
+            "item_id": "es-vocab-a2-cumpleanos",
+            "word_es": "cumpleaños",
+            "translation_zh": "生日",
+            "example_es": "Feliz cumpleaños, amigo.",
+            "example_zh": "生日快乐，朋友。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a2-08",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -0.85,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a2-camara",
+        "es-vocab-a2-media",
+        "es-vocab-a2-regalo",
+        "es-vocab-a2-amable"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-a2-camara",
+            "word_es": "cámara",
+            "translation_zh": "相机；腔室；议院",
+            "example_es": "Compré una nueva cámara de fotos.",
+            "example_zh": "我买了一台新相机。"
+          },
+          {
+            "item_id": "es-vocab-a2-media",
+            "word_es": "media",
+            "translation_zh": "袜子；平均数",
+            "example_es": "Solo encontré una media.",
+            "example_zh": "我只找到一只袜子。"
+          },
+          {
+            "item_id": "es-vocab-a2-regalo",
+            "word_es": "regalo",
+            "translation_zh": "礼物；礼品",
+            "example_es": "Le di un regalo de cumpleaños.",
+            "example_zh": "我送了一份生日礼物给他。"
+          },
+          {
+            "item_id": "es-vocab-a2-amable",
+            "word_es": "amable",
+            "translation_zh": "友善的；亲切的",
+            "example_es": "Siempre es muy amable con todos.",
+            "example_zh": "他对所有人总是很友善。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a2-09",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.75,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a2-navidad",
+        "es-vocab-a2-delante",
+        "es-vocab-a2-caballo",
+        "es-vocab-a2-cliente"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-a2-navidad",
+            "word_es": "navidad",
+            "translation_zh": "圣诞节",
+            "example_es": "Celebramos la Navidad en familia.",
+            "example_zh": "我们一家人庆祝圣诞节。"
+          },
+          {
+            "item_id": "es-vocab-a2-delante",
+            "word_es": "delante",
+            "translation_zh": "在前面；前方",
+            "example_es": "El coche de policía está delante de nosotros.",
+            "example_zh": "警车在我们前面。"
+          },
+          {
+            "item_id": "es-vocab-a2-caballo",
+            "word_es": "caballo",
+            "translation_zh": "马",
+            "example_es": "Montó el caballo por el campo.",
+            "example_zh": "他骑着马穿过田野。"
+          },
+          {
+            "item_id": "es-vocab-a2-cliente",
+            "word_es": "cliente",
+            "translation_zh": "客户；顾客",
+            "example_es": "El cliente siempre tiene la razón.",
+            "example_zh": "顾客永远是对的。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-a2-10",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -0.65,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-a2-espalda",
+        "es-vocab-a2-pedir",
+        "es-vocab-a2-planeta",
+        "es-vocab-a2-debajo"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-a2-espalda",
+            "word_es": "espalda",
+            "translation_zh": "背；背部",
+            "example_es": "Me duele la espalda.",
+            "example_zh": "我背疼。"
+          },
+          {
+            "item_id": "es-vocab-a2-pedir",
+            "word_es": "pedir",
+            "translation_zh": "请求；点（餐）",
+            "example_es": "Voy a pedir una pizza.",
+            "example_zh": "我要点一份披萨。"
+          },
+          {
+            "item_id": "es-vocab-a2-planeta",
+            "word_es": "planeta",
+            "translation_zh": "行星",
+            "example_es": "La Tierra es un planeta.",
+            "example_zh": "地球是一颗行星。"
+          },
+          {
+            "item_id": "es-vocab-a2-debajo",
+            "word_es": "debajo",
+            "translation_zh": "在下面；下方",
+            "example_es": "El libro está debajo de la mesa.",
+            "example_zh": "书在桌子下面。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-b1-01",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.55,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-b1-hecho",
+        "es-vocab-b1-carino",
+        "es-vocab-b1-equipo",
+        "es-vocab-b1-sangre"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-b1-hecho",
+            "word_es": "hecho",
+            "translation_zh": "事实；行为",
+            "example_es": "Es un hecho importante.",
+            "example_zh": "这是一个重要事实。"
+          },
+          {
+            "item_id": "es-vocab-b1-carino",
+            "word_es": "cariño",
+            "translation_zh": "喜爱；亲爱的",
+            "example_es": "Te tengo mucho cariño.",
+            "example_zh": "我对你很有感情。"
+          },
+          {
+            "item_id": "es-vocab-b1-equipo",
+            "word_es": "equipo",
+            "translation_zh": "团队；设备",
+            "example_es": "Somos un buen equipo.",
+            "example_zh": "我们是一个好团队。"
+          },
+          {
+            "item_id": "es-vocab-b1-sangre",
+            "word_es": "sangre",
+            "translation_zh": "血；血液",
+            "example_es": "La sangre es roja.",
+            "example_zh": "血是红色的。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-b1-02",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.45,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-b1-probablemente",
+        "es-vocab-b1-control",
+        "es-vocab-b1-pena",
+        "es-vocab-b1-personal"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-b1-probablemente",
+            "word_es": "probablemente",
+            "translation_zh": "可能；大概",
+            "example_es": "Probablemente llueva mañana.",
+            "example_zh": "明天可能下雨。"
+          },
+          {
+            "item_id": "es-vocab-b1-control",
+            "word_es": "control",
+            "translation_zh": "控制；管控",
+            "example_es": "Necesitamos tener control de la situación.",
+            "example_zh": "我们需要控制局势。"
+          },
+          {
+            "item_id": "es-vocab-b1-pena",
+            "word_es": "pena",
+            "translation_zh": "遗憾；悲伤；处罚",
+            "example_es": "Es una pena que no puedas venir.",
+            "example_zh": "你不能来真遗憾。"
+          },
+          {
+            "item_id": "es-vocab-b1-personal",
+            "word_es": "personal",
+            "translation_zh": "个人的；私人的",
+            "example_es": "Es una opinión personal.",
+            "example_zh": "这是个人观点。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-b1-03",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.35,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-b1-compania",
+        "es-vocab-b1-relacion",
+        "es-vocab-b1-ley",
+        "es-vocab-b1-matrimonio"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-b1-compania",
+            "word_es": "compañía",
+            "translation_zh": "公司；陪伴",
+            "example_es": "Trabaja en una gran compañía.",
+            "example_zh": "他在一家大公司工作。"
+          },
+          {
+            "item_id": "es-vocab-b1-relacion",
+            "word_es": "relación",
+            "translation_zh": "关系；联系",
+            "example_es": "Tienen una buena relación.",
+            "example_zh": "他们关系很好。"
+          },
+          {
+            "item_id": "es-vocab-b1-ley",
+            "word_es": "ley",
+            "translation_zh": "法律；法则",
+            "example_es": "Es contra la ley.",
+            "example_zh": "这是违法的。"
+          },
+          {
+            "item_id": "es-vocab-b1-matrimonio",
+            "word_es": "matrimonio",
+            "translation_zh": "婚姻；婚礼",
+            "example_es": "Celebraron su matrimonio el sábado pasado.",
+            "example_zh": "他们上周六举行了婚礼。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-b1-04",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.25,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-b1-peligro",
+        "es-vocab-b1-mayoria",
+        "es-vocab-b1-duda",
+        "es-vocab-b1-energia"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-b1-peligro",
+            "word_es": "peligro",
+            "translation_zh": "危险；风险",
+            "example_es": "Hay peligro de incendio en el bosque.",
+            "example_zh": "森林有火灾危险。"
+          },
+          {
+            "item_id": "es-vocab-b1-mayoria",
+            "word_es": "mayoría",
+            "translation_zh": "大多数；多数",
+            "example_es": "La mayoría de la gente prefiere el café.",
+            "example_zh": "大多数人更喜欢咖啡。"
+          },
+          {
+            "item_id": "es-vocab-b1-duda",
+            "word_es": "duda",
+            "translation_zh": "怀疑；疑问",
+            "example_es": "No tengo ninguna duda al respecto.",
+            "example_zh": "我对此没有任何怀疑。"
+          },
+          {
+            "item_id": "es-vocab-b1-energia",
+            "word_es": "energía",
+            "translation_zh": "能量；精力；能源",
+            "example_es": "Necesito más energía para terminar el día.",
+            "example_zh": "我需要更多精力来完成这一天。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-b1-05",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.15,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-b1-finalmente",
+        "es-vocab-b1-exito",
+        "es-vocab-b1-respeto",
+        "es-vocab-b1-pista"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-b1-finalmente",
+            "word_es": "finalmente",
+            "translation_zh": "最终；最后",
+            "example_es": "Finalmente, llegaron a un acuerdo.",
+            "example_zh": "最终他们达成了协议。"
+          },
+          {
+            "item_id": "es-vocab-b1-exito",
+            "word_es": "éxito",
+            "translation_zh": "成功；成就",
+            "example_es": "Le deseo mucho éxito en su nuevo proyecto.",
+            "example_zh": "祝你在新项目中取得巨大成功。"
+          },
+          {
+            "item_id": "es-vocab-b1-respeto",
+            "word_es": "respeto",
+            "translation_zh": "尊重；敬意",
+            "example_es": "Muestra respeto por los demás.",
+            "example_zh": "尊重他人。"
+          },
+          {
+            "item_id": "es-vocab-b1-pista",
+            "word_es": "pista",
+            "translation_zh": "线索；跑道；轨道",
+            "example_es": "La policía encontró una pista importante.",
+            "example_zh": "警方发现了一条重要线索。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-b1-06",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.05,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-b1-experiencia",
+        "es-vocab-b1-tratar",
+        "es-vocab-b1-informe",
+        "es-vocab-b1-golpe"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-b1-experiencia",
+            "word_es": "experiencia",
+            "translation_zh": "经验；经历",
+            "example_es": "Tengo mucha experiencia en este campo.",
+            "example_zh": "我在这个领域很有经验。"
+          },
+          {
+            "item_id": "es-vocab-b1-tratar",
+            "word_es": "tratar",
+            "translation_zh": "对待；尝试；处理",
+            "example_es": "Debemos tratar este problema.",
+            "example_zh": "我们应该处理这个问题。"
+          },
+          {
+            "item_id": "es-vocab-b1-informe",
+            "word_es": "informe",
+            "translation_zh": "报告；汇报",
+            "example_es": "El informe final estará listo mañana.",
+            "example_zh": "最终报告明天准备好。"
+          },
+          {
+            "item_id": "es-vocab-b1-golpe",
+            "word_es": "golpe",
+            "translation_zh": "打击；撞击；击打",
+            "example_es": "Recibió un fuerte golpe en la cabeza.",
+            "example_zh": "他头部受到重击。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-b1-07",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.05,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-b1-confianza",
+        "es-vocab-b1-memoria",
+        "es-vocab-b1-victoria",
+        "es-vocab-b1-responsable"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-b1-confianza",
+            "word_es": "confianza",
+            "translation_zh": "信任；信心",
+            "example_es": "Tengo mucha confianza en ti.",
+            "example_zh": "我非常信任你。"
+          },
+          {
+            "item_id": "es-vocab-b1-memoria",
+            "word_es": "memoria",
+            "translation_zh": "记忆；记忆力",
+            "example_es": "Tengo buena memoria para los nombres.",
+            "example_zh": "我记名字很准。"
+          },
+          {
+            "item_id": "es-vocab-b1-victoria",
+            "word_es": "victoria",
+            "translation_zh": "胜利",
+            "example_es": "Celebraron la victoria con alegría.",
+            "example_zh": "他们欢庆胜利。"
+          },
+          {
+            "item_id": "es-vocab-b1-responsable",
+            "word_es": "responsable",
+            "translation_zh": "负责的；有责任的",
+            "example_es": "Él es responsable de sus acciones.",
+            "example_zh": "他对自己的行为负责。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-b1-08",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": 0.15,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-b1-prensa",
+        "es-vocab-b1-posibilidad",
+        "es-vocab-b1-proyecto",
+        "es-vocab-b1-colega"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-b1-prensa",
+            "word_es": "prensa",
+            "translation_zh": "新闻界；报刊",
+            "example_es": "La noticia salió en toda la prensa.",
+            "example_zh": "这条新闻登上了所有报刊。"
+          },
+          {
+            "item_id": "es-vocab-b1-posibilidad",
+            "word_es": "posibilidad",
+            "translation_zh": "可能性；机会",
+            "example_es": "Hay una posibilidad de lluvia.",
+            "example_zh": "有下雨的可能。"
+          },
+          {
+            "item_id": "es-vocab-b1-proyecto",
+            "word_es": "proyecto",
+            "translation_zh": "项目；计划",
+            "example_es": "Estamos trabajando en un nuevo proyecto.",
+            "example_zh": "我们正在做一个新项目。"
+          },
+          {
+            "item_id": "es-vocab-b1-colega",
+            "word_es": "colega",
+            "translation_zh": "同事",
+            "example_es": "Mi colega me ayudó con el proyecto.",
+            "example_zh": "我的同事帮我做了这个项目。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-b1-09",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.25,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-b1-total",
+        "es-vocab-b1-serie",
+        "es-vocab-b1-espectaculo",
+        "es-vocab-b1-contrato"
+      ],
+      "content": {
+        "mode": "listen_to_meaning",
+        "cards": [
+          {
+            "item_id": "es-vocab-b1-total",
+            "word_es": "total",
+            "translation_zh": "总的；完全的",
+            "example_es": "El coste total es de cien euros.",
+            "example_zh": "总费用是一百欧元。"
+          },
+          {
+            "item_id": "es-vocab-b1-serie",
+            "word_es": "serie",
+            "translation_zh": "系列；剧集",
+            "example_es": "Estoy viendo una nueva serie en Netflix.",
+            "example_zh": "我正在Netflix上看一部新剧。"
+          },
+          {
+            "item_id": "es-vocab-b1-espectaculo",
+            "word_es": "espectáculo",
+            "translation_zh": "演出；奇观",
+            "example_es": "El espectáculo fue increíble.",
+            "example_zh": "演出非常精彩。"
+          },
+          {
+            "item_id": "es-vocab-b1-contrato",
+            "word_es": "contrato",
+            "translation_zh": "合同",
+            "example_es": "Firmamos el contrato ayer.",
+            "example_zh": "我们昨天签了合同。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-flashcard-b1-10",
+      "target_lang": "es",
+      "task_type": "flashcard",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": 0.35,
+      "est_duration_sec": 30,
+      "target_item_ids": [
+        "es-vocab-b1-presente",
+        "es-vocab-b1-oferta",
+        "es-vocab-b1-proteger",
+        "es-vocab-b1-enamorado"
+      ],
+      "content": {
+        "mode": "meaning_to_speak",
+        "cards": [
+          {
+            "item_id": "es-vocab-b1-presente",
+            "word_es": "presente",
+            "translation_zh": "出席的；在场的；当前的",
+            "example_es": "Todos los estudiantes estaban presentes en la clase.",
+            "example_zh": "所有学生都到课了。"
+          },
+          {
+            "item_id": "es-vocab-b1-oferta",
+            "word_es": "oferta",
+            "translation_zh": "优惠；特价；提议",
+            "example_es": "Hay una buena oferta en la tienda.",
+            "example_zh": "商店里有一个不错的优惠。"
+          },
+          {
+            "item_id": "es-vocab-b1-proteger",
+            "word_es": "proteger",
+            "translation_zh": "保护",
+            "example_es": "Debemos proteger el medio ambiente.",
+            "example_zh": "我们必须保护环境。"
+          },
+          {
+            "item_id": "es-vocab-b1-enamorado",
+            "word_es": "enamorado",
+            "translation_zh": "热恋的；爱上…的",
+            "example_es": "Él está enamorado de ella.",
+            "example_zh": "他爱上了她。"
+          }
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-01",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.55,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-aqui",
+        "es-vocab-a1-tambien",
+        "es-vocab-a1-madre",
+        "es-func-a1-u01-s01",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "audio_script_es": "—Hola, Ana. ¿Estás aquí con tu madre?\n—Sí, está aquí también. ¿Y tú?\n—Bien, gracias. ¡Hasta luego!",
+        "question_zh": "说话人问 Ana 什么？",
+        "options_zh": [
+          "她是否和母亲在这里",
+          "她的母亲是否在医院",
+          "她是否也去学校",
+          "她是否总是迟到"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "第一句问 Ana 是否和母亲在这里，Ana 回答母亲也在这里。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-02",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.49,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-siempre",
+        "es-vocab-a1-lugar",
+        "es-vocab-a1-salir",
+        "es-func-a1-u01-s03",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "audio_script_es": "—¿De dónde eres, Carlos?\n—Soy español, de Madrid. Soy maestro y trabajo en un lugar pequeño.\n—¿Siempre sales a las seis?\n—Sí, siempre.",
+        "question_zh": "Carlos 在哪里工作？",
+        "options_zh": [
+          "在一个小地方",
+          "在医院",
+          "在学校",
+          "在酒店"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "Carlos 说他是一位老师，在一个小地方工作。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-03",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.42,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-nuevo",
+        "es-vocab-a1-hermano",
+        "es-vocab-a1-agua",
+        "es-func-a1-u01-s05",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "audio_script_es": "—Hola, ¿tienes un número nuevo?\n—Sí, aquí está. ¿Quieres agua?\n—No, gracias. ¿Es tu hermano?\n—Sí, es mi hermano.",
+        "question_zh": "说话人首先问什么？",
+        "options_zh": [
+          "对方是否有新号码",
+          "对方是否想喝水",
+          "对方的兄弟是否是新来的",
+          "对方是否在这里"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "第一句问“¿tienes un número nuevo?”，即是否有新号码。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-04",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.36,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-cabeza",
+        "es-vocab-a1-mano",
+        "es-vocab-a1-numero",
+        "es-func-a1-u02-s02",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "audio_script_es": "Mi abuelo tiene setenta años. Su número de teléfono es fácil. Siempre me da la mano y me toca la cabeza.",
+        "question_zh": "说话人的爷爷多少岁？",
+        "options_zh": [
+          "70岁",
+          "17岁",
+          "60岁",
+          "80岁"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "文中说“tiene setenta años”，即七十岁。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-05",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.29,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-nino",
+        "es-vocab-a1-abajo",
+        "es-vocab-a1-perdon",
+        "es-func-a1-u02-s04",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "audio_script_es": "—Perdón, ¿es usted el padre del niño alto?\n—Sí, soy yo. ¿Está abajo?\n—Sí, el niño está abajo, cerca de la puerta.",
+        "question_zh": "这位男士是谁？",
+        "options_zh": [
+          "高个男孩的父亲",
+          "男孩的老师",
+          "男孩的兄弟",
+          "酒店员工"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "女士问对方是不是高个男孩的父亲，对方回答“Sí, soy yo”。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-06",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.23,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-escuela",
+        "es-vocab-a1-hospital",
+        "es-vocab-a1-hotel",
+        "es-func-a1-u03-s01",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "audio_script_es": "—Hola, Pablo. ¿Dónde está tu escuela?\n—Está aquí, al lado del hospital. Y el hotel está enfrente.\n—¿Y tu madre trabaja en la escuela?\n—No, trabaja en el hospital.",
+        "question_zh": "Pablo 的学校在哪里？",
+        "options_zh": [
+          "医院旁边",
+          "酒店里面",
+          "医院对面",
+          "酒店旁边"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "Pablo 说学校“al lado del hospital”，即医院旁边。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-07",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.16,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-calle",
+        "es-vocab-a1-foto",
+        "es-vocab-a1-terminar",
+        "es-func-a1-u03-s03",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "audio_script_es": "Estudio en mi habitación. Termino los deberes y hago una foto del libro. Después salgo a la calle.",
+        "question_zh": "学生给什么拍照？",
+        "options_zh": [
+          "书",
+          "街道",
+          "老师",
+          "房间"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "音频中说“hago una foto del libro”，所以是给书拍照。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-08",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.1,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-pagar",
+        "es-vocab-a1-avion",
+        "es-vocab-a1-caliente",
+        "es-func-a1-u03-s05",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "audio_script_es": "Para ir al avión, primero pagas el billete en la máquina. El café está caliente, espera un poco antes de beber.",
+        "question_zh": "根据对话，去登机前首先要做什么？",
+        "options_zh": [
+          "支付机票/车票",
+          "喝咖啡",
+          "等公共汽车",
+          "买咖啡"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "音频说“primero pagas el billete”，所以先付款。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-09",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.04,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-papel",
+        "es-vocab-a1-cenar",
+        "es-vocab-a1-apartamento",
+        "es-func-a1-u04-s02",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "audio_script_es": "En mi apartamento hay una mesa grande. Hay un papel encima de la mesa. Cenamos en la cocina a las ocho.",
+        "question_zh": "桌子上有什么？",
+        "options_zh": [
+          "一张纸",
+          "一把椅子",
+          "一个公寓",
+          "一间厨房"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "音频说“Hay un papel encima de la mesa”，所以桌子上有一张纸。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-10",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.97,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-banco",
+        "es-vocab-a1-rojo",
+        "es-vocab-a1-playa",
+        "es-func-a1-u04-s04",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "audio_script_es": "Por la mañana voy al banco y después a la playa. Llevo un sombrero rojo. Por la noche ceno en casa.",
+        "question_zh": "这个人去海滩时戴着什么？",
+        "options_zh": [
+          "一顶红帽子",
+          "从银行取的钱",
+          "一条毛巾",
+          "一本书"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "音频说“Llevo un sombrero rojo”，所以戴红帽子。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-11",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.91,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-verano",
+        "es-vocab-a1-parque",
+        "es-vocab-a1-mapa",
+        "es-func-a1-u05-s01",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "audio_script_es": "En verano, el bar del parque está lleno. Pido una limonada y miro el mapa. ¿Dónde está el baño?",
+        "question_zh": "这个人一边点柠檬水一边看什么？",
+        "options_zh": [
+          "地图",
+          "菜单",
+          "酒吧",
+          "公园"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "音频说“miro el mapa”，所以看地图。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-12",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.84,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-autobus",
+        "es-vocab-a1-estudiante",
+        "es-vocab-a1-nadar",
+        "es-func-a1-u05-s03",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "audio_script_es": "Buenos días, ¿qué desea? Quiero un bocadillo y un agua, por favor. Soy estudiante y después voy en autobús a nadar.",
+        "question_zh": "这个人点了什么？",
+        "options_zh": [
+          "一个三明治和一瓶水",
+          "一个汉堡和一杯可乐",
+          "一杯咖啡和一块蛋糕",
+          "一份沙拉和一杯果汁"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "音频说“Quiero un bocadillo y un agua”，所以点三明治和水。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-13",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.78,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-plato",
+        "es-vocab-a1-museo",
+        "es-vocab-a1-fruta",
+        "es-func-a1-u05-s05",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "audio_script_es": "En la cafetería del museo, el plato de fruta cuesta tres euros. ¿Paga con tarjeta? No, pago en efectivo.",
+        "question_zh": "对话中，水果盘多少钱？",
+        "options_zh": [
+          "2欧元",
+          "3欧元",
+          "4欧元",
+          "5欧元"
+        ],
+        "answer_idx": 1,
+        "explanation_zh": "原文说 el plato de fruta cuesta tres euros，因此是3欧元。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-14",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.71,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-metro",
+        "es-vocab-a1-desayunar",
+        "es-vocab-a1-tortilla",
+        "es-func-a1-u06-s02",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "audio_script_es": "Perdón, ¿dónde está el metro? Está a la derecha, al lado del bar. En el bar puede desayunar una tortilla.",
+        "question_zh": "地铁在哪里？",
+        "options_zh": [
+          "在右边，酒吧旁边",
+          "在左边，博物馆旁边",
+          "在酒吧里面",
+          "在药店对面"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文说 Está a la derecha, al lado del bar，所以地铁在右边、酒吧旁边。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a1-15",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.65,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a1-sandwich",
+        "es-vocab-a1-diccionario",
+        "es-vocab-a1-este",
+        "es-func-a1-u06-s04",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "audio_script_es": "Perdón, ¿dónde está la biblioteca? Este edificio es la biblioteca. Dentro puede usar un diccionario grande. También puede comprar un sándwich en la cafetería.",
+        "question_zh": "这个建筑是什么地方？",
+        "options_zh": [
+          "图书馆",
+          "药店",
+          "地铁站",
+          "博物馆"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文说 Este edificio es la biblioteca，因此这个建筑是图书馆。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-01",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.55,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-docena",
+        "es-vocab-a2-jazz",
+        "es-vocab-a2-violin",
+        "es-func-a2-u04-s02"
+      ],
+      "content": {
+        "audio_script_es": "Voy a probarme este traje para un concierto de jazz. Toco el violín y también busco una docena de camisas blancas. ¿Dónde está el probador?",
+        "question_zh": "男士为什么要试这套西装？",
+        "options_zh": [
+          "为了参加爵士音乐会",
+          "为了去博物馆",
+          "为了买水果",
+          "为了吃早餐"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文说 para un concierto de jazz，因此是为了爵士音乐会。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-02",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.49,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-factura",
+        "es-vocab-a2-navegar",
+        "es-vocab-a2-salmon",
+        "es-func-a2-u04-s04"
+      ],
+      "content": {
+        "audio_script_es": "—¿Me puede bajar el precio del salmón? He navegado por internet y he visto una oferta mejor. —Bueno, se lo dejo a diez euros, pero sin factura. —Con factura, por favor; si no, no me lo llevo.",
+        "question_zh": "顾客最后要求什么？",
+        "options_zh": [
+          "要发票",
+          "不要发票但要更便宜",
+          "要词典",
+          "要地铁票"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "顾客说 Con factura, por favor，所以最后要求开发票。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-03",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.42,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-arquitecto",
+        "es-vocab-a2-tos",
+        "es-vocab-a2-regalar",
+        "es-func-a2-u05-s01"
+      ],
+      "content": {
+        "audio_script_es": "Mi hermano es arquitecto y tiene mucha tos. Le duele la garganta y voy a la farmacia. También quiero regalarle una bufanda para el cuello.",
+        "question_zh": "他为什么去药店？",
+        "options_zh": [
+          "给哥哥买止咳药",
+          "买词典",
+          "买三文鱼",
+          "买地铁票"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "哥哥有咳嗽且喉咙痛，所以去药店买药。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-04",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.36,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-libreria",
+        "es-vocab-a2-champu",
+        "es-vocab-a2-tipo",
+        "es-func-a2-u05-s03"
+      ],
+      "content": {
+        "audio_script_es": "—¿Qué te pasa? Pareces cansada.\n—Me duele la cabeza y me pica la garganta. Quizá es por este tipo de champú; lo compré en la farmacia, no en la librería.",
+        "question_zh": "女士可能因为什么感到不舒服？",
+        "options_zh": [
+          "在书店买了一本很重的书",
+          "用了某种洗发水",
+          "在药店买错了药",
+          "教室里太冷"
+        ],
+        "answer_idx": 1,
+        "explanation_zh": "她说自己头疼、喉咙痒，并说可能是因为这种洗发水；书店只是说明不是在书店买的。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-05",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.29,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-aula",
+        "es-vocab-a2-razon",
+        "es-vocab-a2-quiza",
+        "es-func-a2-u05-s05"
+      ],
+      "content": {
+        "audio_script_es": "—Doctor, me duele la espalda desde ayer.\n—¿Pasa muchas horas sentado en el aula? Quizá la razón sea la postura.\n—Sí, y por esa razón he venido. ¿Puedo tomar algo?",
+        "question_zh": "医生认为背痛可能的原因是什么？",
+        "options_zh": [
+          "在教室里坐得太久、姿势不对",
+          "昨天搬了很重的书",
+          "在医生办公室睡得太晚",
+          "没吃早饭"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "医生问他是否在教室坐很久，并说原因可能是姿势。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-06",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.23,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-tanto",
+        "es-vocab-a2-camino",
+        "es-vocab-a2-suficiente",
+        "es-func-a2-u06-s02"
+      ],
+      "content": {
+        "audio_script_es": "—Perdón, ¿sabe si hay una farmacia cerca?\n—Sí, siga por este camino y gire a la derecha. No está muy lejos, aunque no hay tanto sitio para aparcar. Es suficiente con caminar dos minutos.",
+        "question_zh": "根据对话，怎样去药店？",
+        "options_zh": [
+          "沿这条路走并右转，走两分钟",
+          "沿这条路走并左转，然后坐公交",
+          "过两个路口，在广场停车",
+          "一直走，不用转弯"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "对方说沿这条路走、右转，并且走两分钟就够了。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-07",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.16,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-manera",
+        "es-vocab-a2-punto",
+        "es-vocab-a2-tampoco",
+        "es-func-a2-u06-s04"
+      ],
+      "content": {
+        "audio_script_es": "—¿Vas en metro al trabajo?\n—No, voy en autobús porque el metro va muy lleno. De esta manera llego antes, y el autobús me deja en un punto muy céntrico. Mi marido tampoco usa el metro.",
+        "question_zh": "女士为什么坐公交上班？",
+        "options_zh": [
+          "地铁太拥挤，公交又能到市中心",
+          "公交比地铁慢很多",
+          "她的丈夫不开车",
+          "公司附近没有地铁站"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "她说地铁很挤，而公交会把她放在非常市中心的地方。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-08",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.1,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-tierra",
+        "es-vocab-a2-par",
+        "es-vocab-a2-pueblo",
+        "es-func-a2-u07-s01"
+      ],
+      "content": {
+        "audio_script_es": "—¿Te gusta la música de este pueblo?\n—Mucho, sobre todo las canciones que hablan de la tierra. Con mi hermana tengo un par de discos antiguos y los escuchamos los domingos.",
+        "question_zh": "女士喜欢什么？",
+        "options_zh": [
+          "关于土地和这个镇的传统歌曲",
+          "城里新出的流行唱片",
+          "周日去剧院看戏",
+          "和姐姐去另一个镇"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "她说很喜欢这个镇的音乐，尤其是唱到土地的歌曲。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-09",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.04,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-medio",
+        "es-vocab-a2-vivo",
+        "es-vocab-a2-extrano",
+        "es-func-a2-u07-s03"
+      ],
+      "content": {
+        "audio_script_es": "—Hola, quiero inscribirme en un curso de teatro.\n—Muy bien. El curso dura medio año y es por la tarde. ¿Trabaja usted?\n—Sí, pero vivo cerca y no me parece extraño estudiar después del trabajo.",
+        "question_zh": "报名者为什么觉得自己可以参加课程？",
+        "options_zh": [
+          "他住在附近，而且不觉得下班后学习奇怪",
+          "课程只有半年，而且是在早上",
+          "他不用工作",
+          "他住在剧院里"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "他说自己住得近，也不觉得下班后学习有什么奇怪。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-10",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.97,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-paso",
+        "es-vocab-a2-informacion",
+        "es-vocab-a2-novia",
+        "es-func-a2-u08-s01"
+      ],
+      "content": {
+        "audio_script_es": "Ayer tuve una entrevista de trabajo. Primero me pidieron información sobre mi experiencia, y luego hablamos de mi disponibilidad. Fue un poco raro porque mi novia me llamó en ese momento, pero, paso a paso, todo salió bien.",
+        "question_zh": "男士对这次面试有什么感受？",
+        "options_zh": [
+          "有点奇怪，但最后一切顺利",
+          "完全失败了",
+          "女朋友替他参加了面试",
+          "他忘记带资料了"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "他说“fue un poco raro... pero, paso a paso, todo salió bien”，说明面试虽有点奇怪但结果不错。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-11",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.91,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-raro",
+        "es-vocab-a2-ganar",
+        "es-vocab-a2-carta",
+        "es-func-a2-u08-s03"
+      ],
+      "content": {
+        "audio_script_es": "—¿Me prestas tu bolígrafo? El mío no funciona. —Claro, pero devuélvemelo, que es mi favorito. —No te preocupes. Por cierto, mira esta carta del banco: dice que este mes no vamos a ganar mucho. ¡Qué raro!",
+        "question_zh": "女士为什么觉得奇怪？",
+        "options_zh": [
+          "因为银行的信说这个月赚得不多",
+          "因为男士不还她笔",
+          "因为办公室没有信纸",
+          "因为那支笔是新的"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "她提到“carta del banco... no vamos a ganar mucho. ¡Qué raro!”，所以觉得奇怪的是银行信的内容。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-12",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.84,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-adonde",
+        "es-vocab-a2-imposible",
+        "es-vocab-a2-suelo",
+        "es-func-a2-u09-s01"
+      ],
+      "content": {
+        "audio_script_es": "Hoy hace muy buen tiempo, así que no sé adónde ir. El suelo está mojado porque anoche llovió, pero ahora es imposible que llueva. Normalmente suelo ir al parque los domingos.",
+        "question_zh": "根据独白，今天天气怎么样？",
+        "options_zh": [
+          "天气很好，但地面是湿的",
+          "一直在下大雨",
+          "非常冷",
+          "不可能出门"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "独白说“hace muy buen tiempo”和“el suelo está mojado porque anoche llovió”，说明天气好但地面湿。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-13",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.78,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-normal",
+        "es-vocab-a2-silencio",
+        "es-vocab-a2-salud",
+        "es-func-a2-u09-s03"
+      ],
+      "content": {
+        "audio_script_es": "¿Vamos a hacer senderismo este sábado? —Sí, pero si hace mucho viento, lo normal es quedarnos en casa. —Bueno, en el campo hay silencio y aire fresco, y eso es bueno para la salud.",
+        "question_zh": "他们计划周六做什么？",
+        "options_zh": [
+          "去徒步",
+          "在家看电视",
+          "去健身房",
+          "去餐厅吃饭"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "对话开头问“¿Vamos a hacer senderismo este sábado?”，senderismo 是徒步。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-14",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.71,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-club",
+        "es-vocab-a2-sorpresa",
+        "es-vocab-a2-sacar",
+        "es-func-a2-u09-s05"
+      ],
+      "content": {
+        "audio_script_es": "Ayer fui al club de naturaleza con mi clase. Vimos muchas plantas y animales, y de sorpresa, un pájaro se acercó mucho. El profesor sacó una foto antes de que volara.",
+        "question_zh": "昨天他们在自然俱乐部看到了什么惊喜？",
+        "options_zh": [
+          "一只鸟离他们很近",
+          "一只熊",
+          "很多游客",
+          "一朵奇怪的花"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "独白说“de sorpresa, un pájaro se acercó mucho”，所以惊喜是一只鸟靠得很近。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-a2-15",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.65,
+      "est_duration_sec": 60,
+      "target_item_ids": [
+        "es-vocab-a2-ninguno",
+        "es-vocab-a2-cambiado",
+        "es-vocab-a2-hogar",
+        "es-func-a2-u10-s02"
+      ],
+      "content": {
+        "audio_script_es": "Este año quiero celebrar mi cumpleaños en casa. Ninguno de mis amigos conoce mi nuevo hogar, y ha cambiado mucho desde la última fiesta. Será una sorpresa para ellos.",
+        "question_zh": "为什么今年的生日聚会会是惊喜？",
+        "options_zh": [
+          "因为朋友们都没见过他变化很大的新家",
+          "因为没有人来参加",
+          "因为他要在餐厅庆祝",
+          "因为他的朋友都不在家"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "他说“Ninguno de mis amigos conoce mi nuevo hogar, y ha cambiado mucho”，所以对朋友来说会是惊喜。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-01",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.55,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-agricultura",
+        "es-vocab-b1-toxico",
+        "es-vocab-b1-emisora",
+        "es-func-b1-u07-s04",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "audio_script_es": "Mi abuelo trabajaba en la agricultura y siempre me enseñó a respetar la naturaleza. Aunque ahora vivo en Madrid, hablamos cada domingo por teléfono; él escucha una emisora local que da consejos sobre cultivos. Me dice que no use pesticidas tóxicos porque dañan la tierra.",
+        "question_zh": "说话者如何保持和祖父的关系？",
+        "options_zh": [
+          "每周日通电话",
+          "每周去农场帮忙",
+          "在广播电台工作",
+          "每天写信"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "录音明确说他们每周日通电话。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-02",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.49,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-tranvia",
+        "es-vocab-b1-quemadura",
+        "es-vocab-b1-oliva",
+        "es-func-b1-u08-s01",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "audio_script_es": "El verano pasado visité un pueblo de Andalucía con muchos olivos y una pequeña fábrica de aceite de oliva. Para llegar al centro cogimos un tranvía antiguo que subía por la montaña. Me quemé un poco con el sol, así que mi hermana me puso crema en la quemadura. Desde allí se veían paisajes preciosos.",
+        "question_zh": "说话者为什么涂了药膏？",
+        "options_zh": [
+          "因为坐电车晕车",
+          "因为被太阳晒伤",
+          "因为买了橄榄油",
+          "因为山上很冷"
+        ],
+        "answer_idx": 1,
+        "explanation_zh": "她说自己被太阳晒到，姐姐在烫伤处涂了药膏。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-03",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.42,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-maleducado",
+        "es-vocab-b1-deportista",
+        "es-vocab-b1-hablador",
+        "es-func-b1-u08-s03",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "audio_script_es": "Ayer fui a correr por el parque y vi que el agua del río estaba muy sucia por la contaminación. Un hombre muy maleducado tiró una botella al suelo delante de todos. Mi amigo, que es muy deportista y hablador, le dijo que recogiera la basura y que cuidara el aire y el agua entre todos.",
+        "question_zh": "说话者的朋友是什么样的人？",
+        "options_zh": [
+          "无礼且沉默",
+          "健谈且喜欢运动",
+          "只在电台工作",
+          "从不关心环境"
+        ],
+        "answer_idx": 1,
+        "explanation_zh": "录音说朋友非常爱运动且健谈。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-04",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.36,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-enfriar",
+        "es-vocab-b1-visado",
+        "es-vocab-b1-remitente",
+        "es-func-b1-u08-s05",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "audio_script_es": "En el debate de mañana hablaré de cómo enfriar la ciudad con más árboles y menos aire acondicionado. También recibí un correo de una asociación ecologista; el remitente nos invita a participar. Mi hermana quiere venir, pero aún no ha conseguido el visado.",
+        "question_zh": "说话者将在辩论中提出什么建议？",
+        "options_zh": [
+          "增加空调使用",
+          "用更多树给城市降温",
+          "取消生态协会",
+          "拒绝参加辩论"
+        ],
+        "answer_idx": 1,
+        "explanation_zh": "第一句提出用更多树木而不是更多空调来给城市降温。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-05",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.29,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-engordar",
+        "es-vocab-b1-soso",
+        "es-vocab-b1-antibiotico",
+        "es-func-b1-u09-s02",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "audio_script_es": "El Gobierno quiere prohibir la publicidad de comida basura para que los niños no engorden. En el colegio de mi hijo dicen que el menú es muy soso y que falta fruta. Además, el médico avisa de que no hay que tomar antibióticos sin receta.",
+        "question_zh": "政府想禁止什么？",
+        "options_zh": [
+          "学校水果",
+          "垃圾食品广告",
+          "医生处方",
+          "含糖饮料广告"
+        ],
+        "answer_idx": 1,
+        "explanation_zh": "录音明确说政府想禁止垃圾食品广告。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-06",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.23,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-relacionar",
+        "es-vocab-b1-reciclado",
+        "es-vocab-b1-acuerdo",
+        "es-func-b1-u09-s04",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "audio_script_es": "En el curso de interculturalidad estamos aprendiendo a relacionar las costumbres de cada país con su historia. En Suecia, por ejemplo, casi todo el papel que se usa es reciclado, mientras que aquí mucha gente todavía no separa la basura. Al final del debate llegamos a un acuerdo: organizaremos un taller para explicar estas diferencias.",
+        "question_zh": "他们最终同意做什么？",
+        "options_zh": [
+          "停止回收纸张",
+          "去瑞典学习历史",
+          "组织工作坊解释文化差异",
+          "取消跨文化课程"
+        ],
+        "answer_idx": 2,
+        "explanation_zh": "最后一句说他们达成一致，要组织工作坊解释这些差异。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-07",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.16,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-ciclismo",
+        "es-vocab-b1-tal",
+        "es-vocab-b1-culpa",
+        "es-func-b1-u10-s01",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "audio_script_es": "¿Por qué no funciona el sensor de mi bicicleta? Lo instalé para practicar ciclismo y registrar la ruta, pero la aplicación no detecta nada. No es culpa del móvil: creo que el componente Bluetooth no está configurado tal como indica el manual. ¿Lo revisamos?",
+        "question_zh": "根据对话，问题最可能出在哪里？",
+        "options_zh": [
+          "手机本身出现了故障",
+          "蓝牙组件没有按说明书配置",
+          "自行车轮胎漏气",
+          "应用程序需要付费更新"
+        ],
+        "answer_idx": 1,
+        "explanation_zh": "对话明确说不是手机的错，并推测蓝牙组件没有按照说明书配置，因此选 B。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-08",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.1,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-pasa",
+        "es-vocab-b1-capitan",
+        "es-vocab-b1-puesto",
+        "es-func-b1-u10-s03",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "audio_script_es": "Oye, para redactar el correo formal al capitán del equipo, confirma que el puesto de coordinación sigue disponible. Además, aclara que lo de la pasa en el desayuno es solo un detalle simbólico. Y no olvides firmar con tu nombre completo.",
+        "question_zh": "根据这段提醒，正式邮件中关于“pasa（葡萄干）”需要说明什么？",
+        "options_zh": [
+          "它是活动早餐中的象征性细节",
+          "它是必须购买的礼物",
+          "它是队长的职位名称",
+          "它是邮件签名的一部分"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文说“lo de la pasa en el desayuno es solo un detalle simbólico”，即葡萄干只是早餐中的象征性细节。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-09",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.04,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-amo",
+        "es-vocab-b1-resto",
+        "es-vocab-b1-secreto",
+        "es-func-b1-u10-s05",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "audio_script_es": "En las redes sociales tenemos ventajas, pero no somos amos de nuestros datos: el resto de la información personal puede quedar expuesta. Por eso conviene no contar ningún secreto a desconocidos.",
+        "question_zh": "根据独白，使用社交网络时主要应注意什么？",
+        "options_zh": [
+          "不要成为账号的主人",
+          "保护个人数据，不向陌生人透露秘密",
+          "只在白天使用网络",
+          "删除其余所有社交账号"
+        ],
+        "answer_idx": 1,
+        "explanation_zh": "独白强调我们并不能完全掌控自己的数据，个人信息的其余部分可能暴露，因此不应向陌生人透露秘密。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-10",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.03,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-presidente",
+        "es-vocab-b1-fuerza",
+        "es-vocab-b1-decision",
+        "es-func-b1-u11-s02",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "audio_script_es": "Para explicar el subjuntivo, el presidente del club propuso un ejemplo con más fuerza: «Espero que la decisión sea justa». Así los alumnos entienden que el verbo expresa deseo, no un hecho.",
+        "question_zh": "主席用什么例子来解释虚拟式（subjuntivo）？",
+        "options_zh": [
+          "Espero que la decisión sea justa.",
+          "El presidente tomó una decisión con fuerza.",
+          "La fuerza del verbo es importante.",
+          "No es necesario explicar la gramática."
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文明确给出例子“Espero que la decisión sea justa”，用来说明虚拟式表达愿望而非事实。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-11",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.09,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-lamento",
+        "es-vocab-b1-necesario",
+        "es-vocab-b1-director",
+        "es-func-b1-u11-s04",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "audio_script_es": "Perdón, tal vez no me he explicado bien; lo que quiero decir es que el director necesita más tiempo. Es necesario aclarar que no es un lamento, sino una propuesta para organizar mejor el trabajo. Dicho de otra forma, propongo revisar el plan antes del viernes.",
+        "question_zh": "说话者主要在做什么？",
+        "options_zh": [
+          "抱怨负责人没有时间",
+          "重新表述并解释自己的想法",
+          "宣布一个正式的哀叹",
+          "取消周五的计划"
+        ],
+        "answer_idx": 1,
+        "explanation_zh": "说话者用“lo que quiero decir es que”“dicho de otra forma”等表达重新解释自己的想法，因此是在 reformular。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-12",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.16,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-detective",
+        "es-vocab-b1-libertad",
+        "es-vocab-b1-cargo",
+        "es-func-b1-u01-s01",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "audio_script_es": "Cada mañana, antes de ir a la oficina, el detective revisa sus notas y desayuna con calma. Aunque tiene un cargo importante, valora su libertad para organizar el día. Después camina media hora y llega al trabajo a las nueve.",
+        "question_zh": "根据独白，侦探去办公室前做什么？",
+        "options_zh": [
+          "整理笔记并吃早餐",
+          "直接去上班不吃饭",
+          "在办公室开会",
+          "下午散步半小时"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文说“antes de ir a la oficina, el detective revisa sus notas y desayuna con calma”，所以选 A。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-13",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.22,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-baja",
+        "es-vocab-b1-victima",
+        "es-vocab-b1-posicion",
+        "es-func-b1-u01-s03",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "audio_script_es": "En la foto de familia, mi prima ocupa la posición central y suele ser la víctima de las bromas de mis tíos. Este año el pequeño negocio familiar ha tenido una baja de ingresos y ella, aunque está preocupada, no pierde la sonrisa.",
+        "question_zh": "关于照片中的表妹，说话人说了什么？",
+        "options_zh": [
+          "她位于照片中央，通常是叔叔阿姨们开玩笑的对象。",
+          "她在家族小生意里工作。",
+          "她因为生病请了病假。",
+          "她失去了自己的工作。"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文明确说表妹在家庭照片中占中央位置，并且常是叔叔阿姨们玩笑的“victima”；收入下降说的是家族小生意，不是她本人失业或病假。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-14",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.29,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-opinion",
+        "es-vocab-b1-trasero",
+        "es-vocab-b1-obra",
+        "es-func-b1-u02-s01",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "audio_script_es": "En mi opinión, el restaurante nuevo de la plaza tiene un patio trasero muy agradable, aunque la obra aún no ha terminado. La carta es original, pero yo prefiero la comida de casa.",
+        "question_zh": "说话人对新餐厅有什么看法？",
+        "options_zh": [
+          "后院的露台很舒服，但他更喜欢在家吃饭。",
+          "工程已经结束，但他不喜欢菜单。",
+          "餐厅的菜比家里的饭更好。",
+          "他不认识这家新餐厅。"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文说“patio trasero muy agradable”，但最后明确表示“prefiero la comida de casa”；工程尚未结束，菜单虽原创但不是首选。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b1-15",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.35,
+      "est_duration_sec": 65,
+      "target_item_ids": [
+        "es-vocab-b1-calma",
+        "es-vocab-b1-esperanza",
+        "es-vocab-b1-evitar",
+        "es-func-b1-u02-s03",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "audio_script_es": "Para cocinar un buen arroz, hay que mantener la calma y evitar removerlo demasiado. Mi abuela siempre decía que, con un poco de esperanza y la tapa cerrada, el arroz sale perfecto.",
+        "question_zh": "根据说话人的说法，煮米饭时应该怎么做？",
+        "options_zh": [
+          "保持冷静，不要过度搅拌。",
+          "不停地搅拌米饭。",
+          "每分钟都打开锅盖看看。",
+          "煮的时候不盖锅盖。"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文直接说“mantener la calma y evitar removerlo demasiado”，并提到盖着锅盖；其他选项与原文相反。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b2-01",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B2",
+      "difficulty_b": 0.55,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-b1-realidad",
+        "es-vocab-b1-ademas",
+        "es-vocab-b1-modo",
+        "es-func-b1-u10-s04"
+      ],
+      "content": {
+        "audio_script_es": "En la era de internet, la realidad se construye a menudo a partir de fragmentos que circulan sin contexto. Además, muchos medios repiten la misma noticia de un modo casi automático, sin comprobar la fuente. Por eso conviene contrastar la información antes de compartirla.",
+        "question_zh": "说话人对互联网信息传播提出了什么提醒？",
+        "options_zh": [
+          "现实常由缺乏语境的片段构成，而媒体也会不核实来源地重复消息。",
+          "互联网总是提供经过对比核实的信息。",
+          "媒体是唯一可靠的信息来源。",
+          "分享新闻永远没有任何风险。"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文指出信息常以无语境片段传播，媒体也可能自动重复而不核实来源，因此建议先对比信息；其余选项与原文相反或过度绝对。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b2-02",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B2",
+      "difficulty_b": 0.8,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-b1-recuerdo",
+        "es-vocab-b1-encontrado",
+        "es-vocab-b1-situacion",
+        "es-func-b1-u11-s01"
+      ],
+      "content": {
+        "audio_script_es": "Cuando empecé a estudiar alemán, guardo un recuerdo muy claro: me sentí incapaz de pedir un café. Sin embargo, he encontrado en esa situación difícil una oportunidad para aprender a no tener miedo a equivocarme. Ahora valoro mucho haber superado aquella etapa.",
+        "question_zh": "说话人从自己的德语学习经历中学到了什么？",
+        "options_zh": [
+          "困难的处境可以成为学习的机会。",
+          "自己根本不该学德语。",
+          "点咖啡是一件不可能做到的事。",
+          "自己完全不记得那个阶段了。"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文说在困难处境中找到了学习机会，并学会不怕犯错；记忆很清晰，也不是后悔学德语。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-listening_comp-b2-03",
+      "target_lang": "es",
+      "task_type": "listening_comp",
+      "channel": "listen",
+      "cefr_level": "B2",
+      "difficulty_b": 1.05,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-b1-frente",
+        "es-vocab-b1-abogado",
+        "es-vocab-b1-investigacion",
+        "es-func-b1-u11-s03"
+      ],
+      "content": {
+        "audio_script_es": "Frente a la versión oficial, el abogado defendió que la investigación aún no estaba cerrada. Además, señaló que faltaban pruebas esenciales; sin embargo, el juez decidió continuar con el procedimiento. En definitiva, el caso sigue abierto.",
+        "question_zh": "面对官方说法，律师提出了什么论点？",
+        "options_zh": [
+          "调查尚未结束，而且缺少关键证据。",
+          "案件已经完全解决。",
+          "法官没有任何证据。",
+          "调查已经终止。"
+        ],
+        "answer_idx": 0,
+        "explanation_zh": "原文中律师说“la investigación aún no estaba cerrada”，并补充“faltaban pruebas esenciales”；案件仍在进行中。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-01",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.55,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-proximo",
+        "es-vocab-a1-reloj",
+        "es-vocab-a1-necesitar",
+        "es-func-a1-u10-s04",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "sentence_es": "Necesito un reloj para el próximo lunes.",
+        "translation_zh": "我需要一块手表，下周一要用。",
+        "focus_zh": "注意 necesito 中 c 的发音、reloj 末尾的 j 发 /x/，以及 próximo 是 esdrújula，重音在第一个音节。",
+        "word_tiles": [
+          "Necesito",
+          "un",
+          "reloj",
+          "para",
+          "el",
+          "próximo",
+          "lunes"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-02",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.47,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-gato",
+        "es-vocab-a1-animal",
+        "es-vocab-a1-tambien-2",
+        "es-func-a1-u10-s06",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "sentence_es": "El gato también es un animal.",
+        "translation_zh": "猫也是一种动物。",
+        "focus_zh": "también 带重音符号，重音在最后；gato 中 g 在 a 前发 /g/，不要读成 j 的音。",
+        "word_tiles": [
+          "El",
+          "gato",
+          "también",
+          "es",
+          "un",
+          "animal"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-03",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.39,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-viernes",
+        "es-vocab-a1-mami",
+        "es-vocab-a1-lunes",
+        "es-func-a1-u01-s02",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "sentence_es": "Mami, el viernes y el lunes no trabajo.",
+        "translation_zh": "妈妈，周五和周一我不上班。",
+        "focus_zh": "viernes 和 lunes 都是 llana，重音分别在 vier- 和 lu-；注意逗号后的短停顿。",
+        "word_tiles": [
+          "Mami",
+          "el",
+          "viernes",
+          "y",
+          "el",
+          "lunes",
+          "no",
+          "trabajo"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-04",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.3,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-tv",
+        "es-vocab-a1-favorito",
+        "es-vocab-a1-abrigo",
+        "es-func-a1-u01-s04",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "sentence_es": "Mi abrigo favorito está junto a la tv.",
+        "translation_zh": "我最喜欢的大衣在电视旁边。",
+        "focus_zh": "abrigo 中 b 与 v 同音；favorito 重音在 ri；tv 读作 te-uve；junto a 可自然连读。",
+        "word_tiles": [
+          "Mi",
+          "abrigo",
+          "favorito",
+          "está",
+          "junto",
+          "a",
+          "la",
+          "tv"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-05",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.22,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-corto",
+        "es-vocab-a1-celular",
+        "es-vocab-a1-preparar",
+        "es-func-a1-u02-s01",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "sentence_es": "Preparo un vídeo corto con el celular.",
+        "translation_zh": "我用手机制作一个短视频。",
+        "focus_zh": "vídeo 带重音符号；corto 中 r 为轻颤音；celular 在西班牙日常更常说 móvil，听写按给定词写 celular。",
+        "word_tiles": [
+          "Preparo",
+          "un",
+          "vídeo",
+          "corto",
+          "con",
+          "el",
+          "celular"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-06",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.14,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-veinte",
+        "es-vocab-a1-visitar",
+        "es-vocab-a1-vaca",
+        "es-func-a1-u02-s03",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "sentence_es": "Voy a visitar la granja de veinte vacas.",
+        "translation_zh": "我要去参观一个有二十头奶牛的农场。",
+        "focus_zh": "veinte 中 ei 是双元音；visitar 和 vacas 开头的 v 发 /b/；注意 voy a 的自然连读。",
+        "word_tiles": [
+          "Voy",
+          "a",
+          "visitar",
+          "la",
+          "granja",
+          "de",
+          "veinte",
+          "vacas"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-07",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -2.06,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-lento",
+        "es-vocab-a1-manzana",
+        "es-vocab-a1-cincuenta",
+        "es-func-a1-u02-s05",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "sentence_es": "El niño lento tiene cincuenta manzanas.",
+        "translation_zh": "这个慢吞吞的小孩有五十个苹果。",
+        "focus_zh": "注意 lento 的清晰发音；cincuenta 中 ce/ci 的发音；manzanas 的重音。",
+        "word_tiles": [
+          "El",
+          "niño",
+          "lento",
+          "tiene",
+          "cincuenta",
+          "manzanas"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-08",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.98,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-sed",
+        "es-vocab-a1-alli-2",
+        "es-vocab-a1-dificil-2",
+        "es-func-a1-u03-s02",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "sentence_es": "Tengo sed, y allí el ejercicio es difícil.",
+        "translation_zh": "我渴了，那里的练习很难。",
+        "focus_zh": "注意 sed 的 d 尾音；allí 的双 l 和重音；difícil 的 tilde。",
+        "word_tiles": [
+          "Tengo",
+          "sed",
+          "y",
+          "allí",
+          "el",
+          "ejercicio",
+          "es",
+          "difícil"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-09",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.9,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-once",
+        "es-vocab-a1-lavar",
+        "es-vocab-a1-numero-2",
+        "es-func-a1-u03-s04",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "sentence_es": "El número once está sucio, voy a lavar.",
+        "translation_zh": "数字十一脏了，我要洗一洗。",
+        "focus_zh": "注意 número 的重音；once 的 ce 发音；lavar 中 b/v 同音。",
+        "word_tiles": [
+          "El",
+          "número",
+          "once",
+          "está",
+          "sucio",
+          "voy",
+          "a",
+          "lavar"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-10",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.81,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-cafeteria",
+        "es-vocab-a1-diciembre",
+        "es-vocab-a1-jabon",
+        "es-func-a1-u04-s01",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "sentence_es": "El jabón está en la cafetería en diciembre.",
+        "translation_zh": "十二月肥皂在咖啡馆（食堂）里。",
+        "focus_zh": "注意 jabón 的 j 和重音；cafetería 的 tilde；diciembre 的 ie 发音。",
+        "word_tiles": [
+          "El",
+          "jabón",
+          "está",
+          "en",
+          "la",
+          "cafetería",
+          "en",
+          "diciembre"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-11",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.73,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-toalla",
+        "es-vocab-a1-marron",
+        "es-vocab-a1-acostarse",
+        "es-func-a1-u04-s03",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "sentence_es": "La toalla marrón está donde voy a acostarme.",
+        "translation_zh": "棕色毛巾在我要睡觉的地方。",
+        "focus_zh": "注意 toalla 的 ll 发音；marrón 的重音；acostarme 的连读。",
+        "word_tiles": [
+          "La",
+          "toalla",
+          "marrón",
+          "está",
+          "donde",
+          "voy",
+          "a",
+          "acostarme"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a1-12",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A1",
+      "difficulty_b": -1.65,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a1-febrero",
+        "es-vocab-a1-hermanito",
+        "es-vocab-a1-cuaderno",
+        "es-func-a1-u04-s05",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "sentence_es": "Mi hermanito alquila piso en febrero con cuaderno.",
+        "translation_zh": "我弟弟二月租了一套带笔记本的公寓。",
+        "focus_zh": "注意 hermanito 的重音；febrero 的 br 连读；cuaderno 的 cu 发音。",
+        "word_tiles": [
+          "Mi",
+          "hermanito",
+          "alquila",
+          "piso",
+          "en",
+          "febrero",
+          "con",
+          "cuaderno"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-01",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.55,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-pecho",
+        "es-vocab-a2-montana",
+        "es-vocab-a2-olor",
+        "es-func-a2-u04-s01",
+        "es-phon-a2-sinalefa"
+      ],
+      "content": {
+        "sentence_es": "Con la chaqueta roja, el olor de la montaña llega al pecho.",
+        "translation_zh": "穿着那件红色外套，山里的气味直冲到胸口。",
+        "focus_zh": "注意 chaqueta 中的 ch 发 [tʃ]；montaña 的 ñ 是鼻音；olor 重音在最后一个音节；连读 el olor→e-lolor，al pecho 不要拆开。",
+        "word_tiles": [
+          "Con",
+          "la",
+          "chaqueta",
+          "roja",
+          "el",
+          "olor",
+          "de",
+          "la",
+          "montaña",
+          "llega",
+          "al",
+          "pecho"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-02",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.47,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-modelo",
+        "es-vocab-a2-salon",
+        "es-vocab-a2-famoso",
+        "es-func-a2-u04-s03",
+        "es-phon-a2-d-final"
+      ],
+      "content": {
+        "sentence_es": "Ese modelo famoso del salón es más caro que el mío.",
+        "translation_zh": "展厅里那个著名的款式比我的贵。",
+        "focus_zh": "salón 重音在最后一个音节，必须写重音符号 ó；modelo 中的 d 在元音间要弱化；más caro que 中 más 和 que 连读。",
+        "word_tiles": [
+          "Ese",
+          "modelo",
+          "famoso",
+          "del",
+          "salón",
+          "es",
+          "más",
+          "caro",
+          "que",
+          "el",
+          "mío"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-03",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.39,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-americano",
+        "es-vocab-a2-rapidamente",
+        "es-vocab-a2-util",
+        "es-func-a2-u04-s05",
+        "es-phon-a2-stress"
+      ],
+      "content": {
+        "sentence_es": "En esa tienda americana hacen el cambio rápidamente, es muy útil.",
+        "translation_zh": "在那家美国商店，他们很快办理换货，非常方便。",
+        "focus_zh": "americana 重音在 ca；rápidamente 保留 rápido 的重音 rá，后面 -mente 不要拖重音；útil 重音在第一个音节 u，结尾的 l 要发清楚。",
+        "word_tiles": [
+          "En",
+          "esa",
+          "tienda",
+          "americana",
+          "hacen",
+          "el",
+          "cambio",
+          "rápidamente",
+          "es",
+          "muy",
+          "útil"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-04",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.3,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-fecha",
+        "es-vocab-a2-castillo",
+        "es-vocab-a2-bruja",
+        "es-func-a2-u05-s02",
+        "es-phon-a2-diphthong"
+      ],
+      "content": {
+        "sentence_es": "Desde esa fecha tengo fiebre y sueño con castillos y brujas.",
+        "translation_zh": "从那个日期起，我一直在发烧，还梦见城堡和女巫。",
+        "focus_zh": "fecha 中 ch 发 [tʃ]；castillo 里的 ll 在西班牙标准语里发 [ʝ]（类似 y），不是 [l]；bruja 的 j 要发清晰的 [x]。",
+        "word_tiles": [
+          "Desde",
+          "esa",
+          "fecha",
+          "tengo",
+          "fiebre",
+          "y",
+          "sueño",
+          "con",
+          "castillos",
+          "y",
+          "brujas"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-05",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.22,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-bola",
+        "es-vocab-a2-moda",
+        "es-vocab-a2-suave",
+        "es-func-a2-u05-s04",
+        "es-phon-a2-sinalefa"
+      ],
+      "content": {
+        "sentence_es": "En la farmacia venden una bola de crema suave muy de moda.",
+        "translation_zh": "药店在卖一种很时兴的柔软乳霜球。",
+        "focus_zh": "farmacia 中 c 在 i 前发 [θ]（西班牙音）；bola 和 suave 里的 b/v 同音；suave 的 ua 是连读双元音，不要分开念。",
+        "word_tiles": [
+          "En",
+          "la",
+          "farmacia",
+          "venden",
+          "una",
+          "bola",
+          "de",
+          "crema",
+          "suave",
+          "muy",
+          "de",
+          "moda"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-06",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.14,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-regla",
+        "es-vocab-a2-invierno",
+        "es-vocab-a2-oso",
+        "es-func-a2-u06-s01",
+        "es-phon-a2-d-final"
+      ],
+      "content": {
+        "sentence_es": "En invierno el oso de la ciudad sigue las reglas del parque.",
+        "translation_zh": "冬天，城市里的那头熊也遵守公园的规则。",
+        "focus_zh": "invierno 中 ie 连读；oso 的两个 o 要圆唇；reglas 里的 gl 要连读；las reglas 连读成 lasreglas。",
+        "word_tiles": [
+          "En",
+          "invierno",
+          "el",
+          "oso",
+          "de",
+          "la",
+          "ciudad",
+          "sigue",
+          "las",
+          "reglas",
+          "del",
+          "parque"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-07",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -1.06,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-conductor",
+        "es-vocab-a2-torre",
+        "es-vocab-a2-firmar",
+        "es-func-a2-u06-s03",
+        "es-phon-a2-stress"
+      ],
+      "content": {
+        "sentence_es": "El conductor pregunta por la torre y firma el mapa.",
+        "translation_zh": "司机询问塔楼在哪里，并在地图上签名。",
+        "focus_zh": "注意 conductor 的重音在最后音节，torre 的双 r 要发颤音，firma 是 firmar 的第三人称单数变位。",
+        "word_tiles": [
+          "El",
+          "conductor",
+          "pregunta",
+          "por",
+          "la",
+          "torre",
+          "y",
+          "firma",
+          "el",
+          "mapa"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-08",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.98,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-mentir",
+        "es-vocab-a2-muneca",
+        "es-vocab-a2-vehiculo",
+        "es-func-a2-u06-s05",
+        "es-phon-a2-diphthong"
+      ],
+      "content": {
+        "sentence_es": "No mientas, por favor; la muñeca está en el vehículo.",
+        "translation_zh": "请不要说谎；洋娃娃在车里。",
+        "focus_zh": "mientas 是 mentir 的变位，注意 ie；muñeca 的 ñ 要读清楚；vehículo 的重音在 í。",
+        "word_tiles": [
+          "No",
+          "mientas",
+          "por",
+          "favor",
+          "la",
+          "muñeca",
+          "está",
+          "en",
+          "el",
+          "vehículo"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-09",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.9,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-ducha",
+        "es-vocab-a2-patio",
+        "es-vocab-a2-fotografia",
+        "es-func-a2-u07-s02",
+        "es-phon-a2-sinalefa"
+      ],
+      "content": {
+        "sentence_es": "Juego al fútbol, me ducho y hago una fotografía en el patio.",
+        "translation_zh": "我踢足球，冲个澡，然后在院子里拍张照片。",
+        "focus_zh": "注意 me ducho 的 ch，fotografía 的重音在 í，patio 的 t 要清晰。",
+        "word_tiles": [
+          "Juego",
+          "al",
+          "fútbol",
+          "me",
+          "ducho",
+          "y",
+          "hago",
+          "una",
+          "fotografía",
+          "en",
+          "el",
+          "patio"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-10",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.81,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-comprado",
+        "es-vocab-a2-clinica",
+        "es-vocab-a2-collar",
+        "es-func-a2-u07-s04",
+        "es-phon-a2-d-final"
+      ],
+      "content": {
+        "sentence_es": "He comprado un collar para la invitación de la clínica.",
+        "translation_zh": "我为诊所的邀请买了一条项链。",
+        "focus_zh": "comprado 的重音在 pra；collar 的 ll 在马德里通常发 yeísmo 音；clínica 的重音在 clí。",
+        "word_tiles": [
+          "He",
+          "comprado",
+          "un",
+          "collar",
+          "para",
+          "la",
+          "invitación",
+          "de",
+          "la",
+          "clínica"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-11",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.73,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-nacido",
+        "es-vocab-a2-golf",
+        "es-vocab-a2-mejorar",
+        "es-func-a2-u08-s02",
+        "es-phon-a2-stress"
+      ],
+      "content": {
+        "sentence_es": "El jefe, nacido en Madrid, juega al golf para mejorar.",
+        "translation_zh": "老板出生在马德里，他打高尔夫来提高。",
+        "focus_zh": "nacido 的 c 发 /θ/，golf 的结尾 lf 要读完整，mejorar 的 j 发 /x/。",
+        "word_tiles": [
+          "El",
+          "jefe",
+          "nacido",
+          "en",
+          "Madrid",
+          "juega",
+          "al",
+          "golf",
+          "para",
+          "mejorar"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-a2-12",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "A2",
+      "difficulty_b": -0.65,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-a2-cercano",
+        "es-vocab-a2-sabor",
+        "es-vocab-a2-ruso",
+        "es-func-a2-u08-s04",
+        "es-phon-a2-diphthong"
+      ],
+      "content": {
+        "sentence_es": "En la reunión de trabajo, el café cercano tiene un sabor ruso.",
+        "translation_zh": "在工作会议上，附近咖啡馆的咖啡有俄罗斯风味。",
+        "focus_zh": "cercano 的 c 发 /θ/，sabor 的 b 是浊音，ruso 的 r 要轻颤。",
+        "word_tiles": [
+          "En",
+          "la",
+          "reunión",
+          "de",
+          "trabajo",
+          "el",
+          "café",
+          "cercano",
+          "tiene",
+          "un",
+          "sabor",
+          "ruso"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-01",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.55,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-nacional",
+        "es-vocab-b1-conseguido",
+        "es-vocab-b1-espada",
+        "es-func-b1-u05-s04",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "sentence_es": "El acuerdo nacional ha conseguido jornadas cortas, aunque seguimos entre la espada y la pared.",
+        "translation_zh": "全国性协议实现了较短的工作日，不过我们仍进退两难。",
+        "focus_zh": "注意 nacional 的重音、conseguido 的拼写，以及固定表达 entre la espada y la pared 的连读。",
+        "word_tiles": [
+          "El",
+          "acuerdo",
+          "nacional",
+          "ha",
+          "conseguido",
+          "jornadas",
+          "cortas",
+          "aunque",
+          "seguimos",
+          "entre",
+          "la",
+          "espada",
+          "y",
+          "la",
+          "pared"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-02",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.47,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-directo",
+        "es-vocab-b1-recibido",
+        "es-vocab-b1-proceso",
+        "es-func-b1-u06-s01",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "sentence_es": "El proceso ha sido muy directo: he recibido la plaza para el curso de fotografía.",
+        "translation_zh": "流程非常直接：我已经收到了摄影课程的录取名额。",
+        "focus_zh": "区分 directo 与 directamente；注意 proceso 的重音和 recibido 的过去分词形式。",
+        "word_tiles": [
+          "El",
+          "proceso",
+          "ha",
+          "sido",
+          "muy",
+          "directo",
+          "he",
+          "recibido",
+          "la",
+          "plaza",
+          "para",
+          "el",
+          "curso",
+          "de",
+          "fotografía"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-03",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.39,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-perfectamente",
+        "es-vocab-b1-fuente",
+        "es-vocab-b1-ladron",
+        "es-func-b1-u06-s03",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "sentence_es": "En la fuente del parque, un ladrón me robó la invitación, pero la recordé perfectamente.",
+        "translation_zh": "在公园的喷泉旁，一个小偷抢走了我的邀请函，但我记得一清二楚。",
+        "focus_zh": "注意 fuente 的双元音、ladrón 的重音符号，以及 perfectamente 中 -mente 的清晰发音。",
+        "word_tiles": [
+          "En",
+          "la",
+          "fuente",
+          "del",
+          "parque",
+          "un",
+          "ladrón",
+          "me",
+          "robó",
+          "la",
+          "invitación",
+          "pero",
+          "la",
+          "recordé",
+          "perfectamente"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-04",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.3,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-ocurrido",
+        "es-vocab-b1-disparar",
+        "es-vocab-b1-truco",
+        "es-func-b1-u06-s05",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "sentence_es": "Lo ocurrido fue muy raro: oí disparar a un cazador y aprendí el truco.",
+        "translation_zh": "发生的事很奇怪：我听到一个猎人开枪，还学会了那个窍门。",
+        "focus_zh": "注意 ocurrido 的双 r、disparar 的结尾重音，以及 truco 中 tr 的连读。",
+        "word_tiles": [
+          "Lo",
+          "ocurrido",
+          "fue",
+          "muy",
+          "raro",
+          "oí",
+          "disparar",
+          "a",
+          "un",
+          "cazador",
+          "y",
+          "aprendí",
+          "el",
+          "truco"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-05",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.22,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-entero",
+        "es-vocab-b1-original",
+        "es-vocab-b1-efectivo",
+        "es-func-b1-u07-s02",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "sentence_es": "Me alegra que el curso entero sea original y efectivo.",
+        "translation_zh": "我很高兴整个课程既原创又有效。",
+        "focus_zh": "注意表达情绪时使用虚拟式 sea；entero 放在名词后表示“整个的”，efectivo 重音在 ti。",
+        "word_tiles": [
+          "Me",
+          "alegra",
+          "que",
+          "el",
+          "curso",
+          "entero",
+          "sea",
+          "original",
+          "y",
+          "efectivo"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-06",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.14,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-rostro",
+        "es-vocab-b1-cura",
+        "es-vocab-b1-venezolano",
+        "es-func-b1-u07-s04",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "sentence_es": "El cura venezolano de mi barrio tiene un rostro amable y me ayuda mucho.",
+        "translation_zh": "我们街区的委内瑞拉神父面容和善，而且帮了我很多。",
+        "focus_zh": "注意 cura 在此指“神父”、rostro 的 tr 连读，以及 venezolano 的重音位置。",
+        "word_tiles": [
+          "El",
+          "cura",
+          "venezolano",
+          "de",
+          "mi",
+          "barrio",
+          "tiene",
+          "un",
+          "rostro",
+          "amable",
+          "y",
+          "me",
+          "ayuda",
+          "mucho"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-07",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": -0.06,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-funeral",
+        "es-vocab-b1-gira",
+        "es-vocab-b1-ritmo",
+        "es-func-b1-u08-s01",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "sentence_es": "Durante la gira por la costa, el ritmo del oleaje parecía un funeral.",
+        "translation_zh": "在沿海巡演期间，海浪的节奏仿佛一场葬礼。",
+        "focus_zh": "注意 gira 中 g 的 /x/ 音、ritmo 中 tm 的紧凑发音，以及 funeral 重音在最后音节 /fu.neˈɾal/。",
+        "word_tiles": [
+          "Durante",
+          "la",
+          "gira",
+          "por",
+          "la",
+          "costa",
+          "el",
+          "ritmo",
+          "del",
+          "oleaje",
+          "parecía",
+          "un",
+          "funeral"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-08",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.02,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-social",
+        "es-vocab-b1-socio",
+        "es-vocab-b1-secundaria",
+        "es-func-b1-u08-s03",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "sentence_es": "La contaminación del agua es un problema social que mi socio estudió en secundaria.",
+        "translation_zh": "水污染是我合伙人中学时研究过的一个社会问题。",
+        "focus_zh": "Madrid 标准音中 social 和 socio 的 c 读 /θ/；secundaria 的 c 读 /k/，注意 contaminación 的重音和 -ción 结尾。",
+        "word_tiles": [
+          "La",
+          "contaminación",
+          "del",
+          "agua",
+          "es",
+          "un",
+          "problema",
+          "social",
+          "que",
+          "mi",
+          "socio",
+          "estudió",
+          "en",
+          "secundaria"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-09",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.1,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-caido",
+        "es-vocab-b1-descubierto",
+        "es-vocab-b1-tira",
+        "es-func-b1-u08-s05",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "sentence_es": "En el debate vimos una tira de plástico descubierto junto a un árbol caído.",
+        "translation_zh": "在辩论中，我们看到一条暴露的塑料带，旁边有一棵倒下的树。",
+        "focus_zh": "注意 caído 的 hiatus（ca-í-do）与重音；descubierto /deskuˈbjeɾto/ 中 ie 的连读；tira 的 r 要轻弹。",
+        "word_tiles": [
+          "En",
+          "el",
+          "debate",
+          "vimos",
+          "una",
+          "tira",
+          "de",
+          "plástico",
+          "descubierto",
+          "junto",
+          "a",
+          "un",
+          "árbol",
+          "caído"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-10",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.19,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-charla",
+        "es-vocab-b1-cumplir",
+        "es-vocab-b1-marina",
+        "es-func-b1-u09-s02",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "sentence_es": "Tras la charla, la marina prometió cumplir las nuevas normas sociales.",
+        "translation_zh": "谈话之后，海军承诺遵守新的社会规范。",
+        "focus_zh": "charla 的 ch 读 /tʃ/；cumplir 中的 mp 要连读、不要吞掉 p；marina 重音在 i。",
+        "word_tiles": [
+          "Tras",
+          "la",
+          "charla",
+          "la",
+          "marina",
+          "prometió",
+          "cumplir",
+          "las",
+          "nuevas",
+          "normas",
+          "sociales"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-11",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.27,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-lio",
+        "es-vocab-b1-coincidencia",
+        "es-vocab-b1-seguido",
+        "es-func-b1-u09-s04",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "sentence_es": "Fue coincidencia que tratáramos todo seguido el lío de las diferencias culturales.",
+        "translation_zh": "巧合的是，我们接连讨论了文化差异这件麻烦事。",
+        "focus_zh": "注意 lío 分两个音节 lí-o，重音在 í；coincidencia 在 Madrid 的 c 读 /θ/；seguido 中 g 读软音 /ɣ/。",
+        "word_tiles": [
+          "Fue",
+          "coincidencia",
+          "que",
+          "tratáramos",
+          "todo",
+          "seguido",
+          "el",
+          "lío",
+          "de",
+          "las",
+          "diferencias",
+          "culturales"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-dictation-b1-12",
+      "target_lang": "es",
+      "task_type": "dictation",
+      "channel": "listen",
+      "cefr_level": "B1",
+      "difficulty_b": 0.35,
+      "est_duration_sec": 55,
+      "target_item_ids": [
+        "es-vocab-b1-ocasion",
+        "es-vocab-b1-seccion",
+        "es-vocab-b1-criatura",
+        "es-func-b1-u10-s01",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "sentence_es": "En esta ocasión, la sección del dispositivo muestra una criatura virtual.",
+        "translation_zh": "这一次，设备中的这个板块显示出一个虚拟生物。",
+        "focus_zh": "注意 ocasión 的 /k/ 与 /s/ 分明；sección 在 Madrid 的 cc 读 /kθ/；criatura 重音在 u /kɾjaˈtuɾa/。",
+        "word_tiles": [
+          "En",
+          "esta",
+          "ocasión",
+          "la",
+          "sección",
+          "del",
+          "dispositivo",
+          "muestra",
+          "una",
+          "criatura",
+          "virtual"
+        ]
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a1-01",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.55,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a1-veintitres",
+        "es-vocab-a1-mas",
+        "es-vocab-a1-siempre",
+        "es-func-a1-u07-s04",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "sentence_es": "Mi número es el veintitrés y siempre llamo más por la tarde.",
+        "translation_zh": "我的号码是二十三，我总是下午多打电话。",
+        "phonetic_focus_zh": "注意 veintitrés 的重音在最后：vein-ti-TRÉS；siempre 的 ie 连读成一个音节；más 的 s 要清楚，注意与后面 por 连读。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a1-02",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.45,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a1-bueno",
+        "es-vocab-a1-ir",
+        "es-vocab-a1-nuevo",
+        "es-func-a1-u08-s01",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "sentence_es": "Bueno, ¿vamos a ir a la estación nueva?",
+        "translation_zh": "好的，我们去新车站吗？",
+        "phonetic_focus_zh": "bueno 中 b 发双唇音；vamos a ir 里注意 s 与 a 的连读，a ir 之间稍作停顿；nueva 的 ue 连读成一个音节。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a1-03",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.35,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a1-estar",
+        "es-vocab-a1-hijo",
+        "es-vocab-a1-cabeza",
+        "es-func-a1-u08-s03",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "sentence_es": "Mi hijo va a estar en Madrid y lleva una gorra en la cabeza.",
+        "translation_zh": "我儿子将待在马德里，头上戴着一顶帽子。",
+        "phonetic_focus_zh": "hijo 的 h 不发音，j 发马德里标准的 /x/；va a estar 注意两个 a 连读；cabeza 中 c 发 /k/，z 在马德里发 /θ/。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a1-04",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.25,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a1-alli",
+        "es-vocab-a1-chico",
+        "es-vocab-a1-nino",
+        "es-func-a1-u08-s05",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "sentence_es": "Allí hay un chico con un niño en la recepción.",
+        "translation_zh": "那里有一个小伙子带着一个孩子在接待处。",
+        "phonetic_focus_zh": "allí 的重音在最后，ll 发 /ʝ/；hay un 注意连读；chico 的 ch 要清楚；niño 的 ñ 是舌面鼻音。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a1-05",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.15,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a1-senora",
+        "es-vocab-a1-cerca",
+        "es-vocab-a1-escuela",
+        "es-func-a1-u09-s02",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "sentence_es": "La señora vive cerca de la escuela.",
+        "translation_zh": "那位女士住在学校附近。",
+        "phonetic_focus_zh": "señora 的 ñ 要发舌面鼻音；cerca 中 c 发 /θ/，z 也发 /θ/；cerca de la escuela 注意词与词之间的连读。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a1-06",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.05,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a1-viejo",
+        "es-vocab-a1-pregunta",
+        "es-vocab-a1-calle",
+        "es-func-a1-u09-s04",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "sentence_es": "El cine viejo está en la calle y mi pregunta es: ¿hay música?",
+        "translation_zh": "那家老电影院在街上，我的问题是：有音乐吗？",
+        "phonetic_focus_zh": "viejo 中 v 发双唇音 /b/，j 发 /x/；pregunta 的重音在 gun；calle 的 ll 发 /ʝ/；pregunta es 注意连读。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a1-07",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -1.95,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a1-malo",
+        "es-vocab-a1-libro",
+        "es-vocab-a1-pagar",
+        "es-func-a1-u10-s01",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "sentence_es": "Me duele la cabeza, pero el libro no es malo y quiero pagarlo.",
+        "translation_zh": "我头疼，但这本书不差，我想付款买它。",
+        "phonetic_focus_zh": "注意“no es”连读成类似 [noes]；“pagarlo”重音在 GAR，且 gu/g 音要轻软。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a1-08",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -1.85,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a1-cafe",
+        "es-vocab-a1-cena",
+        "es-vocab-a1-papel",
+        "es-func-a1-u10-s03",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "sentence_es": "Sí, tomo café después de la cena, pero no uso papel.",
+        "translation_zh": "是的，我晚饭后喝咖啡，但不用纸。",
+        "phonetic_focus_zh": "“café”和“papel”重音在最后一个音节；“cena”在马德里口音中读 [ˈθena]；“no uso”可自然连读。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a1-09",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -1.75,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a1-bonito",
+        "es-vocab-a1-tren",
+        "es-vocab-a1-banco",
+        "es-func-a1-u10-s05",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "sentence_es": "Una sonrisa dice que sí; el tren es bonito y el banco está allí.",
+        "translation_zh": "一个微笑表示“是”；火车很漂亮，银行在那儿。",
+        "phonetic_focus_zh": "“tren es”要连读成类似 [tre-nes]；“está allí”中两个重读词要清楚，尤其“allí”的重音在末尾。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a1-10",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -1.65,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a1-abuelo",
+        "es-vocab-a1-te",
+        "es-vocab-a1-verano",
+        "es-func-a1-u01-s01",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "sentence_es": "Hola, abuelo, en verano tomamos té y luego decimos adiós.",
+        "translation_zh": "你好，爷爷，夏天我们喝茶，然后说再见。",
+        "phonetic_focus_zh": "“hola”的 h 不发音；“tomamos té”中“té”要重读；“decimos adiós”注意 s 与 a 的自然连读。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a2-01",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.55,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a2-maquillaje",
+        "es-vocab-a2-aceptado",
+        "es-vocab-a2-cartel",
+        "es-func-a2-u01-s03",
+        "es-phon-a2-d-final"
+      ],
+      "content": {
+        "sentence_es": "En esta profesión, el maquillaje está aceptado a cualquier edad, según el cartel.",
+        "translation_zh": "在这个职业中，根据海报/告示，任何年龄都可以化妆。",
+        "phonetic_focus_zh": "“está aceptado”注意元音连读；“cualquier edad”中 r 与 e 连读；“cartel”重音在最后一个音节。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a2-02",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.45,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a2-bello",
+        "es-vocab-a2-cargar",
+        "es-vocab-a2-furgoneta",
+        "es-func-a2-u01-s05",
+        "es-phon-a2-stress"
+      ],
+      "content": {
+        "sentence_es": "Me siento cansado, pero el paisaje es bello y tengo que cargar la furgoneta.",
+        "translation_zh": "我感到很累，但风景很美，而且我得把货车装好。",
+        "phonetic_focus_zh": "“paisaje es bello”注意 s 与 e 的连读；“cargar la furgoneta”要连贯，重音落在“gar”和“ne”附近。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a2-03",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.35,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a2-pavo",
+        "es-vocab-a2-llenar",
+        "es-vocab-a2-todavia-2",
+        "es-func-a2-u02-s02",
+        "es-phon-a2-diphthong"
+      ],
+      "content": {
+        "sentence_es": "Todavía tengo que llenar el lavavajillas y guardar el pavo, pero luego barro el pasillo.",
+        "translation_zh": "我还得把洗碗机装满、把火鸡收起来，但之后我会扫走廊。",
+        "phonetic_focus_zh": "todavía 重音在最后一个 í；tengo que llenar 连读，llenar 的 ll 发 /ʝ/；pavo 重音在 pa。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a2-04",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.25,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a2-motel",
+        "es-vocab-a2-respectar",
+        "es-vocab-a2-selva",
+        "es-func-a2-u02-s04",
+        "es-phon-a2-sinalefa"
+      ],
+      "content": {
+        "sentence_es": "En el motel de la selva respetamos el silencio porque hoy tenemos el día libre.",
+        "translation_zh": "在丛林里的汽车旅馆，我们尊重这里的安静，因为今天我们休息。",
+        "phonetic_focus_zh": "motel 重音在最后；de la selva 连读；respetamos 重音在 ta；día libre 中 día 重音在 í。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a2-05",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.15,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a2-gastar",
+        "es-vocab-a2-quinto",
+        "es-vocab-a2-comedor",
+        "es-func-a2-u03-s02",
+        "es-phon-a2-d-final"
+      ],
+      "content": {
+        "sentence_es": "En el comedor ya vamos por el quinto refresco y no queremos gastar más.",
+        "translation_zh": "在饭厅里我们已经喝到第五瓶汽水了，不想再花钱了。",
+        "phonetic_focus_zh": "comedor 重音在最后；quinto 的 qu 发 /k/；gastar 的 s 要清楚；vamos por el 连读。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a2-06",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.05,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a2-campana",
+        "es-vocab-a2-aguja",
+        "es-vocab-a2-ave",
+        "es-func-a2-u03-s04",
+        "es-phon-a2-stress"
+      ],
+      "content": {
+        "sentence_es": "En el restaurante, la campana suena cuando la aguja del reloj marca las tres y el camarero trae el ave.",
+        "translation_zh": "在餐厅里，当钟针指向三点时铃响了，服务员端来了禽肉。",
+        "phonetic_focus_zh": "campana 重音在 pa；aguja 重音在 gu；ave 的 v 发 /β/；reloj 词尾 j 要轻。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a2-07",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -0.95,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a2-autopista",
+        "es-vocab-a2-timbre",
+        "es-vocab-a2-panuelo",
+        "es-func-a2-u04-s01",
+        "es-phon-a2-diphthong"
+      ],
+      "content": {
+        "sentence_es": "Llevo un pañuelo azul al cuello y, cuando suena el timbre, cojo el coche para ir por la autopista.",
+        "translation_zh": "我脖子上系着一条蓝色围巾，门铃一响，我就开车上高速公路。",
+        "phonetic_focus_zh": "pañuelo 重音在 ñue；al cuello 连读；timbre 的 mbr 要连发；autopista 重音在 pis。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a2-08",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -0.85,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a2-martillo",
+        "es-vocab-a2-durar",
+        "es-vocab-a2-vaquero",
+        "es-func-a2-u04-s03",
+        "es-phon-a2-sinalefa"
+      ],
+      "content": {
+        "sentence_es": "Este vaquero azul dura más que el negro, pero el martillo que llevo en el bolsillo pesa mucho.",
+        "translation_zh": "这条蓝色牛仔裤比那条黑色的更耐穿，但我口袋里的锤子很重。",
+        "phonetic_focus_zh": "vaquero 的 v 发 /b/；dura 重音在 du；martillo 和 bolsillo 的 ll 发 /ʝ/；más que 连读。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a2-09",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -0.75,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a2-goma",
+        "es-vocab-a2-apagado",
+        "es-vocab-a2-cubo",
+        "es-func-a2-u04-s05",
+        "es-phon-a2-d-final"
+      ],
+      "content": {
+        "sentence_es": "Quiero devolver este cubo de goma porque el color es demasiado apagado.",
+        "translation_zh": "我想退掉这个橡胶桶，因为颜色太暗淡了。",
+        "phonetic_focus_zh": "注意 quiero 中 qu 发 /k/，不读成 /kw/；cubo 重音在第一音节；apagado 重音在 ga，词中 -g- 要浊化、轻触上颚。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-a2-10",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -0.65,
+      "est_duration_sec": 45,
+      "target_item_ids": [
+        "es-vocab-a2-activo",
+        "es-vocab-a2-razon-2",
+        "es-vocab-a2-servido",
+        "es-func-a2-u05-s02",
+        "es-phon-a2-stress"
+      ],
+      "content": {
+        "sentence_es": "Hoy no estoy muy activo por la fiebre, y por esa razón el caldo ya está servido.",
+        "translation_zh": "今天因为发烧我不太有精神，所以汤已经端上来了。",
+        "phonetic_focus_zh": "activo 重音在 ti；razón 重音在最后音节；servido 中 v 发 /b/，está servido 连读时注意 s 与 s 的衔接。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-b1-01",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.55,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-b1-pagado",
+        "es-vocab-b1-medida",
+        "es-vocab-b1-disponible",
+        "es-func-b1-u01-s01",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "sentence_es": "Ya he pagado las facturas y, a medida que avanza la mañana, voy a mirar si hay una mesa disponible en la biblioteca.",
+        "translation_zh": "我已经付了账单，随着上午时间推进，我会看看图书馆有没有空桌。",
+        "phonetic_focus_zh": "pagado 重音在 ga，词中 -d- 要轻咬舌尖；medida 重音在 di；disponible 重音在 ni；a medida que 要连读自然。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-b1-02",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.45,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-b1-desagradable",
+        "es-vocab-b1-habilidad",
+        "es-vocab-b1-celoso",
+        "es-func-b1-u01-s03",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "sentence_es": "Mi primo es un poco celoso y a veces desagradable, pero tiene una habilidad increíble para escuchar.",
+        "translation_zh": "我表弟有点爱吃醋，有时也让人不舒服，但他有惊人的倾听能力。",
+        "phonetic_focus_zh": "马德里口音中 celoso 的 ce 发 /θ/；desagradable 重音在 da；habilidad 的 h 不发音，重音在最后音节。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-b1-03",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.35,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-b1-amado",
+        "es-vocab-b1-territorio",
+        "es-vocab-b1-capacidad",
+        "es-func-b1-u02-s01",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "sentence_es": "Mi amado abuelo prefiere la comida de nuestro territorio y tiene una capacidad increíble para preparar paella.",
+        "translation_zh": "我心爱的祖父更喜欢我们地区的食物，而且他有惊人的做海鲜饭的能力。",
+        "phonetic_focus_zh": "amado 重音在 ma，-d- 轻咬舌尖；territorio 重音在 to，双 r 要颤音；capacidad 中 ci 在马德里发 /θi/，重音在 dad。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-b1-04",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.25,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-b1-marco",
+        "es-vocab-b1-aliento",
+        "es-vocab-b1-calidad",
+        "es-func-b1-u02-s03",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "sentence_es": "En el marco de una cocina más sana, cocinar al vapor da calidad al plato y no te deja sin aliento.",
+        "translation_zh": "在更健康烹饪的框架下，蒸制能提升菜品质量，而且不会让你喘不过气。",
+        "phonetic_focus_zh": "marco 中 c 发 /k/；aliento 的 ie 是二重元音；calidad 重音在最后音节；al vapor 中 v 发 /b/，sin aliento 要连读。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-b1-05",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.15,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-b1-placa",
+        "es-vocab-b1-escondido",
+        "es-vocab-b1-minimo",
+        "es-func-b1-u03-s01",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "sentence_es": "Me han hecho una placa del tobillo y, aunque el daño es mínimo, llevo la venda escondida debajo del calcetín.",
+        "translation_zh": "他们给我拍了脚踝的片子；虽然伤很小，但绷带藏在袜子里。",
+        "phonetic_focus_zh": "注意连读：“me han hecho”读成 [me an ˈetʃo]，h不发音；“placa”重音在第一音节 [ˈplaka]；“mínimo”是重音在倒数第三音节的esdrújula，读 [ˈminimo]。另外，“escondida”中的-d-在两个元音之间要弱化成接近 [ð]；句尾“debajo del calcetín”也要连贯，不逐词停顿。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-b1-06",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.05,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-b1-punta",
+        "es-vocab-b1-planeado",
+        "es-vocab-b1-palo",
+        "es-func-b1-u03-s03",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "sentence_es": "Haz lo planeado: ponte hielo, pisa con el talón y no con la punta, y si te duele, apóyate en el palo.",
+        "translation_zh": "按计划的做：敷上冰，用脚后跟踩，不要用脚尖；如果还疼，就拄拐杖走。",
+        "phonetic_focus_zh": "“Haz lo planeado”连读成 [ˈas lo plaˈne.aðo]，注意“planeado”中间的-d-弱读为 [ð]；“ponte hielo”里h不发音，读 [ˈpelo] 类似的“hielo”是 [ˈjelo]；“punta”的p不送气，听起来接近汉语“ pung”；“apóyate”重音在第二音节 [aˈpoʝate]，不要读成平调。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-b1-07",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": 0.05,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-b1-deposito",
+        "es-vocab-b1-cientifico",
+        "es-vocab-b1-trozo",
+        "es-func-b1-u04-s01",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "sentence_es": "Este verano dejaremos un depósito en el hotel, visitaremos el museo científico y recorreremos un trozo de la costa.",
+        "translation_zh": "今年夏天我们会在酒店付押金，参观科学博物馆，还会走一段海岸线。",
+        "phonetic_focus_zh": "“dejaremos”里的j读 [x]，像轻声的“赫”；“depósito”重音在第二音节 [deˈposito]；“científico”也是esdrújula，重音在倒数第三音节 [θjenˈtifiko]；“trozo”的z在西班牙标准发音中读 [θ]，舌尖轻咬；注意“dejaremos un”之间连读，不要断开。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-b1-08",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": 0.15,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-b1-aguantar",
+        "es-vocab-b1-vecindario",
+        "es-vocab-b1-tirado",
+        "es-func-b1-u04-s03",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "sentence_es": "No aguanto tanto transbordo: mejor salimos aquí, cruzamos el vecindario y la parada está tirada, a dos minutos.",
+        "translation_zh": "我实在受不了这么多换乘：我们就在这儿下车吧，穿过街区，车站就在旁边，两分钟就到。",
+        "phonetic_focus_zh": "“aguanto”里的gu中u不发音，读 [aˈɣwanto]；“transbordo”中n受后面b影响，实际发音接近 [m]；“vecindario”的-d-要弱化；“está tirada”连读成 [esta tiˈraða]；口语中“está tirada”重音平稳，表示“非常近、很容易到”，不要读成惊讶语气。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-b1-09",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": 0.25,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-b1-razonable",
+        "es-vocab-b1-heroina",
+        "es-vocab-b1-frecuencia",
+        "es-func-b1-u04-s05",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "sentence_es": "Hicimos el viaje completo: el billete salió razonable, el tren pasaba con buena frecuencia y la heroína del día fue la guía que nos ayudó.",
+        "translation_zh": "我们完成了整趟旅行：票价钱合理，火车班次很密，而当天真正的主角是帮了我们的那位导游。",
+        "phonetic_focus_zh": "“hicimos”的h不发音；“razonable”的z在西班牙读 [θ]，重音在“na”之前，要清楚落在 [θaˈnaβle]；“frecuencia”重音在第二音节 [freˈkwenθja]；“heroína”强元音在í [eˈrojna]；“la heroína”要连读，避免把两个a分开念。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-shadowing-b1-10",
+      "target_lang": "es",
+      "task_type": "shadowing",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": 0.35,
+      "est_duration_sec": 50,
+      "target_item_ids": [
+        "es-vocab-b1-egoista",
+        "es-vocab-b1-poli",
+        "es-vocab-b1-diseno",
+        "es-func-b1-u05-s02",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "sentence_es": "En mi antiguo trabajo, el diseño de las pegatinas lo hacía yo, pero el jefe era tan egoísta que hasta la poli tuvo que venir un día.",
+        "translation_zh": "在我以前的工作里，贴纸图案都是我设计的；但老板太自私了，有一天连警察都不得不来。",
+        "phonetic_focus_zh": "“diseño”的ñ读 [ɲ]，重音在第二音节 [diˈseɲo]；“egoísta”强元音在í [eɣoˈista]；“poli”口语中重音在第一音节 [ˈpoli]；“hasta la poli”连读自然；“tuvo que”中的v读 [β̞] 轻擦音，不要读成汉语的“b”爆破音。"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a1-01",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.55,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-a1-lapiz",
+        "es-vocab-a1-nevar",
+        "es-vocab-a1-ese",
+        "es-func-a1-u03-s03",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "scene_zh": "教室 · 老师提问",
+        "ai_prompt_es": "Hola, ¿qué usas normalmente para estudiar en clase?",
+        "ai_prompt_zh": "你好，你平时在课堂上用什么学习？",
+        "expected_points_zh": [
+          "说出1到2种学习用品（如 lápiz、cuaderno、libro）"
+        ],
+        "sample_reply_es": "Normalmente uso un lápiz y un cuaderno para estudiar."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a1-02",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.45,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-a1-euro",
+        "es-vocab-a1-solo",
+        "es-vocab-a1-mismo",
+        "es-func-a1-u03-s05",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "scene_zh": "文具店 · 店员接待",
+        "ai_prompt_es": "Buenas tardes, ¿qué cuaderno prefiere? Este cuesta tres euros.",
+        "ai_prompt_zh": "下午好，您更喜欢哪本笔记本？这本三欧元。",
+        "expected_points_zh": [
+          "回应是否购买或说明想要的款式"
+        ],
+        "sample_reply_es": "Prefiero este cuaderno azul, por favor. Tres euros está bien."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a1-03",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.35,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-a1-verdad",
+        "es-vocab-a1-despues",
+        "es-vocab-a1-haber",
+        "es-func-a1-u04-s02",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "scene_zh": "朋友聊天 · 聊房间",
+        "ai_prompt_es": "Oye, ¿cómo es tu habitación? ¿Qué hay dentro?",
+        "ai_prompt_zh": "嗨，你的房间是什么样的？里面有什么？",
+        "expected_points_zh": [
+          "用 hay 描述房间里的家具（如 cama、mesa、silla）"
+        ],
+        "sample_reply_es": "Mi habitación es pequeña, pero hay una cama, una mesa y una silla."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a1-04",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.25,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-a1-mundo",
+        "es-vocab-a1-parte",
+        "es-vocab-a1-cara",
+        "es-func-a1-u04-s04",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "scene_zh": "朋友聊天 · 日常作息",
+        "ai_prompt_es": "¿Qué haces normalmente por la mañana antes de salir de casa?",
+        "ai_prompt_zh": "你早上出门前平时做什么？",
+        "expected_points_zh": [
+          "简单说出1到2个早晨日常动作"
+        ],
+        "sample_reply_es": "Por la mañana me levanto, me lavo la cara y desayuno café."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a1-05",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.15,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-a1-cada",
+        "es-vocab-a1-tomar",
+        "es-vocab-a1-bebe",
+        "es-func-a1-u05-s01",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "scene_zh": "马德里咖啡馆 · 点单",
+        "ai_prompt_es": "Buenos días, ¿qué le pongo para beber hoy?",
+        "ai_prompt_zh": "早上好，今天您想喝点什么？",
+        "expected_points_zh": [
+          "礼貌点一种饮品"
+        ],
+        "sample_reply_es": "Buenos días. Quiero un café con leche y un vaso de agua, por favor."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a1-06",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -2.05,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-a1-doctor",
+        "es-vocab-a1-segundo",
+        "es-vocab-a1-llevar",
+        "es-func-a1-u05-s03",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "scene_zh": "马德里餐厅 · 点餐",
+        "ai_prompt_es": "Buenas tardes. ¿Qué quiere pedir de primer plato?",
+        "ai_prompt_zh": "下午好，头道菜您想点什么？",
+        "expected_points_zh": [
+          "说出想点的菜品并礼貌表达"
+        ],
+        "sample_reply_es": "De primero quiero una ensalada, por favor."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a1-07",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -1.95,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-a1-facil",
+        "es-vocab-a1-poner",
+        "es-vocab-a1-pobre",
+        "es-func-a1-u05-s05",
+        "es-phon-a1-h-mute"
+      ],
+      "content": {
+        "scene_zh": "服装店 · 选购衣物",
+        "ai_prompt_es": "Hola, buenos días. ¿Busca alguna camiseta o pantalón en especial?",
+        "ai_prompt_zh": "您好，早上好。您在找什么特别的T恤或裤子吗？",
+        "expected_points_zh": [
+          "说明想买的衣物和颜色/尺码"
+        ],
+        "sample_reply_es": "Sí, busco una camiseta blanca, por favor. ¿Cuánto cuesta?"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a1-08",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -1.85,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-a1-perro",
+        "es-vocab-a1-caja",
+        "es-vocab-a1-triste",
+        "es-func-a1-u06-s02",
+        "es-phon-a1-vowels"
+      ],
+      "content": {
+        "scene_zh": "马德里街头 · 问路",
+        "ai_prompt_es": "Hola, ¿está buscando algún lugar por aquí?",
+        "ai_prompt_zh": "您好，您在这附近找什么地方吗？",
+        "expected_points_zh": [
+          "礼貌询问去车站或某地的路线"
+        ],
+        "sample_reply_es": "Sí, perdona, busco la estación de metro. ¿Está cerca de aquí?"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a1-09",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -1.75,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-a1-asi-2",
+        "es-vocab-a1-maestro",
+        "es-vocab-a1-proximo",
+        "es-func-a1-u06-s04",
+        "es-phon-a1-j-g"
+      ],
+      "content": {
+        "scene_zh": "街区偶遇 · 找药店",
+        "ai_prompt_es": "Buenos días. La farmacia está al final de esta calle, a la izquierda. ¿Necesita algo más?",
+        "ai_prompt_zh": "早上好。药店在这条街尽头的左手边。您还需要别的帮助吗？",
+        "expected_points_zh": [
+          "表示感谢并回应是否还需要帮助"
+        ],
+        "sample_reply_es": "Muchas gracias, todo recto y a la izquierda. Eso es todo, adiós."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a1-10",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A1",
+      "difficulty_b": -1.65,
+      "est_duration_sec": 70,
+      "target_item_ids": [
+        "es-vocab-a1-tia",
+        "es-vocab-a1-bolsa",
+        "es-vocab-a1-gato",
+        "es-func-a1-u07-s01",
+        "es-phon-a1-ll-y"
+      ],
+      "content": {
+        "scene_zh": "超市收银台 · 结账",
+        "ai_prompt_es": "Son ocho euros en total. ¿Quiere una bolsa?",
+        "ai_prompt_zh": "一共八欧元。您要袋子吗？",
+        "expected_points_zh": [
+          "回应是否需要袋子及付款方式"
+        ],
+        "sample_reply_es": "Sí, una bolsa, por favor. Pago con tarjeta."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a2-01",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.55,
+      "est_duration_sec": 75,
+      "target_item_ids": [
+        "es-vocab-a2-tardar",
+        "es-vocab-a2-smartphone",
+        "es-vocab-a2-enojar",
+        "es-func-a2-u07-s04",
+        "es-phon-a2-sinalefa"
+      ],
+      "content": {
+        "scene_zh": "朋友来电 · 周末约影",
+        "ai_prompt_es": "Hola, ¿tienes planes para el sábado? ¿Te apetece ir al cine por la tarde?",
+        "ai_prompt_zh": "嗨，周六有安排吗？下午想去电影院吗？",
+        "expected_points_zh": [
+          "接受或委婉调整时间",
+          "说明大概几点能到"
+        ],
+        "sample_reply_es": "¡Claro! Me apetece mucho, pero salgo tarde del trabajo y llegaré a las siete."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a2-02",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.45,
+      "est_duration_sec": 75,
+      "target_item_ids": [
+        "es-vocab-a2-ahorrar",
+        "es-vocab-a2-gallo",
+        "es-vocab-a2-miedo",
+        "es-func-a2-u08-s02",
+        "es-phon-a2-d-final"
+      ],
+      "content": {
+        "scene_zh": "办公室 · 同事聊工作",
+        "ai_prompt_es": "Buenos días. ¿Qué tareas importantes tienes hoy? ¿Necesitas ayuda con la presentación?",
+        "ai_prompt_zh": "早上好。你今天有哪些重要任务？演示文稿需要帮忙吗？",
+        "expected_points_zh": [
+          "概括今天的工作安排",
+          "回应是否需要协助"
+        ],
+        "sample_reply_es": "Hoy tengo que terminar el informe y preparar la presentación. Si puedes revisarla conmigo, genial."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a2-03",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.35,
+      "est_duration_sec": 75,
+      "target_item_ids": [
+        "es-vocab-a2-mojado",
+        "es-vocab-a2-igual",
+        "es-vocab-a2-tranquilo",
+        "es-func-a2-u08-s04",
+        "es-phon-a2-stress"
+      ],
+      "content": {
+        "scene_zh": "办公室 · 雨天迟到",
+        "ai_prompt_es": "¡Hola! Estás empapado, ¿llueve mucho fuera? Tranquilo, la reunión aún no ha empezado.",
+        "ai_prompt_zh": "嗨！你都淋湿了，外面雨很大吗？别着急，会议还没开始。",
+        "expected_points_zh": [
+          "说明外面的天气或迟到原因",
+          "表达感谢"
+        ],
+        "sample_reply_es": "Sí, llueve muchísimo y había mucho tráfico. ¡Menos mal que todavía no ha empezado!"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a2-04",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.25,
+      "est_duration_sec": 75,
+      "target_item_ids": [
+        "es-vocab-a2-fuerte",
+        "es-vocab-a2-vista",
+        "es-vocab-a2-espalda",
+        "es-func-a2-u09-s02",
+        "es-phon-a2-diphthong"
+      ],
+      "content": {
+        "scene_zh": "山间观景台 · 聊风景",
+        "ai_prompt_es": "¡Qué vista tan bonita! ¿A ti qué te gusta más, la montaña o la playa? ¿Por qué?",
+        "ai_prompt_zh": "风景真美！你更喜欢山还是海边？为什么？",
+        "expected_points_zh": [
+          "表达偏好",
+          "给出1个简单理由"
+        ],
+        "sample_reply_es": "Me gusta más la montaña porque el aire es fresco y es muy tranquila."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a2-05",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.15,
+      "est_duration_sec": 75,
+      "target_item_ids": [
+        "es-vocab-a2-traje",
+        "es-vocab-a2-pedir",
+        "es-vocab-a2-copa",
+        "es-func-a2-u09-s04",
+        "es-phon-a2-sinalefa"
+      ],
+      "content": {
+        "scene_zh": "周末郊游 · 朋友提议",
+        "ai_prompt_es": "¿Qué te parece si descansamos un rato y luego vamos a tomar algo al pueblo?",
+        "ai_prompt_zh": "我们先休息一会儿，然后去镇上喝点东西怎么样？",
+        "expected_points_zh": [
+          "赞同或提出替代建议",
+          "说明想喝/吃什么"
+        ],
+        "sample_reply_es": "Me parece una idea estupenda. Tengo sed y me gustaría tomar un refresco."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a2-06",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -1.05,
+      "est_duration_sec": 75,
+      "target_item_ids": [
+        "es-vocab-a2-planeta",
+        "es-vocab-a2-conversacion",
+        "es-vocab-a2-casarse",
+        "es-func-a2-u10-s01",
+        "es-phon-a2-d-final"
+      ],
+      "content": {
+        "scene_zh": "朋友聚会 · 收到邀请",
+        "ai_prompt_es": "El próximo sábado celebro mi cumpleaños en una casa rural. ¿Crees que podrás venir?",
+        "ai_prompt_zh": "下周六我在乡间民宿办生日聚会。你能来吗？",
+        "expected_points_zh": [
+          "表示祝贺并回复能否参加",
+          "可顺带询问时间或需要带什么"
+        ],
+        "sample_reply_es": "¡Qué bien, felicidades! Sí, voy seguro. ¿A qué hora empieza y llevo algo de beber?"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a2-07",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -0.95,
+      "est_duration_sec": 75,
+      "target_item_ids": [
+        "es-vocab-a2-preocupado",
+        "es-vocab-a2-lluvia",
+        "es-vocab-a2-pez",
+        "es-func-a2-u10-s03",
+        "es-phon-a2-stress"
+      ],
+      "content": {
+        "scene_zh": "朋友聊天 · 户外活动",
+        "ai_prompt_es": "El sábado hay una exposición al aire libre, pero dicen que va a llover. ¿Vamos igual o buscamos otro plan?",
+        "ai_prompt_zh": "周六有个户外展览，但听说会下雨。我们还去还是换个计划？",
+        "expected_points_zh": [
+          "表达自己的决定与备选建议"
+        ],
+        "sample_reply_es": "Si llueve mucho, mejor vamos a un museo o a tomar un café cerca del centro."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a2-08",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -0.85,
+      "est_duration_sec": 75,
+      "target_item_ids": [
+        "es-vocab-a2-material",
+        "es-vocab-a2-salsa",
+        "es-vocab-a2-enfrente",
+        "es-func-a2-u01-s01",
+        "es-phon-a2-diphthong"
+      ],
+      "content": {
+        "scene_zh": "马德里街头 · 偶遇邻居",
+        "ai_prompt_es": "¡Buenos días! Voy a comer unas tapas en el bar de enfrente. ¿Te vienes conmigo?",
+        "ai_prompt_zh": "早上好！我准备去对面酒吧吃点小吃。你跟我一起去吗？",
+        "expected_points_zh": [
+          "自然接受或礼貌婉拒并说明原因"
+        ],
+        "sample_reply_es": "¡Hola! Me encantaría, pero tengo que hacer unas compras primero. ¿Nos vemos en media hora?"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a2-09",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -0.75,
+      "est_duration_sec": 75,
+      "target_item_ids": [
+        "es-vocab-a2-garganta",
+        "es-vocab-a2-aceite",
+        "es-vocab-a2-corbata",
+        "es-func-a2-u01-s03",
+        "es-phon-a2-sinalefa"
+      ],
+      "content": {
+        "scene_zh": "社区药店 · 咨询症状",
+        "ai_prompt_es": "Buenos días, ¿qué le pasa? ¿Le duele la garganta o tiene fiebre?",
+        "ai_prompt_zh": "早上好，您哪里不舒服？是喉咙痛还是发烧了？",
+        "expected_points_zh": [
+          "描述1到2个简单不适症状",
+          "询问建议药物"
+        ],
+        "sample_reply_es": "Me duele un poco la garganta desde ayer, pero no tengo fiebre. ¿Qué me recomienda?"
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-a2-10",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "A2",
+      "difficulty_b": -0.65,
+      "est_duration_sec": 75,
+      "target_item_ids": [
+        "es-vocab-a2-importar",
+        "es-vocab-a2-lata",
+        "es-vocab-a2-tapa",
+        "es-func-a2-u01-s05",
+        "es-phon-a2-d-final"
+      ],
+      "content": {
+        "scene_zh": "马德里酒吧 · 朋友小聚",
+        "ai_prompt_es": "Te veo un poco cansado hoy. ¿Has tenido mucho trabajo? ¿Qué te apetece pedir?",
+        "ai_prompt_zh": "看你今天有点累，工作很多吗？你想点点什么？",
+        "expected_points_zh": [
+          "简单回应今天的状态",
+          "说出想点的饮品或小吃"
+        ],
+        "sample_reply_es": "Sí, he tenido un día muy largo. Me apetece una bebida fría y unas patatas bravas."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b1-01",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.55,
+      "est_duration_sec": 80,
+      "target_item_ids": [
+        "es-vocab-b1-ofrecer",
+        "es-vocab-b1-lectura",
+        "es-vocab-b1-respiracion",
+        "es-func-b1-u07-s04",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "scene_zh": "朋友深聊 · 重要的人",
+        "ai_prompt_es": "Cuéntame sobre alguien que haya sido muy importante para ti. ¿Qué aprendiste de esa persona?",
+        "ai_prompt_zh": "跟我讲讲一个对你非常重要的人吧。你从他/她身上学到了什么？",
+        "expected_points_zh": [
+          "介绍一位对自己有影响的人",
+          "说明对方给自己的启发或帮助"
+        ],
+        "sample_reply_es": "Mi profesora de literatura fue muy importante para mí porque me enseñó a pensar con calma y a disfrutar de la lectura."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b1-02",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.45,
+      "est_duration_sec": 80,
+      "target_item_ids": [
+        "es-vocab-b1-cabina",
+        "es-vocab-b1-extremo",
+        "es-vocab-b1-importe",
+        "es-func-b1-u08-s01",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "scene_zh": "自然公园 · 旅游咨询",
+        "ai_prompt_es": "Podemos subir en teleférico hasta el mirador del valle, aunque hoy hace bastante viento. ¿Prefiere subir o hacer la ruta a pie?",
+        "ai_prompt_zh": "我们可以坐缆车去山谷观景台，不过今天风挺大。您更倾向坐缆车还是徒步？",
+        "expected_points_zh": [
+          "比较两种方式并说明选择及理由"
+        ],
+        "sample_reply_es": "Si hace mucho viento, prefiero hacer la ruta a pie para disfrutar del paisaje con más tranquilidad."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b1-03",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.35,
+      "est_duration_sec": 80,
+      "target_item_ids": [
+        "es-vocab-b1-extraordinario",
+        "es-vocab-b1-latinoamericano",
+        "es-vocab-b1-fiel",
+        "es-func-b1-u08-s03",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "scene_zh": "课堂讨论 · 环境保护",
+        "ai_prompt_es": "¿Qué medidas crees que deberían tomar las ciudades para reducir la contaminación del aire?",
+        "ai_prompt_zh": "你认为城市应该采取哪些措施来减少空气污染？",
+        "expected_points_zh": [
+          "提出1到2条具体环保措施并简要说明理由"
+        ],
+        "sample_reply_es": "Creo que las ciudades deberían mejorar el transporte público y crear más zonas peatonales para reducir el tráfico."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b1-04",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.25,
+      "est_duration_sec": 80,
+      "target_item_ids": [
+        "es-vocab-b1-simbolo",
+        "es-vocab-b1-tatuaje",
+        "es-vocab-b1-pena",
+        "es-func-b1-u08-s05",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "scene_zh": "课堂辩论 · 环保意识",
+        "ai_prompt_es": "En tu opinión, para mejorar el reciclaje, ¿funciona mejor educar a la gente o poner multas a quien contamina?",
+        "ai_prompt_zh": "在你看来，为了提高回收率，加强宣传教育还是对污染者罚款更有效？",
+        "expected_points_zh": [
+          "表明立场并权衡教育与处罚的作用"
+        ],
+        "sample_reply_es": "Pienso que hace falta combinar las dos cosas: la educación cambia los hábitos a largo plazo, pero las multas ayudan a cumplir las normas."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b1-05",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.15,
+      "est_duration_sec": 80,
+      "target_item_ids": [
+        "es-vocab-b1-pandilla",
+        "es-vocab-b1-personal",
+        "es-vocab-b1-experiencia",
+        "es-func-b1-u09-s02",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "scene_zh": "社区座谈 · 街区建设",
+        "ai_prompt_es": "Desde su experiencia, ¿qué debería mejorar el Ayuntamiento para que el barrio sea más seguro y agradable?",
+        "ai_prompt_zh": "以您的经验来看，市政府应该改进什么才能让社区更安全宜居？",
+        "expected_points_zh": [
+          "提出具体社区改进建议并说明原因"
+        ],
+        "sample_reply_es": "En mi opinión, el Ayuntamiento debería mejorar la iluminación por la noche y abrir más espacios deportivos para los jóvenes."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b1-06",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": -0.05,
+      "est_duration_sec": 80,
+      "target_item_ids": [
+        "es-vocab-b1-compania",
+        "es-vocab-b1-tratar",
+        "es-vocab-b1-espectaculo",
+        "es-func-b1-u09-s04",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "scene_zh": "文化交流 · 旅行见闻",
+        "ai_prompt_es": "Cuando viajas a otro país, ¿qué diferencia cultural te llama más la atención en la vida diaria?",
+        "ai_prompt_zh": "当你去其他国家旅行时，日常生活中哪种文化差异最引起你的注意？",
+        "expected_points_zh": [
+          "举一个具体的文化差异例子并谈感受"
+        ],
+        "sample_reply_es": "Lo que más me llama la atención son los horarios de las comidas; en España se cena mucho más tarde que en mi país."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b1-07",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": 0.05,
+      "est_duration_sec": 80,
+      "target_item_ids": [
+        "es-vocab-b1-informe",
+        "es-vocab-b1-contrato",
+        "es-vocab-b1-escenario",
+        "es-func-b1-u10-s01",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "scene_zh": "项目会议 · 方案讨论",
+        "ai_prompt_es": "Estamos cerrando la propuesta para el cliente. ¿Qué parte del proyecto crees que requiere más atención antes de firmar?",
+        "ai_prompt_zh": "我们正在敲定给客户的方案。签约前你觉得项目哪部分最需要重点确认？",
+        "expected_points_zh": [
+          "指出关键风险或重点并说明理由"
+        ],
+        "sample_reply_es": "Creo que deberíamos revisar bien los plazos de entrega y el soporte técnico para evitar malentendidos después."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b1-08",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": 0.15,
+      "est_duration_sec": 80,
+      "target_item_ids": [
+        "es-vocab-b1-presente",
+        "es-vocab-b1-alcalde",
+        "es-vocab-b1-meter",
+        "es-func-b1-u10-s03",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "scene_zh": "办公室 · 撰写正式邮件",
+        "ai_prompt_es": "Tengo que escribir un correo formal al Ayuntamiento por un problema en nuestra calle. ¿Cómo me recomiendas estructurarlo?",
+        "ai_prompt_zh": "我要就街区问题给市政府写封正式邮件，你建议怎么组织内容？",
+        "expected_points_zh": [
+          "给出正式邮件结构或语气建议"
+        ],
+        "sample_reply_es": "Te recomiendo empezar con un saludo formal, explicar el problema de forma breve y clara, y terminar pidiendo una respuesta."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b1-09",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": 0.25,
+      "est_duration_sec": 80,
+      "target_item_ids": [
+        "es-vocab-b1-debil",
+        "es-vocab-b1-trafico",
+        "es-vocab-b1-sentimiento",
+        "es-func-b1-u10-s05",
+        "es-phon-b1-conditional-future"
+      ],
+      "content": {
+        "scene_zh": "课堂讨论 · 社交网络",
+        "ai_prompt_es": "¿Crees que pasar demasiado tiempo en las redes sociales afecta al estado de ánimo? ¿Por qué?",
+        "ai_prompt_zh": "你觉得花太多时间刷社交媒体会影响情绪吗？为什么？",
+        "expected_points_zh": [
+          "给出明确观点并用1到2个理由支撑"
+        ],
+        "sample_reply_es": "Sí, porque a veces la gente se compara demasiado con los demás y recibe un exceso de información que genera estrés."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b1-10",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B1",
+      "difficulty_b": 0.35,
+      "est_duration_sec": 80,
+      "target_item_ids": [
+        "es-vocab-b1-divorcio",
+        "es-vocab-b1-maravilla",
+        "es-vocab-b1-aniversario",
+        "es-func-b1-u11-s02",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "scene_zh": "西语课堂 · 学习方法",
+        "ai_prompt_es": "Cuando aprendes un tiempo verbal nuevo en español, ¿qué truco te ayuda más a usarlo con naturalidad?",
+        "ai_prompt_zh": "学习新的西班牙语时态时，什么方法最能帮你自然用出来？",
+        "expected_points_zh": [
+          "分享具体学习技巧并举例说明"
+        ],
+        "sample_reply_es": "A mí me ayuda mucho inventar frases sobre mi propia vida, como un viaje o un aniversario reciente, en lugar de memorizar listas."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b2-01",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B2",
+      "difficulty_b": 0.55,
+      "est_duration_sec": 85,
+      "target_item_ids": [
+        "es-vocab-b1-compania",
+        "es-vocab-b1-tratar",
+        "es-vocab-b1-espectaculo",
+        "es-func-b1-u09-s04",
+        "es-phon-b1-fast-elision"
+      ],
+      "content": {
+        "scene_zh": "下班小聚 · 跨文化职场",
+        "ai_prompt_es": "A ti, ¿qué te parece lo que más cambia al trabajar en equipos internacionales, la forma de dar feedback o la relación con los jefes?",
+        "ai_prompt_zh": "在你看来，在跨国团队工作变化最大的是反馈方式还是上下级关系？",
+        "expected_points_zh": [
+          "对比两种职场文化差异",
+          "结合经历表达看法"
+        ],
+        "sample_reply_es": "Para mí cambia sobre todo la forma de dar feedback: en algunos países se dice todo muy directo y en otros se cuida mucho el tono para no incomodar."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b2-02",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B2",
+      "difficulty_b": 0.8,
+      "est_duration_sec": 85,
+      "target_item_ids": [
+        "es-vocab-b1-informe",
+        "es-vocab-b1-contrato",
+        "es-vocab-b1-escenario",
+        "es-func-b1-u10-s01",
+        "es-phon-b1-s-aspiration"
+      ],
+      "content": {
+        "scene_zh": "科技项目周会 · 应急方案",
+        "ai_prompt_es": "Si el proveedor no cumple el plazo del contrato antes del viernes, ¿qué plan alternativo propondrías al equipo?",
+        "ai_prompt_zh": "如果供应商周五前没法按合同交付，你会向团队提出什么替代方案？",
+        "expected_points_zh": [
+          "提出清晰的备选步骤",
+          "说明如何控制影响"
+        ],
+        "sample_reply_es": "Lo primero sería avisar al cliente con transparencia y presentar un plan por fases, priorizando los módulos críticos para la fecha límite."
+      },
+      "source": "builtin"
+    },
+    {
+      "id": "es-situational_qa-b2-03",
+      "target_lang": "es",
+      "task_type": "situational_qa",
+      "channel": "speak",
+      "cefr_level": "B2",
+      "difficulty_b": 1.05,
+      "est_duration_sec": 85,
+      "target_item_ids": [
+        "es-vocab-b1-presente",
+        "es-vocab-b1-alcalde",
+        "es-vocab-b1-meter",
+        "es-func-b1-u10-s03",
+        "es-phon-b1-connectors-prosody"
+      ],
+      "content": {
+        "scene_zh": "活动筹备 · 正式邀请",
+        "ai_prompt_es": "Vamos a invitar al alcalde al acto cultural del próximo mes. ¿Qué argumentos usarías para convencerlo de asistir personalmente?",
+        "ai_prompt_zh": "我们下个月要邀请市长出席文化活动。你会用什么理由说服他亲自到场？",
+        "expected_points_zh": [
+          "提出有说服力的公共价值或社区影响理由"
+        ],
+        "sample_reply_es": "Destacaría el impacto positivo del acto en el barrio y la oportunidad de dar visibilidad a los artistas locales ante la prensa."
+      },
+      "source": "builtin"
+    }
+  ]
+}

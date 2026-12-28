@@ -63,6 +63,8 @@ export const layoutMode = resolveLayoutMode({
   mobileBrowser: isMobileWebMode,
 });
 export const isTvLayoutMode = layoutMode === APP_MODE_TV;
+/** Parent L1 tab name for practice modules (LearnHubPage): second tab in default mode, first tab in TV/Web mode. */
+export const practiceTabName = isWebMode || isTvMode ? "learn" : "learn-hub";
 
 export function applyAppMode(root = document.documentElement) {
   if (!root) return;

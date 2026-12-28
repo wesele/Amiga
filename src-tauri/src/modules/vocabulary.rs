@@ -567,6 +567,26 @@ mod tests {
         assert_eq!(stats.total_known, 1);
         assert_eq!(stats.total_learning, 1);
         assert!(stats.total >= 3, "Should count at least 3 Spanish words");
+
+        // Adding a mastered French word must not inflate the Spanish stats.
+        let conn = pool.conn().unwrap();
+        let fr_id: i32 = conn
+            .query_row(
+                "SELECT id FROM vocab_bank WHERE word = 'un' AND language = 'fr'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        conn.execute(
+            "INSERT INTO user_vocab (user_id, word_id, mastery, source) VALUES (?1, ?2, 2, 'test')",
+            params![uid, fr_id],
+        )
+        .unwrap();
+        drop(conn);
+
+        let stats_after = get_user_vocab_stats(&pool, &uid, "es").unwrap();
+        assert_eq!(stats_after.total_known, 1);
+        assert_eq!(stats_after.total_learning, 1);
     }
 
     #[test]
@@ -724,6 +744,79 @@ mod tests {
             .unwrap();
         assert_eq!(seen_count, 1, "Discovered word should also be marked seen");
     }
+
+    #[test]
+    fn test_import_vocab_bank_reconciles_stale_and_duplicate_d_words() {
+        let pool = test_pool();
+        let conn = pool.conn().unwrap();
+        let uid = create_test_user(&conn);
+        // Simulate a historical D-level duplicate for 'hola' (which is A1 in es)
+        let dup_d = insert_test_word(&conn, "hola", "D", "es");
+        // Simulate a retired graded word that has user progress -> should move to D
+        let retired_used = insert_test_word(&conn, "zzz_retired_used", "A2", "es");
+        // Simulate a retired graded word with no user progress -> should be deleted
+        let _retired_unused = insert_test_word(&conn, "zzz_retired_unused", "A2", "es");
+
+        conn.execute(
+            "INSERT INTO user_vocab (user_id, word_id, mastery, source, updated_at)
+             VALUES (?1, ?2, 2, 'vocab_review', '2026-08-01 10:00:00')",
+            params![uid, dup_d],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO user_vocab (user_id, word_id, mastery, source, updated_at)
+             VALUES (?1, ?2, 1, 'news_reading', '2026-08-02 10:00:00')",
+            params![uid, retired_used],
+        )
+        .unwrap();
+        drop(conn);
+
+        import_vocab_bank(&pool).unwrap();
+
+        let conn = pool.conn().unwrap();
+        // 'hola' must no longer exist at level D, and mastery=2 should survive at A1
+        let hola_d_count: i32 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM vocab_bank WHERE language = 'es' AND LOWER(word) = 'hola' AND cefr_level = 'D'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(hola_d_count, 0);
+
+        let hola_mastery: i32 = conn
+            .query_row(
+                "SELECT uv.mastery FROM user_vocab uv
+                 JOIN vocab_bank vb ON vb.id = uv.word_id
+                 WHERE uv.user_id = ?1 AND vb.language = 'es' AND LOWER(vb.word) = 'hola' AND vb.cefr_level = 'A1'",
+                params![uid],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(hola_mastery, 2);
+
+        // Retired used word should now live at level D, keeping mastery=1
+        let retired_used_level: String = conn
+            .query_row(
+                "SELECT vb.cefr_level FROM user_vocab uv
+                 JOIN vocab_bank vb ON vb.id = uv.word_id
+                 WHERE uv.user_id = ?1 AND vb.word = 'zzz_retired_used'",
+                params![uid],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(retired_used_level, "D");
+
+        // Retired unused word should be removed from vocab_bank
+        let unused_count: i32 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM vocab_bank WHERE word = 'zzz_retired_unused'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(unused_count, 0);
+    }
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
@@ -789,6 +882,8 @@ pub fn import_vocab_bank(db: &DatabasePool) -> Result<i32, String> {
         .get("data")
         .ok_or("No 'data' field in vocabulary JSON")?;
 
+    let mut canonical_keys: Vec<(String, String, String)> = Vec::new();
+
     for (language, levels) in data.as_object().ok_or("Invalid data structure")? {
         let lang_code = match language.as_str() {
             "Espanol" => "es",
@@ -814,9 +909,16 @@ pub fn import_vocab_bank(db: &DatabasePool) -> Result<i32, String> {
                     )
                     .map_err(|e| format!("Failed to insert vocab word '{}': {}", word, e))?;
                 total_inserted += inserted as i32;
+                canonical_keys.push((
+                    lang_code.to_string(),
+                    level.to_string(),
+                    (*word).to_string(),
+                ));
             }
         }
     }
+
+    reconcile_vocab_bank_tx(&tx, &canonical_keys)?;
 
     tx.execute(
         "INSERT INTO app_settings (key, value) VALUES (?1, ?2)
@@ -838,6 +940,187 @@ pub fn import_vocab_bank(db: &DatabasePool) -> Result<i32, String> {
         total_in_db
     );
     Ok(total_inserted)
+}
+
+fn merge_user_vocab_word_id_tx(
+    tx: &rusqlite::Transaction<'_>,
+    from_word_id: i32,
+    to_word_id: i32,
+) -> Result<(), String> {
+    if from_word_id == to_word_id {
+        return Ok(());
+    }
+    let mut stmt = tx
+        .prepare("SELECT user_id, mastery, source, updated_at FROM user_vocab WHERE word_id = ?1")
+        .map_err(|e| format!("Failed to prepare user_vocab merge query: {e}"))?;
+    let rows: Vec<(String, i32, Option<String>, String)> = stmt
+        .query_map(params![from_word_id], |row| {
+            Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?))
+        })
+        .map_err(|e| format!("Failed to read user_vocab merge rows: {e}"))?
+        .filter_map(Result::ok)
+        .collect();
+    drop(stmt);
+
+    for (user_id, mastery, source, updated_at) in rows {
+        tx.execute(
+            "INSERT INTO user_vocab (user_id, word_id, mastery, source, updated_at)
+             VALUES (?1, ?2, ?3, ?4, ?5)
+             ON CONFLICT(user_id, word_id) DO UPDATE SET
+               mastery = MAX(user_vocab.mastery, excluded.mastery),
+               source = CASE
+                 WHEN excluded.mastery > user_vocab.mastery THEN excluded.source
+                 WHEN excluded.mastery = user_vocab.mastery
+                      AND COALESCE(user_vocab.source, '') IN ('', 'news_auto')
+                      AND COALESCE(excluded.source, '') != '' THEN excluded.source
+                 WHEN excluded.mastery = user_vocab.mastery
+                      AND excluded.updated_at > user_vocab.updated_at
+                      AND COALESCE(excluded.source, '') NOT IN ('', 'news_auto') THEN excluded.source
+                 ELSE user_vocab.source
+               END,
+               updated_at = MAX(user_vocab.updated_at, excluded.updated_at)",
+            params![user_id, to_word_id, mastery, source, updated_at],
+        )
+        .map_err(|e| format!("Failed to merge user_vocab row: {e}"))?;
+    }
+
+    tx.execute(
+        "DELETE FROM user_vocab WHERE word_id = ?1",
+        params![from_word_id],
+    )
+    .map_err(|e| format!("Failed to clean merged user_vocab rows: {e}"))?;
+    Ok(())
+}
+
+/// Align `vocab_bank` with the embedded `vocabulary.json` while preserving all
+/// existing `user_vocab` progress:
+/// - Duplicates across levels or `D`-level copies of graded words merge onto
+///   the canonical graded `word_id` keeping `MAX(mastery)`.
+/// - Retired graded words with user progress move to `'D'`; unused retired
+///   graded words are removed so `A1..B2` totals match across all devices.
+fn reconcile_vocab_bank_tx(
+    tx: &rusqlite::Transaction<'_>,
+    canonical_keys: &[(String, String, String)],
+) -> Result<(), String> {
+    use std::collections::{HashMap, HashSet};
+
+    let mut stmt = tx
+        .prepare("SELECT id, word, cefr_level, language FROM vocab_bank ORDER BY id ASC")
+        .map_err(|e| format!("Failed to scan vocab_bank for reconciliation: {e}"))?;
+    let all_rows: Vec<(i32, String, String, String)> = stmt
+        .query_map([], |row| {
+            Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?))
+        })
+        .map_err(|e| format!("Failed to read vocab_bank rows: {e}"))?
+        .filter_map(Result::ok)
+        .collect();
+    drop(stmt);
+
+    let mut exact_ids: HashMap<(String, String, String), i32> =
+        HashMap::with_capacity(all_rows.len());
+    for (id, word, level, lang) in &all_rows {
+        exact_ids
+            .entry((lang.clone(), level.clone(), word.clone()))
+            .or_insert(*id);
+    }
+
+    let mut canonical_by_lower: HashMap<(String, String), i32> =
+        HashMap::with_capacity(canonical_keys.len());
+    for (lang, level, word) in canonical_keys {
+        if let Some(&canon_id) = exact_ids.get(&(lang.clone(), level.clone(), word.clone())) {
+            canonical_by_lower
+                .entry((lang.clone(), word.to_lowercase()))
+                .or_insert(canon_id);
+        }
+    }
+
+    let mut ref_stmt = tx
+        .prepare("SELECT DISTINCT word_id FROM user_vocab")
+        .map_err(|e| format!("Failed to scan user_vocab references: {e}"))?;
+    let referenced: HashSet<i32> = ref_stmt
+        .query_map([], |row| row.get(0))
+        .map_err(|e| format!("Failed to read user_vocab references: {e}"))?
+        .filter_map(Result::ok)
+        .collect();
+    drop(ref_stmt);
+
+    let mut d_ids_by_lower: HashMap<(String, String), i32> = HashMap::new();
+    let mut merged_count = 0usize;
+    let mut deleted_count = 0usize;
+
+    // First pass: deduplicate D-level rows that do NOT belong to canonical graded lists.
+    for (id, word, level, lang) in &all_rows {
+        if level != "D" {
+            continue;
+        }
+        let lower_key = (lang.clone(), word.to_lowercase());
+        if canonical_by_lower.contains_key(&lower_key) {
+            continue;
+        }
+        if let Some(&keep_id) = d_ids_by_lower.get(&lower_key) {
+            if referenced.contains(id) {
+                merge_user_vocab_word_id_tx(tx, *id, keep_id)?;
+                merged_count += 1;
+            }
+            tx.execute("DELETE FROM vocab_bank WHERE id = ?1", params![id])
+                .map_err(|e| format!("Failed to delete duplicate D word: {e}"))?;
+            deleted_count += 1;
+        } else {
+            d_ids_by_lower.insert(lower_key, *id);
+        }
+    }
+
+    // Second pass: reconcile D-level copies of graded words & stale graded rows.
+    for (id, word, level, lang) in &all_rows {
+        let lower_key = (lang.clone(), word.to_lowercase());
+        if let Some(&canon_id) = canonical_by_lower.get(&lower_key) {
+            if *id != canon_id {
+                if referenced.contains(id) {
+                    merge_user_vocab_word_id_tx(tx, *id, canon_id)?;
+                    merged_count += 1;
+                }
+                tx.execute("DELETE FROM vocab_bank WHERE id = ?1", params![id])
+                    .map_err(|e| format!("Failed to delete stale vocab_bank row: {e}"))?;
+                deleted_count += 1;
+            }
+        } else if level != "D" {
+            if referenced.contains(id) {
+                let target_d_id = if let Some(&existing_d) = d_ids_by_lower.get(&lower_key) {
+                    existing_d
+                } else {
+                    tx.execute(
+                        "INSERT OR IGNORE INTO vocab_bank (word, lemma, cefr_level, language, frequency)
+                         VALUES (?1, ?1, 'D', ?2, 0)",
+                        params![word, lang],
+                    )
+                    .map_err(|e| format!("Failed to preserve retired word '{}': {e}", word))?;
+                    let new_d: i32 = tx
+                        .query_row(
+                            "SELECT id FROM vocab_bank WHERE LOWER(word) = LOWER(?1) AND language = ?2 AND cefr_level = 'D' LIMIT 1",
+                            params![word, lang],
+                            |row| row.get(0),
+                        )
+                        .map_err(|e| format!("Failed to look up preserved D word '{}': {e}", word))?;
+                    d_ids_by_lower.insert(lower_key, new_d);
+                    new_d
+                };
+                merge_user_vocab_word_id_tx(tx, *id, target_d_id)?;
+                merged_count += 1;
+            }
+            tx.execute("DELETE FROM vocab_bank WHERE id = ?1", params![id])
+                .map_err(|e| format!("Failed to remove retired graded word: {e}"))?;
+            deleted_count += 1;
+        }
+    }
+
+    if merged_count > 0 || deleted_count > 0 {
+        log::info!(
+            "Vocab bank reconciled: merged {} user_vocab refs, removed {} stale/duplicate vocab_bank rows",
+            merged_count,
+            deleted_count
+        );
+    }
+    Ok(())
 }
 
 /// Wipe `vocab_bank` (and the dependent `user_vocab` rows) and re-run the
@@ -899,6 +1182,12 @@ pub fn update_word_mastery(
         mastery,
         source
     );
+    drop(conn);
+    if let Err(e) = crate::modules::vocab_bridge::sync_word_mastery_to_engine(
+        db, user_id, word_id, mastery, source,
+    ) {
+        log::warn!("Vocab -> engine bridge failed: {}", e);
+    }
     Ok(())
 }
 
@@ -966,16 +1255,20 @@ pub fn get_user_vocab_stats(
 
     let known: i32 = conn
         .query_row(
-            "SELECT COUNT(*) FROM user_vocab WHERE user_id = ?1 AND mastery >= 2",
-            params![user_id],
+            "SELECT COUNT(*) FROM user_vocab uv
+             JOIN vocab_bank vb ON vb.id = uv.word_id
+             WHERE uv.user_id = ?1 AND vb.language = ?2 AND uv.mastery >= 2",
+            params![user_id, target_lang],
             |row| row.get(0),
         )
         .unwrap_or(0);
 
     let learning: i32 = conn
         .query_row(
-            "SELECT COUNT(*) FROM user_vocab WHERE user_id = ?1 AND mastery = 1",
-            params![user_id],
+            "SELECT COUNT(*) FROM user_vocab uv
+             JOIN vocab_bank vb ON vb.id = uv.word_id
+             WHERE uv.user_id = ?1 AND vb.language = ?2 AND uv.mastery = 1",
+            params![user_id, target_lang],
             |row| row.get(0),
         )
         .unwrap_or(0);
@@ -1292,6 +1585,17 @@ pub fn add_discovered_word(
         word_id
     );
 
+    drop(conn);
+    if let Err(e) = crate::modules::vocab_bridge::sync_word_mastery_to_engine(
+        db,
+        user_id,
+        word_id,
+        1,
+        "news_reading",
+    ) {
+        log::warn!("Discovered word -> engine bridge failed: {}", e);
+    }
+
     Ok(word_id)
 }
 
@@ -1352,7 +1656,7 @@ pub fn ensure_words_seen(
 
         conn.execute(
             "INSERT OR IGNORE INTO user_vocab (user_id, word_id, mastery, source, updated_at)
-             VALUES (?1, ?2, 1, 'news_reading', datetime('now'))",
+             VALUES (?1, ?2, 1, 'news_auto', datetime('now'))",
             params![user_id, word_id],
         )
         .map_err(|e| format!("Failed to mark word '{}' seen: {}", word, e))?;

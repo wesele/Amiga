@@ -72,7 +72,7 @@ describe("Web classroom contract", () => {
     );
     const body = JSON.parse(fetchImpl.mock.calls[0][1].body);
     expect(body.uses).toBe(1);
-    expect(body.bidiGenerateContentSetup.model).toBe("models/gemini-3.8-live");
+    expect(body.bidiGenerateContentSetup.model).toBe("models/gemini-4-live");
     expect(
       classroomTokenAllowed({
         method: "POST",

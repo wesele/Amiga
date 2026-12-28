@@ -26,7 +26,7 @@ import {
 } from "@/shared/geminiLiveKeyPool.js";
 
 export const GEMINI_LIVE_TTS_VOICE = "Fola";
-export const GEMINI_LIVE_TTS_MODEL = "gemini-3.8-live";
+export const GEMINI_LIVE_TTS_MODEL = GEMINI_4_LIVE_MODEL;
 export const GEMINI_LIVE_VOICE_SETTING_KEY = "gemini_live_voice";
 
 export const GEMINI_LIVE_VOICES = Object.freeze([
@@ -112,7 +112,7 @@ export function isGeminiLiveTtsConfigured(config) {
   }
 
   return effectiveKey.length > 0 &&
-    (normalizedModel === GEMINI_LIVE_TTS_MODEL || normalizedModel === GEMINI_4_LIVE_MODEL);
+    (normalizedModel === GEMINI_LIVE_TTS_MODEL || normalizedModel === "gemini-3.8-live");
 }
 
 /**

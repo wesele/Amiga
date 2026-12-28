@@ -10,7 +10,7 @@
     <div v-else-if="loading" class="loading-box">{{ t('speaking.loading') }}</div>
 
     <div v-else class="topic-list">
-      <!-- Gemini 3.8 Live Banner -->
+      <!-- Gemini 4 Live Banner -->
       <section class="live-banner">
         <div class="live-badge-row">
           <span class="live-pulse-dot" />
@@ -121,7 +121,7 @@ function openTopic(id) {
   padding: 12px 16px 24px;
 }
 
-/* Gemini 3.8 Live Banner */
+/* Gemini 4 Live Banner */
 .live-banner {
   padding: 12px 14px;
   border-radius: var(--radius-md);

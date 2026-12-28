@@ -46,10 +46,22 @@
       <h3 class="section-header">{{ t('profile.general') }}</h3>
       <div class="settings-card">
         <SettingsItem
+          :title="t('profile.learningHistory')"
+          :subtitle="t('achievements.subtitle')"
+          to="/achievements"
+          :showDivider="true"
+        >
+          <template #icon>
+            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="var(--green)" aria-hidden="true">
+              <path d="M17 3V2H7v1H2v5c0 2.21 1.79 4 4 4h.35A6.02 6.02 0 0 0 11 15.91V19H7v2h10v-2h-4v-3.09A6.02 6.02 0 0 0 17.65 12H18c2.21 0 4-1.79 4-4V3h-5zM6 10c-1.1 0-2-.9-2-2V5h3v3c0 .7.12 1.37.35 2H6zm14-2c0 1.1-.9 2-2 2h-1.35c.23-.63.35-1.3.35-2V5h3v3z"/>
+            </svg>
+          </template>
+        </SettingsItem>
+        <SettingsItem
           :title="t('settings.title')"
           :subtitle="t(learnSettingsSubKey)"
           to="/profile/settings"
-          :showDivider="false"
+          :showDivider="true"
         >
           <template #icon><SettingsIcon /></template>
         </SettingsItem>

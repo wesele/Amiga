@@ -7,18 +7,21 @@ use crate::modules::database::DatabasePool;
 use crate::modules::llm::{get_setting, save_setting};
 use crate::modules::sync::remote::{pull_remote_snapshot, push_remote_snapshot};
 use crate::modules::sync::settings::{
-    clear_restore_mode, get_device_id, is_sync_conflict_error, now_iso, SETTING_ENABLED,
-    SETTING_LAST_ERROR, SETTING_LAST_PUSHED, SETTING_LAST_SYNCED,
+    clear_restore_mode, clear_sync_dirty, get_device_id, is_sync_conflict_error, is_sync_dirty,
+    mark_sync_dirty, now_iso, SETTING_ENABLED, SETTING_LAST_ERROR, SETTING_LAST_PUSHED,
+    SETTING_LAST_SYNCED,
 };
 use crate::modules::sync::types::{RemoteSnapshot, SyncPayload};
 use crate::modules::user::{
     create_user_from_wizard, get_learning_goals, get_or_create_user, CreateUserRequest,
 };
+use std::collections::HashSet;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::OnceLock;
+use tauri::Emitter;
 use tokio::sync::Mutex as AsyncMutex;
 
-pub use payload::{export_sync_payload, import_sync_payload};
+pub use payload::{export_sync_payload, import_sync_payload, import_sync_payload_replace};
 pub use remote::test_cloud_sync;
 pub use settings::{
     get_cloud_sync_status, is_cloud_sync_enabled, is_cloud_sync_ready, is_syncable_setting,
@@ -29,10 +32,21 @@ pub use types::{
     SetCloudSyncEnabledResult,
 };
 
-const SYNC_DEBOUNCE_MS: u64 = 3000;
+const SYNC_DEBOUNCE_MS: u64 = 1500;
 const SYNC_MAX_ATTEMPTS: u32 = 2;
 
 static SYNC_DEBOUNCE_GEN: AtomicU64 = AtomicU64::new(0);
+static SYNC_APP_HANDLE: OnceLock<tauri::AppHandle> = OnceLock::new();
+
+pub fn init_sync_app_handle(app_handle: tauri::AppHandle) {
+    let _ = SYNC_APP_HANDLE.set(app_handle);
+}
+
+fn emit_cloud_sync_updated() {
+    if let Some(app) = SYNC_APP_HANDLE.get() {
+        let _ = app.emit("cloud-sync-updated", ());
+    }
+}
 
 fn sync_mutex() -> &'static AsyncMutex<()> {
     static MUTEX: OnceLock<AsyncMutex<()>> = OnceLock::new();
@@ -44,6 +58,7 @@ pub fn schedule_cloud_sync(db: &DatabasePool) {
         return;
     }
 
+    let _ = mark_sync_dirty(db);
     let db = db.clone();
     let generation = SYNC_DEBOUNCE_GEN.fetch_add(1, Ordering::SeqCst) + 1;
     tauri::async_runtime::spawn(async move {
@@ -57,23 +72,78 @@ pub fn schedule_cloud_sync(db: &DatabasePool) {
     });
 }
 
+fn vocab_signature_set(payload: &SyncPayload) -> HashSet<(String, String, String, i32)> {
+    payload
+        .user_vocab
+        .iter()
+        .map(|row| {
+            (
+                row.language.clone().unwrap_or_default(),
+                row.word.as_deref().unwrap_or_default().to_lowercase(),
+                row.cefr_level.clone().unwrap_or_default(),
+                row.mastery,
+            )
+        })
+        .collect()
+}
+
+fn le_params_signature_set(payload: &SyncPayload) -> HashSet<(String, bool, i64, u32, bool, bool)> {
+    payload
+        .le_params
+        .iter()
+        .map(|row| {
+            (
+                row.target_lang.clone(),
+                row.placement_completed,
+                row.updated_ts,
+                row.daily_goal_minutes.max(0) as u32,
+                row.quiet_mode,
+                row.silent_mode,
+            )
+        })
+        .collect()
+}
+
+fn payload_differs_from_remote(merged: &SyncPayload, remote: &SyncPayload) -> bool {
+    merged.user_vocab.len() != remote.user_vocab.len()
+        || merged.streak_records.len() != remote.streak_records.len()
+        || merged.chat_sessions.len() != remote.chat_sessions.len()
+        || merged.chat_messages.len() != remote.chat_messages.len()
+        || merged.path_section_progress.len() != remote.path_section_progress.len()
+        || merged.reading_articles.len() != remote.reading_articles.len()
+        || merged.speaking_sessions.len() != remote.speaking_sessions.len()
+        || merged.speaking_turns.len() != remote.speaking_turns.len()
+        || merged.learning_goals.len() != remote.learning_goals.len()
+        || merged.prompts.len() != remote.prompts.len()
+        || merged.app_settings.len() != remote.app_settings.len()
+        || merged.le_params.len() != remote.le_params.len()
+        || merged.le_events.len() != remote.le_events.len()
+        || merged.le_item_state.len() != remote.le_item_state.len()
+        || merged.le_daily_snapshot.len() != remote.le_daily_snapshot.len()
+        || vocab_signature_set(merged) != vocab_signature_set(remote)
+        || le_params_signature_set(merged) != le_params_signature_set(remote)
+}
+
 async fn pull_remote_into_local(
     db: &DatabasePool,
     remote: RemoteSnapshot,
 ) -> Result<RunCloudSyncResult, String> {
     let payload: SyncPayload = serde_json::from_str(&remote.payload)
         .map_err(|e| format!("Invalid remote sync payload: {}", e))?;
-    let report = import_sync_payload(db, &payload)?;
+    let report = import_sync_payload_replace(db, &payload)?;
     save_setting(db, SETTING_LAST_PUSHED, &remote.updated_at)?;
     save_setting(db, SETTING_LAST_SYNCED, &remote.updated_at)?;
     save_setting(db, SETTING_LAST_ERROR, "")?;
     clear_restore_mode(db)?;
+    clear_sync_dirty(db)?;
+    emit_cloud_sync_updated();
     log::info!("Cloud sync completed via pull (restore)");
     Ok(RunCloudSyncResult {
         direction: "pull".to_string(),
         updated_at: remote.updated_at,
         imported_items: report.imported_items,
         skipped_items: report.skipped_items,
+        remote_changed: true,
     })
 }
 
@@ -83,19 +153,35 @@ async fn push_local_snapshot(
     device_id: &str,
 ) -> Result<RunCloudSyncResult, String> {
     let remote = pull_remote_snapshot(nickname).await?;
+    let dirty = is_sync_dirty(db)?;
+    let last_synced = get_setting(db, SETTING_LAST_SYNCED)?;
+    let remote_changed_from_other = remote.as_ref().is_some_and(|row| {
+        row.device_id != device_id && last_synced.as_deref() != Some(row.updated_at.as_str())
+    });
+
+    if let Some(remote_row) = remote.as_ref() {
+        if !dirty && !remote_changed_from_other {
+            return Ok(RunCloudSyncResult {
+                direction: "noop".to_string(),
+                updated_at: remote_row.updated_at.clone(),
+                imported_items: 0,
+                skipped_items: 0,
+                remote_changed: false,
+            });
+        }
+    }
+
     let local_payload = export_sync_payload(db)?;
     let mut payload = local_payload.clone();
     let mut imported_items = 0usize;
     let mut skipped_items = 0usize;
+    let mut remote_changed = false;
 
     // A snapshot changed by another device must be merged before upload.
     // Re-importing the captured local payload afterwards gives local edits
     // precedence while retaining remote-only rows.
     if let Some(remote_row) = remote.as_ref() {
-        let last_synced = get_setting(db, SETTING_LAST_SYNCED)?;
-        if remote_row.device_id != device_id
-            && last_synced.as_deref() != Some(remote_row.updated_at.as_str())
-        {
+        if remote_changed_from_other {
             let remote_payload: SyncPayload = serde_json::from_str(&remote_row.payload)
                 .map_err(|e| format!("Invalid remote sync payload: {}", e))?;
             let remote_report = import_sync_payload(db, &remote_payload)?;
@@ -103,6 +189,23 @@ async fn push_local_snapshot(
             imported_items = remote_report.imported_items + local_report.imported_items;
             skipped_items = remote_report.skipped_items + local_report.skipped_items;
             payload = export_sync_payload(db)?;
+            remote_changed = true;
+            emit_cloud_sync_updated();
+
+            if !dirty && !payload_differs_from_remote(&payload, &remote_payload) {
+                save_setting(db, SETTING_LAST_SYNCED, &remote_row.updated_at)?;
+                save_setting(db, SETTING_LAST_ERROR, "")?;
+                clear_restore_mode(db)?;
+                clear_sync_dirty(db)?;
+                log::info!("Cloud sync completed via pull (merged remote changes)");
+                return Ok(RunCloudSyncResult {
+                    direction: "pull".to_string(),
+                    updated_at: remote_row.updated_at.clone(),
+                    imported_items,
+                    skipped_items,
+                    remote_changed: true,
+                });
+            }
         }
     }
     let payload_json = serde_json::to_string(&payload)
@@ -121,6 +224,8 @@ async fn push_local_snapshot(
             let local_report = import_sync_payload(db, &payload)?;
             imported_items += remote_report.imported_items + local_report.imported_items;
             skipped_items += remote_report.skipped_items + local_report.skipped_items;
+            remote_changed = true;
+            emit_cloud_sync_updated();
             payload = export_sync_payload(db)?;
             let payload_json = serde_json::to_string(&payload)
                 .map_err(|e| format!("Failed to serialize merged sync payload: {}", e))?;
@@ -141,12 +246,14 @@ async fn push_local_snapshot(
     save_setting(db, SETTING_LAST_SYNCED, &stamp)?;
     save_setting(db, SETTING_LAST_ERROR, "")?;
     clear_restore_mode(db)?;
+    clear_sync_dirty(db)?;
     log::info!("Cloud sync completed via push");
     Ok(RunCloudSyncResult {
         direction: "push".to_string(),
         updated_at: stamp,
         imported_items,
         skipped_items,
+        remote_changed,
     })
 }
 
@@ -262,7 +369,7 @@ pub async fn restore_from_cloud_during_wizard(
     let import_result = (|| {
         let payload: SyncPayload = serde_json::from_str(&remote.payload)
             .map_err(|e| format!("Invalid remote sync payload: {}", e))?;
-        import_sync_payload(db, &payload)
+        import_sync_payload_replace(db, &payload)
     })();
 
     let report = match import_result {
@@ -296,6 +403,8 @@ pub async fn restore_from_cloud_during_wizard(
     save_setting(db, SETTING_LAST_ERROR, "")?;
     save_setting(db, SETTING_ENABLED, "true")?;
     clear_restore_mode(db)?;
+    clear_sync_dirty(db)?;
+    emit_cloud_sync_updated();
 
     let goal = get_learning_goals(db, &user.id)
         .ok()
@@ -464,7 +573,164 @@ mod tests {
         assert!(!is_syncable_setting("multimodal_api_keys"));
         assert!(!is_syncable_setting("cloud_sync_enabled"));
         assert!(!is_syncable_setting("cloud_sync_restore_mode"));
+        assert!(!is_syncable_setting("cloud_sync_dirty"));
         assert!(!is_syncable_setting("vocab_bank_content_fingerprint"));
+    }
+
+    #[test]
+    fn news_auto_does_not_downgrade_mastered_word_on_merge() {
+        let pool_phone = test_pool();
+        let uid_phone = seed_user(&pool_phone);
+        let pool_win = test_pool();
+        let uid_win = seed_user(&pool_win);
+
+        {
+            let conn = pool_phone.conn().unwrap();
+            conn.execute(
+                "INSERT INTO vocab_bank (word, lemma, pos, cefr_level, language, frequency)
+                 VALUES ('hola', 'hola', 'interj', 'A1', 'es', 100)",
+                [],
+            )
+            .unwrap();
+            let wid = conn.last_insert_rowid() as i32;
+            conn.execute(
+                "INSERT INTO user_vocab (user_id, word_id, mastery, source, updated_at)
+                 VALUES (?1, ?2, 2, 'vocab_review', '2026-12-26 10:00:00')",
+                params![uid_phone, wid],
+            )
+            .unwrap();
+        }
+        {
+            let conn = pool_win.conn().unwrap();
+            conn.execute(
+                "INSERT INTO vocab_bank (word, lemma, pos, cefr_level, language, frequency)
+                 VALUES ('hola', 'hola', 'interj', 'A1', 'es', 100),
+                        ('bosque', 'bosque', 'noun', 'A2', 'es', 50)",
+                [],
+            )
+            .unwrap();
+            let hola_id: i32 = conn
+                .query_row("SELECT id FROM vocab_bank WHERE word = 'hola'", [], |r| {
+                    r.get(0)
+                })
+                .unwrap();
+            let bosque_id: i32 = conn
+                .query_row("SELECT id FROM vocab_bank WHERE word = 'bosque'", [], |r| {
+                    r.get(0)
+                })
+                .unwrap();
+            conn.execute(
+                "INSERT INTO user_vocab (user_id, word_id, mastery, source, updated_at)
+                 VALUES (?1, ?2, 1, 'news_auto', '2026-12-26 12:00:00')",
+                params![uid_win, hola_id],
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO user_vocab (user_id, word_id, mastery, source, updated_at)
+                 VALUES (?1, ?2, 1, 'news_auto', '2026-12-26 12:00:00')",
+                params![uid_win, bosque_id],
+            )
+            .unwrap();
+        }
+
+        let phone_payload = export_sync_payload(&pool_phone).unwrap();
+        let win_payload = export_sync_payload(&pool_win).unwrap();
+
+        // Merge in both orders: phone's mastered 'hola' must stay 2, and 'bosque' must be added.
+        import_sync_payload(&pool_win, &phone_payload).unwrap();
+        import_sync_payload(&pool_phone, &win_payload).unwrap();
+
+        for (pool, uid) in [(&pool_win, &uid_win), (&pool_phone, &uid_phone)] {
+            let conn = pool.conn().unwrap();
+            let hola_m: i32 = conn
+                .query_row(
+                    "SELECT uv.mastery FROM user_vocab uv
+                     JOIN vocab_bank vb ON vb.id = uv.word_id
+                     WHERE uv.user_id = ?1 AND vb.word = 'hola' AND vb.language = 'es'",
+                    params![uid],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert_eq!(hola_m, 2);
+
+            let bosque_m: i32 = conn
+                .query_row(
+                    "SELECT uv.mastery FROM user_vocab uv
+                     JOIN vocab_bank vb ON vb.id = uv.word_id
+                     WHERE uv.user_id = ?1 AND vb.word = 'bosque' AND vb.language = 'es'",
+                    params![uid],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert_eq!(bosque_m, 1);
+        }
+    }
+
+    #[test]
+    fn import_sync_payload_replace_clears_stale_local_vocab() {
+        let pool_local = test_pool();
+        let uid_local = seed_user(&pool_local);
+        let pool_cloud = test_pool();
+        let uid_cloud = seed_user(&pool_cloud);
+
+        {
+            let conn = pool_local.conn().unwrap();
+            conn.execute(
+                "INSERT INTO vocab_bank (word, lemma, cefr_level, language, frequency)
+                 VALUES ('staleonly', 'staleonly', 'D', 'es', 0)",
+                [],
+            )
+            .unwrap();
+            let wid = conn.last_insert_rowid() as i32;
+            conn.execute(
+                "INSERT INTO user_vocab (user_id, word_id, mastery, source, updated_at)
+                 VALUES (?1, ?2, 1, 'news_reading', '2026-07-01 10:00:00')",
+                params![uid_local, wid],
+            )
+            .unwrap();
+        }
+        {
+            let conn = pool_cloud.conn().unwrap();
+            conn.execute(
+                "INSERT INTO vocab_bank (word, lemma, cefr_level, language, frequency)
+                 VALUES ('cloudonly', 'cloudonly', 'D', 'es', 0)",
+                [],
+            )
+            .unwrap();
+            let wid = conn.last_insert_rowid() as i32;
+            conn.execute(
+                "INSERT INTO user_vocab (user_id, word_id, mastery, source, updated_at)
+                 VALUES (?1, ?2, 2, 'vocab_review', '2026-07-02 10:00:00')",
+                params![uid_cloud, wid],
+            )
+            .unwrap();
+        }
+
+        let cloud_payload = export_sync_payload(&pool_cloud).unwrap();
+        import_sync_payload_replace(&pool_local, &cloud_payload).unwrap();
+
+        let conn = pool_local.conn().unwrap();
+        let stale_count: i32 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM user_vocab uv
+                 JOIN vocab_bank vb ON vb.id = uv.word_id
+                 WHERE uv.user_id = ?1 AND vb.word = 'staleonly'",
+                params![uid_local],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(stale_count, 0);
+
+        let cloud_count: i32 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM user_vocab uv
+                 JOIN vocab_bank vb ON vb.id = uv.word_id
+                 WHERE uv.user_id = ?1 AND vb.word = 'cloudonly'",
+                params![uid_local],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(cloud_count, 1);
     }
 
     #[test]
@@ -873,7 +1139,7 @@ mod tests {
         }
 
         let payload = export_sync_payload(&source).unwrap();
-        assert_eq!(payload.version, 4);
+        assert_eq!(payload.version, 5);
         assert_eq!(payload.reading_articles.len(), 1);
         assert_eq!(payload.reading_tests.len(), 1);
         assert_eq!(payload.reading_test_attempts.len(), 1);
@@ -925,6 +1191,140 @@ mod tests {
             (test_count, attempt_count, speaking_count, turn_count),
             (1, 1, 1, 1)
         );
+    }
+
+    #[test]
+    fn sync_roundtrip_and_merge_learning_engine_placement_and_progress() {
+        let src = DatabasePool::new_in_memory();
+        let src_user = create_user_from_wizard(
+            &src,
+            CreateUserRequest {
+                nickname: "Hao".to_string(),
+                avatar: "😊".to_string(),
+                native_language: "zh".to_string(),
+                country: "CN".to_string(),
+                gender: None,
+                birth_year: None,
+                age_range: None,
+                wizard_completed: None,
+            },
+        )
+        .expect("seed src user");
+
+        {
+            let conn = src.conn().expect("src conn");
+            conn.execute(
+                "INSERT INTO le_items (id, target_lang, kind, cefr_level, key_text, display_text, translation_zh, weight)
+                 VALUES ('es-hola', 'es', 'vocab', 'A1', 'hola', 'hola', '你好', 1.0)",
+                [],
+            )
+            .expect("seed src item");
+            conn.execute(
+                "INSERT INTO le_params
+                    (user_id, target_lang, listen_theta, listen_sigma, speak_theta, speak_sigma,
+                     stability_scale, decay_scale, daily_goal_minutes, placement_completed,
+                     quiet_mode, silent_mode, task_skip_penalty_json, calibration_rmse, updated_ts)
+                 VALUES (?1, 'es', -0.4, 0.52, -0.6, 0.58, 1.05, 0.98, 30, 1, 0, 0, '{}', 0.12, 100)",
+                rusqlite::params![src_user.id],
+            )
+            .expect("seed src params");
+            conn.execute(
+                "INSERT INTO le_events
+                    (event_uuid, user_id, target_lang, event_ts, local_date, event_type,
+                     session_id, task_type, channel, item_id, grade, score, difficulty_b, duration_sec, is_probe, payload_json)
+                 VALUES ('ev-place-1', ?1, 'es', 100, '2026-12-27', 'placement', 'place-1', 'listening_comp', 'listen', NULL, NULL, 0.85, -0.5, 30, 0, '{}')",
+                rusqlite::params![src_user.id],
+            )
+            .expect("seed src event");
+            conn.execute(
+                "INSERT INTO le_item_state
+                    (user_id, target_lang, item_id, channel, stability, difficulty, reps, lapses,
+                     last_review_ts, last_review_day, same_day_reps, last_grade)
+                 VALUES (?1, 'es', 'es-hola', 'listen', 36.0, 4.0, 3, 0, 100, '2026-12-27', 0, 3)",
+                rusqlite::params![src_user.id],
+            )
+            .expect("seed src state");
+            conn.execute(
+                "INSERT INTO le_daily_snapshot
+                    (user_id, target_lang, local_date, listen_level_val, speak_level_val,
+                     listen_sigma, speak_sigma, study_minutes, effective_gain, saturation_ratio)
+                 VALUES (?1, 'es', '2026-12-27', 1.35, 1.25, 0.52, 0.58, 12.5, 1.8, 0.42)",
+                rusqlite::params![src_user.id],
+            )
+            .expect("seed src snapshot");
+        }
+
+        let exported = export_sync_payload(&src).expect("export src payload");
+        assert_eq!(exported.le_params.len(), 1);
+        assert_eq!(exported.le_events.len(), 1);
+        assert_eq!(exported.le_item_state.len(), 1);
+        assert_eq!(exported.le_daily_snapshot.len(), 1);
+
+        // Simulate unplaced mobile device that opened dashboard & toggled silent_mode later (updated_ts = 200).
+        let dst = DatabasePool::new_in_memory();
+        let dst_user = create_user_from_wizard(
+            &dst,
+            CreateUserRequest {
+                nickname: "Hao".to_string(),
+                avatar: "😊".to_string(),
+                native_language: "zh".to_string(),
+                country: "CN".to_string(),
+                gender: None,
+                birth_year: None,
+                age_range: None,
+                wizard_completed: None,
+            },
+        )
+        .expect("seed dst user");
+        {
+            let conn = dst.conn().expect("dst conn");
+            conn.execute(
+                "INSERT INTO le_items (id, target_lang, kind, cefr_level, key_text, display_text, translation_zh, weight)
+                 VALUES ('es-hola', 'es', 'vocab', 'A1', 'hola', 'hola', '你好', 1.0)",
+                [],
+            )
+            .expect("seed dst item");
+            conn.execute(
+                "INSERT INTO le_params
+                    (user_id, target_lang, listen_theta, listen_sigma, speak_theta, speak_sigma,
+                     stability_scale, decay_scale, daily_goal_minutes, placement_completed,
+                     quiet_mode, silent_mode, task_skip_penalty_json, calibration_rmse, updated_ts)
+                 VALUES (?1, 'es', -2.5, 1.2, -2.7, 1.2, 1.0, 1.0, 20, 0, 0, 1, '{}', NULL, 200)",
+                rusqlite::params![dst_user.id],
+            )
+            .expect("seed dst params");
+            conn.execute(
+                "INSERT INTO le_daily_snapshot
+                    (user_id, target_lang, local_date, listen_level_val, speak_level_val,
+                     listen_sigma, speak_sigma, study_minutes, effective_gain, saturation_ratio)
+                 VALUES (?1, 'es', '2026-12-27', 0.1, 0.1, 1.2, 1.2, 0.0, 0.0, 0.0)",
+                rusqlite::params![dst_user.id],
+            )
+            .expect("seed dst snapshot");
+        }
+
+        let local_before = export_sync_payload(&dst).expect("export dst pre-merge");
+        import_sync_payload(&dst, &exported).expect("merge remote into dst");
+        import_sync_payload(&dst, &local_before).expect("re-apply local onto dst");
+
+        let merged = export_sync_payload(&dst).expect("export merged");
+        assert_eq!(merged.le_params.len(), 1);
+        assert!(merged.le_params[0].placement_completed);
+        assert!((merged.le_params[0].listen_theta - (-0.4)).abs() < 1e-6);
+        assert!(merged.le_params[0].silent_mode);
+        assert_eq!(merged.le_params[0].updated_ts, 200);
+        assert_eq!(merged.le_events.len(), 1);
+        assert_eq!(merged.le_events[0].event_uuid, "ev-place-1");
+        assert_eq!(merged.le_item_state.len(), 1);
+        assert_eq!(merged.le_item_state[0].reps, 3);
+        assert_eq!(merged.le_daily_snapshot.len(), 1);
+        assert!((merged.le_daily_snapshot[0].study_minutes - 12.5).abs() < 1e-6);
+
+        // Replace restore clears stale local rows cleanly.
+        import_sync_payload_replace(&dst, &exported).expect("replace restore");
+        let replaced = export_sync_payload(&dst).expect("export replaced");
+        assert!(!replaced.le_params[0].silent_mode);
+        assert_eq!(replaced.le_params[0].updated_ts, 100);
     }
 
     /// Live E2E: push local data to Cloudflare, wipe local DB, pull restore.

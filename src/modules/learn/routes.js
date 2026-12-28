@@ -1,13 +1,38 @@
 import LearnHubPage from "./LearnHubPage.vue";
-import { isTvMode, isWebMode } from "@/shared/appMode.js";
+import { isTvMode, isWebMode, practiceTabName } from "@/shared/appMode.js";
 
-const routes = [
-  {
-    path: "/learn",
-    name: "learn",
-    component: LearnHubPage,
-  },
-];
+const routes = isWebMode || isTvMode
+  ? [
+      {
+        path: "/learn",
+        name: "learn",
+        component: LearnHubPage,
+      },
+    ]
+  : [
+      {
+        path: "/learn",
+        name: "learn",
+        component: () => import("@/modules/engine-learn/EngineHomePage.vue"),
+      },
+      {
+        path: "/learn/hub",
+        name: "learn-hub",
+        component: LearnHubPage,
+      },
+      {
+        path: "/learn/session",
+        name: "engine-session",
+        component: () => import("@/modules/engine-learn/EngineSessionPage.vue"),
+        meta: { parent: "learn" },
+      },
+      {
+        path: "/learn/placement",
+        name: "engine-placement",
+        component: () => import("@/modules/engine-learn/EnginePlacementPage.vue"),
+        meta: { parent: "learn" },
+      },
+    ];
 
 if (!isTvMode) {
   routes.push({
@@ -23,7 +48,7 @@ if (!isTvMode && !isWebMode) {
       path: "/learn/teaching",
       name: "learn-teaching",
       component: () => import("./TeachingPage.vue"),
-      meta: { parent: "learn" },
+      meta: { parent: practiceTabName },
     },
     {
       path: "/learn/teaching/:topicId",

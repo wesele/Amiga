@@ -22,6 +22,16 @@ pub fn run() {
         log::error!("Failed to import vocabulary bank: {}", e);
     }
 
+    // Seed learning engine Spanish A1-B1 PCIC bank and calibrated task bank
+    if let Err(e) = modules::learning_engine::seed::ensure_es_seed(&db_pool) {
+        log::error!("Failed to seed learning engine ES bank: {}", e);
+    }
+
+    // Reconcile shared vocabulary and learning engine progress once per install
+    if let Err(e) = modules::vocab_bridge::reconcile_vocab_and_engine_on_startup(&db_pool) {
+        log::error!("Failed to reconcile vocab and learning engine: {}", e);
+    }
+
     // Insert default prompts if not already present
     modules::prompts::ensure_default_prompts(&db_pool);
 
@@ -30,6 +40,7 @@ pub fn run() {
 
     // Create LLM client
     let llm_state = LlmState::new();
+    let le_state = commands::learning_engine::LearningEngineState::new();
 
     let db_for_startup_sync = db_pool.clone();
     tauri::async_runtime::spawn(async move {
@@ -44,10 +55,15 @@ pub fn run() {
     });
 
     tauri::Builder::default()
+        .setup(|app| {
+            modules::sync::init_sync_app_handle(app.handle().clone());
+            Ok(())
+        })
         .plugin(tauri_plugin_shell::init())
         .plugin(commands::share::init())
         .manage(db_pool)
         .manage(llm_state)
+        .manage(le_state)
         .invoke_handler(tauri::generate_handler![
             // Achievement commands
             commands::achievements::get_achievement_days_cmd,
@@ -198,6 +214,17 @@ pub fn run() {
             commands::sync::run_cloud_sync_cmd,
             commands::sync::check_cloud_restore_cmd,
             commands::sync::restore_from_cloud_wizard_cmd,
+            // Scientific learning engine commands
+            commands::learning_engine::le_get_dashboard_cmd,
+            commands::learning_engine::le_get_forecast_cmd,
+            commands::learning_engine::le_next_task_cmd,
+            commands::learning_engine::le_submit_task_cmd,
+            commands::learning_engine::le_skip_task_cmd,
+            commands::learning_engine::le_update_settings_cmd,
+            commands::learning_engine::le_get_skill_breakdown_cmd,
+            commands::learning_engine::le_score_speech_cmd,
+            commands::learning_engine::le_placement_start_cmd,
+            commands::learning_engine::le_placement_submit_cmd,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

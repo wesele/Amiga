@@ -1,7 +1,7 @@
 <template>
   <div class="learn-hub" :class="{ 'tv-content-pane tv-learn-hub': isTvLayoutMode }">
     <header class="page-header">
-      <h1 class="page-title">{{ t("learn.title") }}</h1>
+      <h1 class="page-title">{{ isWebMode || isTvMode ? t("learn.title") : t("nav.practice") }}</h1>
       <div
         v-if="modelLabel"
         class="header-model"
@@ -73,7 +73,7 @@
 </template>
 
 <script setup>
-import { computed, ref, onMounted } from "vue";
+import { computed, ref, onMounted, onBeforeUnmount } from "vue";
 import { useRouter } from "vue-router";
 import { useI18n } from "@/shared/i18n";
 import { useTargetLangStore } from "@/stores/targetLang.js";
@@ -87,6 +87,8 @@ import { resolveActiveModelName, truncateModelLabel } from "@/shared/llmModelLab
 import { loadLearningContext } from "@/shared/learningContext.js";
 import { isTvLayoutMode, isTvMode, isWebMode } from "@/shared/appMode.js";
 import { requestInstallAppPrompt } from "@/shared/installAppPrompt.js";
+import { eventBus } from "@/shared/eventBus.js";
+import { CLOUD_SYNC_UPDATED } from "@/shared/cloudSyncService.js";
 
 const router = useRouter();
 const { t } = useI18n();
@@ -148,8 +150,7 @@ async function loadActiveModelName() {
   }
 }
 
-onMounted(async () => {
-  loadActiveModelName();
+async function loadHubStats() {
   try {
     const ctx = await loadLearningContext({
       targetLangStore,
@@ -173,6 +174,20 @@ onMounted(async () => {
   } catch (e) {
     console.error("Failed to load learn hub stats:", e);
   }
+}
+
+let unsubscribeCloudSync = null;
+
+onMounted(async () => {
+  loadActiveModelName();
+  await loadHubStats();
+  unsubscribeCloudSync = eventBus.on(CLOUD_SYNC_UPDATED, () => {
+    loadHubStats();
+  });
+});
+
+onBeforeUnmount(() => {
+  unsubscribeCloudSync?.();
 });
 
 function openModule(mod) {

@@ -25,9 +25,10 @@ function makeRouter() {
     routes: [
       { path: "/", component: { template: "<div>home</div>" } },
       { path: "/learn", name: "learn", component: { template: "<div>learn</div>" } },
-      { path: "/news", name: "news", component: { template: "<div>news</div>" }, meta: { parent: "learn" } },
-      { path: "/achievements", name: "achievements", component: { template: "<div>achievements</div>" } },
-      { path: "/learn/vocab", name: "vocab", component: { template: "<div>vocab</div>" }, meta: { parent: "learn" } },
+      { path: "/learn/hub", name: "learn-hub", component: { template: "<div>practice</div>" } },
+      { path: "/news", name: "news", component: { template: "<div>news</div>" }, meta: { parent: "learn-hub" } },
+      { path: "/achievements", name: "achievements", component: { template: "<div>achievements</div>" }, meta: { parent: "profile" } },
+      { path: "/learn/vocab", name: "vocab", component: { template: "<div>vocab</div>" }, meta: { parent: "learn-hub" } },
       { path: "/translator", name: "translator", component: { template: "<div>translator</div>" } },
       { path: "/profile", name: "profile", component: { template: "<div>profile</div>" } },
     ],
@@ -169,7 +170,7 @@ describe("AppShell bottom-nav tab switching (L1 isolation)", () => {
     const replaceSpy = vi.spyOn(router, "replace");
     const pushSpy = vi.spyOn(router, "push");
 
-    // The L1 tabs are listed in the order [learn, achievements, translator, profile];
+    // The L1 tabs are listed in the order [learn, learn-hub, translator, profile];
     // tab index 3 is "profile".
     const tabs = wrapper.findAll(".bottom-nav .nav-item");
     expect(tabs.length).toBe(4);
@@ -202,14 +203,14 @@ describe("AppShell bottom-nav tab switching (L1 isolation)", () => {
     const replaceSpy = vi.spyOn(router, "replace");
     const pushSpy = vi.spyOn(router, "push");
 
-    // Click "achievements" tab (index 1). Should replace, not push.
+    // Click "practice" tab (index 1). Should replace, not push.
     const tabs = wrapper.findAll(".bottom-nav .nav-item");
     await tabs[1].trigger("click");
     await flushPromises();
 
-    expect(replaceSpy).toHaveBeenCalledWith({ name: "achievements" });
+    expect(replaceSpy).toHaveBeenCalledWith({ name: "learn-hub" });
     expect(pushSpy).not.toHaveBeenCalled();
-    expect(router.currentRoute.value.name).toBe("achievements");
+    expect(router.currentRoute.value.name).toBe("learn-hub");
   });
 
   it("clicking the already-active tab is a no-op (no router.replace / push)", async () => {
@@ -255,7 +256,7 @@ describe("AppShell bottom-nav tab switching (L1 isolation)", () => {
     await flushPromises();
 
     const tabs = wrapper.findAll(".bottom-nav .nav-item");
-    // Tab order: learn(0), achievements(1), translator(2), profile(3)
+    // Tab order: learn(0), learn-hub(1), translator(2), profile(3)
     expect(tabs[3].classes()).toContain("active");
   });
 });

@@ -3,6 +3,7 @@ pub mod chat;
 pub mod classroom;
 pub mod database;
 pub mod greeting;
+pub mod learning_engine;
 pub mod llm;
 pub mod news;
 pub mod path;

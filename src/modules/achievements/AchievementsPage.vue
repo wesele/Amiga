@@ -4,9 +4,22 @@
     :class="{ 'tv-content-pane tv-content-pane--fixed tv-achievements': isTvLayoutMode }"
   >
     <header class="page-header">
-      <div>
-        <h1 class="page-title">{{ t("achievements.title") }}</h1>
-        <p class="page-subtitle">{{ t("achievements.subtitle") }}</p>
+      <div class="header-main">
+        <button
+          type="button"
+          class="back-btn"
+          :tabindex="isTvLayoutMode ? -1 : undefined"
+          :aria-label="t('app.back')"
+          @click="goBack"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+        </button>
+        <div>
+          <h1 class="page-title">{{ t("profile.learningHistory") }}</h1>
+          <p class="page-subtitle">{{ t("achievements.subtitle") }}</p>
+        </div>
       </div>
       <div class="range-label">{{ rangeLabel }}</div>
     </header>
@@ -205,8 +218,10 @@ import {
 } from "./achievementMatrix.js";
 import { isTvLayoutMode, isTvMode } from "@/shared/appMode.js";
 import { achievementTracksForMode } from "@/shared/tvPolicy.js";
+import { useParentBack } from "@/shared/useParentBack.js";
 
 const { t, locale } = useI18n();
+const { goBack } = useParentBack();
 const visibleTracks = achievementTracksForMode(isTvMode);
 
 function trackLevel(track, day) {
@@ -403,6 +418,33 @@ onMounted(async () => {
   gap: 12px;
   padding: 12px 16px 10px;
   background: var(--white);
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: -6px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.back-btn:hover {
+  background: var(--surface-variant);
 }
 
 .page-title {
