@@ -7,7 +7,6 @@
       <nav class="bottom-nav" :aria-label="isTvLayoutMode ? 'TV navigation' : undefined">
         <button v-for="tab in tabs" :key="tab.name" class="nav-item" :class="{ active: isTabActive(tab) }" @click="switchTab(tab)">
           <div class="nav-icon" v-html="tab.icon" />
-          <span v-if="tab.name === 'chat' && totalUnread > 0" class="nav-dot" />
           <span class="nav-label">{{ t(tab.label) }}</span>
         </button>
       </nav>
@@ -18,11 +17,9 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useI18n } from "@/shared/i18n";
-import { eventBus } from "@/shared/eventBus.js";
-import { getTotalUnreadCount, SOCIAL_TOTAL_UNREAD_CHANGED } from "@/modules/chat/social/socialPreview.js";
 import { isTvLayoutMode, isTvMode, isWebMode } from "@/shared/appMode.js";
 import { shouldShowL1Nav } from "@/shared/tvPolicy.js";
 import InstallAppPrompt from "@/shared/components/InstallAppPrompt.vue";
@@ -31,9 +28,6 @@ import { requestInstallAppPrompt } from "@/shared/installAppPrompt.js";
 const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
-const totalUnread = ref(0);
-let unsubscribeTotalUnread = null;
-
 const allTabs = [
   {
     name: "learn",
@@ -46,10 +40,10 @@ const allTabs = [
     icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M17 3V2H7v1H2v5c0 2.21 1.79 4 4 4h.35A6.02 6.02 0 0 0 11 15.91V19H7v2h10v-2h-4v-3.09A6.02 6.02 0 0 0 17.65 12H18c2.21 0 4-1.79 4-4V3h-5zM6 10c-1.1 0-2-.9-2-2V5h3v3c0 .7.12 1.37.35 2H6zm14-2c0 1.1-.9 2-2 2h-1.35c.23-.63.35-1.3.35-2V5h3v3z"/></svg>',
   },
   {
-    name: "chat",
-    label: "nav.chat",
+    name: "translator",
+    label: "chat.translator",
     clientOnly: true,
-    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/><path d="M7 9h2v2H7V9zm4 0h2v2h-2V9zm4 0h2v2h-2V9z"/></svg>',
+    icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17A15.7 15.7 0 0 1 9 11.35 15.6 15.6 0 0 1 6.69 8h-2a17.6 17.6 0 0 0 2.98 4.56L2.58 17.58 4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.76L21 22h2zm-2.63 7 1.63-4.33L19.13 17z"/></svg>',
   },
   {
     name: "profile",
@@ -59,7 +53,7 @@ const allTabs = [
 ];
 
 const tabs = computed(() => (
-  isTvMode && !isWebMode ? allTabs.filter((tab) => tab.name !== "chat") : allTabs
+  isTvMode && !isWebMode ? allTabs.filter((tab) => tab.name !== "translator") : allTabs
 ));
 
 function isTabActive(tab) {
@@ -89,18 +83,6 @@ function switchTab(tab) {
 }
 
 const showNav = computed(() => shouldShowL1Nav(route.name, isTvLayoutMode));
-
-onMounted(() => {
-  if (isTvMode) return;
-  totalUnread.value = getTotalUnreadCount();
-  unsubscribeTotalUnread = eventBus.on(SOCIAL_TOTAL_UNREAD_CHANGED, (count) => {
-    totalUnread.value = count;
-  });
-});
-
-onUnmounted(() => {
-  unsubscribeTotalUnread?.();
-});
 </script>
 
 <style scoped>
@@ -193,16 +175,6 @@ onUnmounted(() => {
   transition: transform var(--transition);
 }
 
-.nav-dot {
-  position: absolute;
-  top: 5px;
-  right: calc(50% - 20px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-  border: 2px solid var(--surface);
-}
 
 .nav-label {
   line-height: 1.2;

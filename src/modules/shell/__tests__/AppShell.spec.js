@@ -28,7 +28,7 @@ function makeRouter() {
       { path: "/news", name: "news", component: { template: "<div>news</div>" }, meta: { parent: "learn" } },
       { path: "/achievements", name: "achievements", component: { template: "<div>achievements</div>" } },
       { path: "/learn/vocab", name: "vocab", component: { template: "<div>vocab</div>" }, meta: { parent: "learn" } },
-      { path: "/chat", name: "chat", component: { template: "<div>chat</div>" } },
+      { path: "/translator", name: "translator", component: { template: "<div>translator</div>" } },
       { path: "/profile", name: "profile", component: { template: "<div>profile</div>" } },
     ],
   });
@@ -124,21 +124,13 @@ describe("AppShell render", () => {
     expect(wrapper.find(".bottom-nav-safe").exists()).toBe(true);
   });
 
-  it("hides the bottom-nav on the wizard, reader, and chat-session routes", async () => {
+  it("hides the bottom-nav on the wizard, reader, and Soul Mate detail routes", async () => {
     const router = makeRouter();
     router.addRoute({ path: "/wizard", name: "wizard", component: { template: "<div />" } });
     router.addRoute({ path: "/news/:id", name: "reader", component: { template: "<div />" } });
-    router.addRoute({ path: "/chat/:id", name: "chat-session", component: { template: "<div />" } });
     router.addRoute({ path: "/learn/soulmate/setup", name: "soulmate-setup", component: { template: "<div />" } });
     router.addRoute({ path: "/learn/soulmate/story/:episodeId", name: "soulmate-story", component: { template: "<div />" } });
     router.addRoute({ path: "/learn/soulmate/chat/:episodeId", name: "soulmate-chat", component: { template: "<div />" } });
-    router.addRoute({
-      path: "/learn/translator/:sessionId",
-      name: "learn-translator",
-      component: { template: "<div />" },
-      meta: { parent: "learn" },
-    });
-
     const wrapper = mount(AppShell, {
       global: {
         plugins: [router],
@@ -147,10 +139,10 @@ describe("AppShell render", () => {
     });
     await flushPromises();
 
-    for (const path of ["/learn", "/news", "/wizard", "/news/123", "/chat/abc", "/learn/translator/abc", "/learn/soulmate/setup", "/learn/soulmate/story/e1", "/learn/soulmate/chat/e1"]) {
+    for (const path of ["/learn", "/news", "/wizard", "/news/123", "/translator", "/learn/soulmate/setup", "/learn/soulmate/story/e1", "/learn/soulmate/chat/e1"]) {
       await router.push(path);
       await flushPromises();
-      const isHidden = path === "/wizard" || path === "/news/123" || path === "/chat/abc" || path === "/learn/translator/abc" || path.startsWith("/learn/soulmate/");
+      const isHidden = path === "/wizard" || path === "/news/123" || path.startsWith("/learn/soulmate/");
       const has = wrapper.find(".bottom-nav").exists();
       expect({ path, has }).toEqual({ path, has: !isHidden });
     }
@@ -177,7 +169,7 @@ describe("AppShell bottom-nav tab switching (L1 isolation)", () => {
     const replaceSpy = vi.spyOn(router, "replace");
     const pushSpy = vi.spyOn(router, "push");
 
-    // The L1 tabs are listed in the order [learn, achievements, chat, profile];
+    // The L1 tabs are listed in the order [learn, achievements, translator, profile];
     // tab index 3 is "profile".
     const tabs = wrapper.findAll(".bottom-nav .nav-item");
     expect(tabs.length).toBe(4);
@@ -263,7 +255,7 @@ describe("AppShell bottom-nav tab switching (L1 isolation)", () => {
     await flushPromises();
 
     const tabs = wrapper.findAll(".bottom-nav .nav-item");
-    // Tab order: learn(0), vocab(1), chat(2), profile(3)
+    // Tab order: learn(0), achievements(1), translator(2), profile(3)
     expect(tabs[3].classes()).toContain("active");
   });
 });

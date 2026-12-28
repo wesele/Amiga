@@ -11,10 +11,9 @@ const routes = [
 
 if (!isTvMode) {
   routes.push({
-    path: "/learn/translator/:sessionId",
-    name: "learn-translator",
+    path: "/translator",
+    name: "translator",
     component: () => import("@/modules/ai-chat/ChatPage.vue"),
-    meta: { parent: "learn" },
   });
 }
 

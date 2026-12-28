@@ -7,20 +7,20 @@ const ROOT = resolve(__dirname, "../../..");
 const read = (path) => readFileSync(resolve(ROOT, path), "utf8");
 
 describe("Web Demo client-only entries", () => {
-  it("restores Chat in Web TV mode and intercepts it with the install prompt", () => {
+  it("shows Translator in the navigation in Web TV mode and intercepts it with the install prompt", () => {
     const source = read("src/modules/shell/AppShell.vue");
 
-    expect(source).toMatch(/name:\s*"chat"[\s\S]*?clientOnly:\s*true/);
+    expect(source).toMatch(/name:\s*"translator"[\s\S]*?clientOnly:\s*true/);
     expect(source).toMatch(/isTvMode\s*&&\s*!isWebMode/);
     expect(source).toMatch(/isWebMode\s*&&\s*tab\.clientOnly/);
     expect(source).toContain("requestInstallAppPrompt(tab.name)");
   });
 
-  it("restores Speaking and Translator in Web mode and intercepts both", () => {
+  it("keeps Speaking in the hub without duplicating Translator", () => {
     const source = read("src/modules/learn/LearnHubPage.vue");
 
     expect(source).toMatch(/id:\s*"speaking"[\s\S]*?clientOnly:\s*true/);
-    expect(source).toMatch(/id:\s*"translator"[\s\S]*?clientOnly:\s*true/);
+    expect(source).not.toContain('id: "translator"');
     expect(source).toMatch(/isTvMode\s*&&\s*!isWebMode/);
     expect(source).toMatch(/isWebMode\s*&&\s*mod\.clientOnly/);
   });

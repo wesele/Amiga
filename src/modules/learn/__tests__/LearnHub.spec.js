@@ -26,11 +26,6 @@ function makeRouter() {
       { path: "/learn/teaching", name: "learn-teaching", component: { template: "<div/>" } },
       { path: "/learn/soulmate", name: "soulmate", component: { template: "<div/>" } },
       { path: "/news", name: "news", component: { template: "<div/>" } },
-      {
-        path: "/learn/translator/:sessionId",
-        name: "learn-translator",
-        component: { template: "<div/>" },
-      },
     ],
   });
 }
@@ -43,7 +38,6 @@ describe("LearnHubPage", () => {
     setLocale("zh", { persist: false });
     mockInvoke = vi.fn().mockImplementation((cmd) => {
       if (cmd === "get_target_language_cmd") return Promise.resolve("es");
-      if (cmd === "get_chat_sessions_cmd") return Promise.resolve([]);
       if (cmd === "get_current_user") return Promise.resolve({ id: "u1" });
       if (cmd === "get_learning_goals_cmd") return Promise.resolve([]);
       if (cmd === "get_path_curriculum_cmd") {
@@ -54,7 +48,6 @@ describe("LearnHubPage", () => {
           total_stars: 7,
         });
       }
-      if (cmd === "create_chat_session_cmd") return Promise.resolve("translator-sess");
       return Promise.resolve(null);
     });
     api.__setInvoke(mockInvoke);
@@ -90,16 +83,15 @@ describe("LearnHubPage", () => {
     expect(pathCard.text()).toContain("★ 7");
     expect(pathCard.find(".path-progress-fill").attributes("style")).toContain("width: 30%");
     const tiles = wrapper.findAll(".module-tile");
-    expect(tiles.length).toBe(7);
+    expect(tiles.length).toBe(6);
     const labels = tiles.map((t) => t.find(".module-label").text());
     expect(labels).toContain("新闻");
     expect(labels).toContain("阅读");
     expect(labels).toContain("教学");
     expect(labels).toContain("口语");
-    expect(labels).toContain("翻译");
+    expect(labels).not.toContain("翻译");
     expect(labels).toContain("单词");
     expect(labels).toContain("灵伴");
-    expect(labels.indexOf("单词")).toBe(labels.indexOf("翻译") + 1);
     await wrapper.get('[data-tv-focus-key="learn-teaching"]').trigger("click");
     await flushPromises();
     expect(router.currentRoute.value.name).toBe("learn-teaching");
@@ -165,7 +157,7 @@ describe("LearnHubPage", () => {
     expect(pushSpy).toHaveBeenCalledWith({ name: "vocab" });
   });
 
-  it("opens vocab from the words module tile after translator", async () => {
+  it("opens vocab from the words module tile", async () => {
     const router = makeRouter();
     const pushSpy = vi.spyOn(router, "push");
     const wrapper = mount(LearnHubPage, {
@@ -179,30 +171,6 @@ describe("LearnHubPage", () => {
     await vocabTile.trigger("click");
 
     expect(pushSpy).toHaveBeenCalledWith({ name: "vocab" });
-  });
-
-  it("opens translator session via learn-translator route", async () => {
-    const router = makeRouter();
-    const pushSpy = vi.spyOn(router, "push");
-    const wrapper = mount(LearnHubPage, {
-      global: { plugins: [router] },
-    });
-    await flushPromises();
-
-    const translatorTile = wrapper.findAll(".module-tile")
-      .find((t) => t.find(".module-label").text() === "翻译");
-    await translatorTile.trigger("click");
-    await flushPromises();
-
-    expect(mockInvoke).toHaveBeenCalledWith(
-      "create_chat_session_cmd",
-      expect.objectContaining({ contactType: "translator" }),
-    );
-    expect(pushSpy).toHaveBeenCalledWith({
-      name: "learn-translator",
-      params: { sessionId: "translator-sess" },
-      query: {},
-    });
   });
 
   it("renders the learning status panel with stat cells", async () => {

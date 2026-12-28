@@ -699,6 +699,8 @@ export default {
     socialSection: "Social beta",
     amiga: "Amiga",
     amigaDesc: "Your AI language buddy for {{target}}",
+    translationInput: "Enter text to translate",
+    clearTranslation: "Clear translation history",
     translator: "Translator",
     translatorDesc: "Translate, explain, {{target}} examples",
     socialHub: "Social chat",

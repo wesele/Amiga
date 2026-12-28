@@ -47,7 +47,6 @@ function routeFileForName(name) {
     case "news":
       return "src/modules/news/routes.js";
     case "learn":
-    case "learn-translator":
       return "src/modules/learn/routes.js";
     case "vocab":
       return "src/modules/vocab/routes.js";
@@ -59,12 +58,6 @@ function routeFileForName(name) {
     case "reading-article":
     case "reading-test":
       return "src/modules/reading/routes.js";
-    case "chat-session":
-    case "chat-preview":
-    case "social-hub":
-    case "social-chat":
-    case "chat":
-      return "src/modules/chat/routes.js";
     case "settings":
     case "llm-config":
     case "profile":
@@ -212,26 +205,12 @@ describe("__amigaGoBack bridge", () => {
     expect(window.__amigaGoBack()).toBe("at-root");
   });
 
-  it("chat-session → chat → at-root (covers the back-button UX for the translator)", async () => {
+  it("treats translation as a root tab", async () => {
     const router = makeRouter([
-      { path: "/chat", name: "chat", component: { template: "<div />" } },
-      {
-        path: "/chat/:id",
-        name: "chat-session",
-        component: { template: "<div />" },
-        meta: { parent: "chat" },
-      },
+      { path: "/translator", name: "translator", component: { template: "<div />" } },
     ]);
     installAndroidBridge({ router });
-    await router.push("/chat/abc");
-    expect(router.currentRoute.value.name).toBe("chat-session");
-
-    const replaceSpy = vi.spyOn(router, "replace");
-    expect(window.__amigaGoBack()).toBe("navigated");
-    await replaceSpy.mock.results[0].value;
-    expect(router.currentRoute.value.name).toBe("chat");
-    replaceSpy.mockRestore();
-
+    await router.push("/translator");
     expect(window.__amigaGoBack()).toBe("at-root");
   });
 
@@ -244,7 +223,6 @@ describe("__amigaGoBack bridge", () => {
     const detailRoutes = [
       { name: "news", parent: "learn" },
       { name: "reader", parent: "news" },
-      { name: "learn-translator", parent: "learn" },
       { name: "vocab", parent: "learn" },
       { name: "path", parent: "learn" },
       { name: "path-teaching", parent: "path" },
@@ -252,10 +230,6 @@ describe("__amigaGoBack bridge", () => {
       { name: "reading", parent: "learn" },
       { name: "reading-article", parent: "reading" },
       { name: "reading-test", parent: "reading-article" },
-      { name: "social-hub", parent: "chat" },
-      { name: "social-chat", parent: "chat" },
-      { name: "chat-session", parent: "chat" },
-      { name: "chat-preview", parent: "chat" },
       { name: "settings", parent: "profile" },
       { name: "llm-config", parent: "settings" },
       { name: "prompts", parent: "settings" },

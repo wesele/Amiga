@@ -10,14 +10,12 @@ const MODULE_DEFS = [
   { name: "path", parent: "shell", tv: true },
   { name: "news", parent: "shell", tv: true },
   { name: "reading", parent: "shell", tv: true },
-  // Phone-only: speaking needs a mic, chat needs free typing.
+  // Phone-only: speaking needs a mic, translation needs free typing.
   { name: "speaking", parent: "shell" },
   // Living-room Soul Mate (chat uses remote-friendly reply options, no free typing).
   { name: "soulmate", parent: "shell", tv: true },
   { name: "vocab", parent: "shell", tv: true },
   { name: "profile", parent: "shell", tv: true },
-  { name: "ai-chat" },
-  { name: "chat", parent: "shell" },
   // Settings → AI config → Prompt manager/editor (TV needs full model setup).
   { name: "prompts", parent: "shell", tv: true },
 ];

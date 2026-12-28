@@ -180,7 +180,6 @@ import { ref, onMounted, onBeforeUnmount, computed, watch, nextTick } from "vue"
 import { useRouter } from "vue-router";
 import { translateText, translateWord } from "@/shared/api.js";
 import { useI18n } from "@/shared/i18n";
-import { openAiContact } from "@/shared/aiContact.js";
 import { pushInPageBackHandler } from "@/shared/inPageBack.js";
 import { isTvLayoutMode } from "@/shared/appMode.js";
 import { focusElement } from "@/app/tvRemoteNavigation.js";
@@ -592,11 +591,10 @@ function emitClose() {
 
 async function openAiTranslate() {
   try {
-    await openAiContact(
-      router,
-      { name: t("chat.translator"), contactType: "translator" },
-      { routeName: "learn-translator", targetLang: props.sourceLang, initialMessage: props.word },
-    );
+    await router.replace({
+      name: "translator",
+      query: { lang: props.sourceLang, message: props.word },
+    });
     emitClose();
   } catch (e) {
     console.error("Failed to open AI translator:", e);

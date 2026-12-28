@@ -19,8 +19,8 @@ describe("tvPolicy", () => {
     expect(shouldShowL1Nav("reader", true)).toBe(true);
     expect(shouldShowL1Nav("wizard", true)).toBe(false);
     expect(shouldShowL1Nav("learn", true)).toBe(true);
-    expect(shouldShowL1Nav("chat-session", false)).toBe(false);
-    expect(shouldShowL1Nav("chat-session", true)).toBe(true);
+    expect(shouldShowL1Nav("translator", false)).toBe(true);
+    expect(shouldShowL1Nav("translator", true)).toBe(true);
   });
 
   it("never blocks the living-room UI on AI rewrite", () => {

@@ -11,9 +11,8 @@ import { installAndroidBridge } from "./app/androidBridge.js";
 import { loadFeatureModules, loadShellModule } from "./app/modules.js";
 import { applyQueryLocale } from "./app/queryLocale.js";
 import { installWizardGuard } from "./app/routeGuards.js";
-import { installSocialInboxService } from "./app/socialInbox.js";
 import { installAppOpenTracker } from "./shared/appOpenTracker.js";
-import { applyAppMode, isTvLayoutMode, isTvMode } from "./shared/appMode.js";
+import { applyAppMode, isTvLayoutMode } from "./shared/appMode.js";
 import { installTvRemoteNavigation } from "./app/tvRemoteNavigation.js";
 
 async function bootstrap() {
@@ -56,8 +55,6 @@ async function bootstrap() {
   // Load feature modules
   await loadFeatureModules(kernel);
 
-  // TV deliberately excludes chat and its background inbox connection.
-  if (!isTvMode) installSocialInboxService();
   installAppOpenTracker(router);
 
   app.mount("#app");

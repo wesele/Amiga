@@ -702,6 +702,8 @@ export default {
     title: "聊天",
     amiga: "Amiga",
     amigaDesc: "你的 {{target}} AI 语言学习伙伴",
+    translationInput: "输入要翻译的内容",
+    clearTranslation: "清空翻译记录",
     translator: "翻译",
     translatorDesc: "翻译、解释、{{target}} 例句",
     socialHub: "社交聊天",

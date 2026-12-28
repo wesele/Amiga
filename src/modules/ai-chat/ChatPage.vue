@@ -1,33 +1,24 @@
 ﻿<template>
-  <div class="chat-view" ref="chatView">
+  <div class="chat-view" :class="{ 'keyboard-open': keyboardOpen }" ref="chatView">
     <header class="chat-header">
-      <button class="back-btn" @click="goBack">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" style="pointer-events:none">
-          <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
-        </svg>
-      </button>
        <div class="contact-avatar">
-         <component v-if="isAmiga" :is="amigaIcon" :size="32" />
-         <component v-else :is="translatorIcon" :size="32" />
+         <TranslatorIcon :size="32" />
        </div>
       <div class="header-info">
-        <div class="header-name">{{ contactName }}</div>
+        <div class="header-name">{{ t('chat.translator') }}</div>
       </div>
-      <button class="menu-btn" @click="showMenu = !showMenu">&#8943;</button>
+      <button class="menu-btn" :disabled="!sessionId || loading" @click="showMenu = !showMenu">&#8943;</button>
     </header>
     <div v-if="showMenu" class="menu-overlay" @click="showMenu = false" />
     <transition name="fade">
       <div v-if="showMenu" class="menu-panel">
-        <div class="menu-item danger" @click="deleteCurrentSession">{{ t('chat.deleteChat') }}</div>
+        <div class="menu-item danger" @click="deleteCurrentSession">{{ t('chat.clearTranslation') }}</div>
       </div>
     </transition>
 
     <div class="chat-messages" ref="msgList">
-      <div v-if="messages.length === 0 && contactType === 'amiga'" class="welcome-box">
-        <p>{{ t('chat.welcomeAmiga1') }}</p>
-        <p>{{ t('chat.welcomeAmiga2', { target: targetLabel }) }}</p>
-      </div>
-      <div v-if="messages.length === 0 && contactType === 'translator'" class="welcome-box">
+      <button v-if="failed" @click="initTranslation">{{ t('common.retry') }}</button>
+      <div v-else-if="messages.length === 0" class="welcome-box">
         <p>{{ t('chat.welcomeTranslator1') }}</p>
         <p>{{ t('chat.welcomeTranslator2') }}</p>
       </div>
@@ -38,8 +29,7 @@
         :class="msg.role === 'user' ? 'msg-user' : 'msg-other'"
       >
          <div v-if="msg.role !== 'user'" class="msg-avatar">
-           <component v-if="isAmiga" :is="amigaIcon" :size="24" />
-           <component v-else :is="translatorIcon" :size="24" />
+           <TranslatorIcon :size="24" />
          </div>
         <div class="msg-bubble">
           <MarkdownText v-if="msg.role !== 'user'" class="msg-text" :content="msg.content" />
@@ -51,8 +41,7 @@
       </div>
          <div v-if="loading" class="msg-row msg-other">
            <div class="msg-avatar">
-             <component v-if="isAmiga" :is="amigaIcon" :size="24" />
-             <component v-else :is="translatorIcon" :size="24" />
+             <TranslatorIcon :size="24" />
            </div>
         <div class="msg-bubble typing">
           <span class="dot" /><span class="dot" /><span class="dot" />
@@ -63,24 +52,25 @@
     <div class="chat-input-bar">
       <input
         ref="inputEl"
+        :disabled="!sessionId"
         v-model="inputText"
         class="chat-input"
-        :placeholder="t('chat.input')"
+        :placeholder="t('chat.translationInput')"
         @keydown.enter.prevent="sendMessage"
         @focus="onInputFocus"
       />
         <div class="send-btn" :class="{ disabled: loading || !inputText.trim() }" @click="sendMessage">{{ t('chat.send') }}</div>
     </div>
-    <div class="chat-safe-bottom" :class="{ 'keyboard-open': keyboardOpen }" aria-hidden="true" />
   </div>
 </template>
 
 <script setup>
-import { ref, nextTick, onMounted, onUnmounted, computed, markRaw } from "vue";
+import { ref, nextTick, onMounted, onUnmounted, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
   chatCompletionWithSession,
   chatStreamWithSession,
+  createChatSession,
   deleteChatSession,
   getChatMessages,
   getChatSessions,
@@ -88,20 +78,15 @@ import {
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentUser } from "@/shared/api.js";
 import MarkdownText from "@/shared/components/MarkdownText.vue";
-import AmigaIcon from "@/shared/components/AmigaIcon.vue";
 import TranslatorIcon from "@/shared/components/TranslatorIcon.vue";
 import StylizedAvatar from "@/shared/components/StylizedAvatar.vue";
 import { useI18n } from "@/shared/i18n";
-import { useTargetLangStore, TARGET_LANG_CHANGED } from "@/stores/targetLang.js";
-import { eventBus } from "@/shared/eventBus.js";
-import { displayLang } from "@/shared/constants.js";
+import { useTargetLangStore } from "@/stores/targetLang.js";
 
 const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const targetLangStore = useTargetLangStore();
-const amigaIcon = markRaw(AmigaIcon);
-const translatorIcon = markRaw(TranslatorIcon);
 const userAvatar = ref("😊");
 
 const avatarMapping = {
@@ -111,15 +96,7 @@ function getAvatarId(emoji) {
   return avatarMapping[emoji] ?? 0;
 }
 
-function goBack() {
-  const parent = route?.meta?.parent;
-  if (parent) {
-    router.replace({ name: parent });
-  } else {
-    router.back();
-  }
-}
-
+const failed = ref(false);
 const messages = ref([]);
 const inputText = ref("");
 const loading = ref(false);
@@ -128,17 +105,11 @@ const inputEl = ref(null);
 const chatView = ref(null);
 const showMenu = ref(false);
 const sessionId = ref("");
-const contactType = ref("amiga");
-const contactName = ref("Amiga");
-const contactAvatar = ref("🌐");
 const targetLang = ref("es");
 const nativeLang = computed(() => locale.value);
-const targetLabel = computed(() => displayLang(targetLang.value, locale.value));
-const isAmiga = computed(() => contactType.value === "amiga");
 const keyboardOpen = ref(false);
 let cachedViewportHeight = 0;
 let syncRaf = null;
-let unsubscribe = null;
 
 function getVisualViewport() {
   return typeof window === "undefined" ? null : window.visualViewport || null;
@@ -294,14 +265,14 @@ async function deleteCurrentSession() {
   showMenu.value = false;
   try {
     await deleteChatSession(sessionId.value);
-    router.replace({ name: "chat" });
+    messages.value = [];
+    await initTranslation();
   } catch { /* ignore */ }
 }
 
 onUnmounted(() => {
   const vv = getVisualViewport();
   stopSync({ reset: true });
-  if (unsubscribe) unsubscribe();
   if (vv) {
     vv.removeEventListener("resize", onViewportResize);
   }
@@ -313,56 +284,45 @@ onMounted(async () => {
     cachedViewportHeight = vv.height;
     vv.addEventListener("resize", onViewportResize);
   }
-  sessionId.value = route.params.sessionId;
+  await initTranslation();
+});
 
-   try {
-     const user = await getCurrentUser();
-     userAvatar.value = user?.avatar || "😊";
-     targetLang.value = (await targetLangStore.load()) || "es";
-   } catch { /* use defaults */ }
-
-  // Determine contact type from session list. Sessions are isolated by
-  // (user, target_language, contact_type) (see chat.rs::get_sessions),
-  // so we must scope the lookup to the current targetLang — otherwise
-  // the query runs with target_language = '' and returns nothing,
-  // causing the header to silently fall back to the amiga defaults
-  // even when the user opened the translator contact.
+async function initTranslation() {
+  failed.value = false;
+  sessionId.value = "";
   try {
-    const sessions = await getChatSessions(targetLang.value);
-    const sess = sessions.find((s) => s.id === sessionId.value);
-    if (sess) {
-      contactType.value = sess.contact_type;
-      if (sess.contact_type === "translator") {
-        contactName.value = t("chat.translator");
-      }
-    }
-  } catch { /* default amiga */ }
-
-  // The ongoing conversation keeps its history; subsequent messages use
-  // the freshly selected target language.
-  unsubscribe = eventBus.on(TARGET_LANG_CHANGED, (newCode) => {
-    targetLang.value = newCode || "es";
-  });
+    const user = await getCurrentUser();
+    userAvatar.value = user?.avatar || "😊";
+    const lang = route.query.lang || await targetLangStore.load() || "es";
+    targetLang.value = lang;
+    const sessions = await getChatSessions(lang);
+    const existing = sessions.find((session) => session.contact_type === "translator");
+    sessionId.value = existing?.id ?? await createChatSession(
+      user?.id || "default", t("chat.translator"), "translator", lang,
+    );
+  } catch {
+    failed.value = true;
+    return;
+  }
 
   await loadMessages();
-  focusInput();
+  if (!chatView.value) return;
 
   // Check for initial message from query parameter
   const initialMessage = route.query.message;
   if (initialMessage && typeof initialMessage === 'string' && initialMessage.trim()) {
     inputText.value = initialMessage.trim();
     // Clear the query parameter to avoid re-sending on navigation
-    router.replace({ query: {} });
+    router.replace({ query: { lang: route.query.lang } });
     // Auto-send the message
     await sendMessage();
   }
-});
+}
 </script>
 
 <style scoped>
 .chat-view {
-  position: fixed;
-  inset: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -381,17 +341,10 @@ onMounted(async () => {
   background: var(--white);
   border-bottom: 1px solid var(--border);
 }
-.back-btn {
-  background: none;
-  border: none;
-  color: var(--text);
-  cursor: pointer;
-  padding: 4px;
-  display: flex;
-  border-radius: 6px;
-}
-.back-btn:hover {
-  background: var(--bg);
+.chat-view.keyboard-open {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
 }
 .contact-avatar {
   line-height: 1;
@@ -588,13 +541,4 @@ onMounted(async () => {
   background: var(--green-hover);
 }
 
-/* System nav bar / home indicator */
-.chat-safe-bottom {
-  flex-shrink: 0;
-  height: var(--safe-bottom, env(safe-area-inset-bottom, 0px));
-  background: var(--white);
-}
-.chat-safe-bottom.keyboard-open {
-  height: 0;
-}
 </style>

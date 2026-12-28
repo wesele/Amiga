@@ -1,6 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { mount, flushPromises } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { createRouter, createMemoryHistory } from "vue-router";
@@ -9,17 +7,16 @@ import { setLocale } from "@/shared/i18n";
 
 vi.mock("@tauri-apps/plugin-shell", () => ({}));
 
-const ROOT = resolve(__dirname, "../../../..");
 const ChatPage = (await import("@/modules/ai-chat/ChatPage.vue")).default;
 
-function makeRouter(sessionId) {
+function makeRouter() {
   return createRouter({
     history: createMemoryHistory(),
     routes: [
       { path: "/", component: { template: "<div/>" } },
       {
-        path: "/chat/:sessionId",
-        name: "chat-session",
+        path: "/translator",
+        name: "translator",
         component: ChatPage,
         props: true,
       },
@@ -27,9 +24,9 @@ function makeRouter(sessionId) {
   });
 }
 
-async function mountPage(sessionId, mockInvoke) {
-  const router = makeRouter(sessionId);
-  await router.push(`/chat/${sessionId}`);
+async function mountPage() {
+  const router = makeRouter();
+  await router.push("/translator");
   await router.isReady();
   return mount(ChatPage, {
     global: { plugins: [router] },
@@ -95,7 +92,7 @@ describe("ChatPage", () => {
     const store = useTargetLangStore();
     vi.spyOn(store, "load").mockResolvedValue("en");
 
-    const wrapper = await mountPage("translator-sess", mockInvoke);
+    const wrapper = await mountPage();
     await flushPromises();
     await flushPromises();
 
@@ -110,7 +107,7 @@ describe("ChatPage", () => {
     expect(wrapper.text()).toContain("你好！我是翻译助手");
   });
 
-  it("falls back to Amiga defaults when the session lookup returns nothing", async () => {
+  it("creates a translator session when the session lookup returns nothing", async () => {
     let sessionsArgs = null;
     mockInvoke.mockImplementation((cmd, args) => {
       if (cmd === "get_current_user") {
@@ -131,19 +128,15 @@ describe("ChatPage", () => {
     const store = useTargetLangStore();
     vi.spyOn(store, "load").mockResolvedValue("en");
 
-    const wrapper = await mountPage("nonexistent", mockInvoke);
+    const wrapper = await mountPage();
     await flushPromises();
     await flushPromises();
 
     expect(sessionsArgs).toMatchObject({ targetLang: "en" });
-    expect(wrapper.find(".header-name").text()).toBe("Amiga");
-    // The amiga avatar is the brand icon served from public/amiga-icon.png.
-    // Keep this exact URL pinned so Chat cannot drift back to a stale
-    // src/assets copy.
-    const avatar = wrapper.find(".contact-avatar");
-    const img = avatar.find("img");
-    expect(img.exists()).toBe(true);
-    expect(img.attributes("src")).toBe("/amiga-icon.png");
+    expect(wrapper.find(".header-name").text()).toBe("翻译");
+    expect(wrapper.find(".back-btn").exists()).toBe(false);
+    expect(mockInvoke).toHaveBeenCalledWith("create_chat_session_cmd",
+      expect.objectContaining({ contactType: "translator", targetLang: "en" }));
   });
 
   it("getChatSessions is invoked with the active targetLang (regression: was called with no arg)", async () => {
@@ -164,7 +157,7 @@ describe("ChatPage", () => {
     const store = useTargetLangStore();
     vi.spyOn(store, "load").mockResolvedValue("es");
 
-    await mountPage("any-sess", mockInvoke);
+    await mountPage();
     await flushPromises();
     await flushPromises();
 
@@ -178,7 +171,7 @@ describe("ChatPage", () => {
     }
   });
 
-  it("reserves bottom safe-area for the input bar when the shell nav is hidden", async () => {
+  it("uses the full viewport only while the keyboard is open", async () => {
     mockInvoke.mockImplementation((cmd) => {
       if (cmd === "get_current_user") {
         return Promise.resolve({ id: "u1", native_language: "zh" });
@@ -188,44 +181,21 @@ describe("ChatPage", () => {
       return Promise.resolve(null);
     });
 
-    const wrapper = await mountPage("sess-1", mockInvoke);
+    const wrapper = await mountPage();
     await flushPromises();
 
-    const safeStrip = wrapper.find(".chat-safe-bottom");
-    expect(safeStrip.exists()).toBe(true);
-    expect(safeStrip.attributes("aria-hidden")).toBe("true");
-
-    const source = readFileSync(resolve(ROOT, "src/modules/ai-chat/ChatPage.vue"), "utf8");
-    const safeBlock = source.match(/\.chat-safe-bottom\s*\{[^}]+\}/);
-    expect(safeBlock).toBeTruthy();
-    expect(safeBlock[0]).toMatch(/height\s*:\s*var\(--safe-bottom/);
-  });
-
-  it("zeros chat-safe-bottom while the keyboard is open to avoid double IME offset", async () => {
-    mockInvoke.mockImplementation((cmd) => {
-      if (cmd === "get_current_user") {
-        return Promise.resolve({ id: "u1", native_language: "zh" });
-      }
-      if (cmd === "get_chat_sessions_cmd") return Promise.resolve([]);
-      if (cmd === "get_chat_messages_cmd") return Promise.resolve([]);
-      return Promise.resolve(null);
-    });
-
-    const wrapper = await mountPage("sess-1", mockInvoke);
-    await flushPromises();
-
-    const safeStrip = wrapper.find(".chat-safe-bottom");
-    expect(safeStrip.classes()).not.toContain("keyboard-open");
+    const view = wrapper.find(".chat-view");
+    expect(view.classes()).not.toContain("keyboard-open");
 
     viewport.height = 500;
     resizeHandler();
     await flushPromises();
-    expect(safeStrip.classes()).toContain("keyboard-open");
+    expect(view.classes()).toContain("keyboard-open");
 
     viewport.height = 700;
     resizeHandler();
     await flushPromises();
-    expect(safeStrip.classes()).not.toContain("keyboard-open");
+    expect(view.classes()).not.toContain("keyboard-open");
   });
 
   it("resets the fixed chat viewport styles after the keyboard closes", async () => {
@@ -238,7 +208,7 @@ describe("ChatPage", () => {
       return Promise.resolve(null);
     });
 
-    const wrapper = await mountPage("sess-1", mockInvoke);
+    const wrapper = await mountPage();
     await flushPromises();
 
     const chatView = wrapper.find(".chat-view").element;
